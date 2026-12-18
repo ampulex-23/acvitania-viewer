@@ -1,0 +1,6236 @@
+{
+ "parts": {
+  "pile-base-0000": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 0",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0001": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 1",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0002": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 2",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0003": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 3",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0004": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 4",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0005": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 5",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0006": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 6",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0007": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 7",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0008": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 8",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0009": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 9",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0010": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 10",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0011": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 11",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0012": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 12",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0013": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 13",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0014": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 14",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0015": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 15",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0016": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 16",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0017": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 17",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0018": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 18",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0019": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 19",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0020": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 20",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0021": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 21",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0022": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 22",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0023": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 23",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0024": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 24",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0025": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 25",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0026": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 26",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0027": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 27",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0028": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 28",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0029": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 29",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0030": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 30",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0031": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 31",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0032": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 32",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0033": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 33",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0034": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 34",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0035": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 35",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0036": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 36",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0037": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 37",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0038": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 38",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0039": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 39",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0040": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 40",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0041": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 41",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0042": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 42",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0043": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 43",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0044": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 44",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0045": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 45",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0046": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 46",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0047": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 47",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0048": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 48",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0049": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 49",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0050": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 50",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0051": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 51",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0052": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 52",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0053": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 53",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0054": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 54",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0055": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 55",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0056": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 56",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0057": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 57",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0058": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 58",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0059": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 59",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0060": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 60",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "pile-base-0061": {
+   "kind": "pile",
+   "sys": "base",
+   "label": "СПА Аквитания — корпус 1 — свая 61",
+   "module": "pile",
+   "grp": [
+    "Сваи"
+   ],
+   "len_m": null,
+   "profile": null,
+   "material": "steel"
+  },
+  "grillage_beam-foundation-0000": {
+   "kind": "grillage_beam",
+   "sys": "foundation",
+   "label": "СПА Аквитания — корпус 1 — рама ростверка (сварная)",
+   "module": "grillage_beam",
+   "grp": [
+    "Ростверк (сварная рама)"
+   ],
+   "len_m": 141.511,
+   "profile": "труба 100×100×5 (спецификация КМД, лист 8 — План обвязки) — единая сварная рама",
+   "material": "steel"
+  },
+  "truss-HN1": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN1",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 2.788,
+   "members": 15,
+   "steel_len_m": 10.05,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN1",
+   "ksp_fs": 2680,
+   "ksp_ah": 300,
+   "ksp_page": 44,
+   "drawing": "data/ksp/HN1.png"
+  },
+  "truss-HN2": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN2",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 2.833,
+   "members": 16,
+   "steel_len_m": 10.32,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN2",
+   "ksp_fs": 2730,
+   "ksp_ah": 300,
+   "ksp_page": 55,
+   "drawing": "data/ksp/HN2.png"
+  },
+  "truss-HN3": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN3",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 2.855,
+   "members": 16,
+   "steel_len_m": 10.39,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN3",
+   "ksp_fs": 2753,
+   "ksp_ah": 300,
+   "ksp_page": 66,
+   "drawing": "data/ksp/HN3.png"
+  },
+  "truss-HN4": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN4",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 2.952,
+   "members": 16,
+   "steel_len_m": 10.64,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN4",
+   "ksp_fs": 2850,
+   "ksp_ah": 300,
+   "ksp_page": 77,
+   "drawing": "data/ksp/HN4.png"
+  },
+  "truss-HN5": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN5",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 3.05,
+   "members": 16,
+   "steel_len_m": 10.91,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN5",
+   "ksp_fs": 2948,
+   "ksp_ah": 300,
+   "ksp_page": 88,
+   "drawing": "data/ksp/HN5.png"
+  },
+  "truss-HN6": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN6",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 3.148,
+   "members": 17,
+   "steel_len_m": 11.33,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN6",
+   "ksp_fs": 3046,
+   "ksp_ah": 300,
+   "ksp_page": 99,
+   "drawing": "data/ksp/HN6.png"
+  },
+  "truss-HN7": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN7",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 3.246,
+   "members": 17,
+   "steel_len_m": 11.59,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN7",
+   "ksp_fs": 3144,
+   "ksp_ah": 300,
+   "ksp_page": 106,
+   "drawing": "data/ksp/HN7.png"
+  },
+  "truss-HN8": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN8",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 3.343,
+   "members": 17,
+   "steel_len_m": 11.84,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN8",
+   "ksp_fs": 3241,
+   "ksp_ah": 300,
+   "ksp_page": 107,
+   "drawing": "data/ksp/HN8.png"
+  },
+  "truss-HN9": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN9",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 3.44,
+   "members": 18,
+   "steel_len_m": 12.26,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN9",
+   "ksp_fs": 3339,
+   "ksp_ah": 300,
+   "ksp_page": 108,
+   "drawing": "data/ksp/HN9.png"
+  },
+  "truss-HN10": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN10",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 3.538,
+   "members": 18,
+   "steel_len_m": 12.53,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN10",
+   "ksp_fs": 3437,
+   "ksp_ah": 300,
+   "ksp_page": 45,
+   "drawing": "data/ksp/HN10.png"
+  },
+  "truss-HN11": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN11",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 3.636,
+   "members": 18,
+   "steel_len_m": 12.79,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN11",
+   "ksp_fs": 3535,
+   "ksp_ah": 300,
+   "ksp_page": 46,
+   "drawing": "data/ksp/HN11.png"
+  },
+  "truss-HN12": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN12",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 3.734,
+   "members": 19,
+   "steel_len_m": 13.23,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN12",
+   "ksp_fs": 3632,
+   "ksp_ah": 300,
+   "ksp_page": 47,
+   "drawing": "data/ksp/HN12.png"
+  },
+  "truss-HN13": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN13",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 3.852,
+   "members": 18,
+   "steel_len_m": 13.33,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN13",
+   "ksp_fs": 3850,
+   "ksp_ah": 300,
+   "ksp_page": 48,
+   "drawing": "data/ksp/HN13.png"
+  },
+  "truss-HN14": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN14",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 3.93,
+   "members": 18,
+   "steel_len_m": 13.52,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN14",
+   "ksp_fs": 3928,
+   "ksp_ah": 300,
+   "ksp_page": 49,
+   "drawing": "data/ksp/HN14.png"
+  },
+  "truss-HN15": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN15",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 4.008,
+   "members": 18,
+   "steel_len_m": 13.75,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN15",
+   "ksp_fs": 4006,
+   "ksp_ah": 300,
+   "ksp_page": 50,
+   "drawing": "data/ksp/HN15.png"
+  },
+  "truss-HN16": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN16",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 4.022,
+   "members": 20,
+   "steel_len_m": 13.42,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN16",
+   "ksp_fs": 4020,
+   "ksp_ah": 230,
+   "ksp_page": 51,
+   "drawing": "data/ksp/HN16.png"
+  },
+  "truss-HN17": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN17",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 4.037,
+   "members": 20,
+   "steel_len_m": 13.47,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN17",
+   "ksp_fs": 4035,
+   "ksp_ah": 230,
+   "ksp_page": 52,
+   "drawing": "data/ksp/HN17.png"
+  },
+  "truss-HN18": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN18",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 4.128,
+   "members": 20,
+   "steel_len_m": 13.69,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN18",
+   "ksp_fs": 4126,
+   "ksp_ah": 230,
+   "ksp_page": 53,
+   "drawing": "data/ksp/HN18.png"
+  },
+  "truss-HN19": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN19",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 4.226,
+   "members": 20,
+   "steel_len_m": 13.96,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN19",
+   "ksp_fs": 4224,
+   "ksp_ah": 230,
+   "ksp_page": 54,
+   "drawing": "data/ksp/HN19.png"
+  },
+  "truss-HN20": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN20",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 4.323,
+   "members": 20,
+   "steel_len_m": 14.2,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN20",
+   "ksp_fs": 4321,
+   "ksp_ah": 230,
+   "ksp_page": 56,
+   "drawing": "data/ksp/HN20.png"
+  },
+  "truss-HN21": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN21",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 4.421,
+   "members": 21,
+   "steel_len_m": 14.64,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN21",
+   "ksp_fs": 4419,
+   "ksp_ah": 230,
+   "ksp_page": 57,
+   "drawing": "data/ksp/HN21.png"
+  },
+  "truss-HN22": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN22",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 4.519,
+   "members": 21,
+   "steel_len_m": 14.89,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN22",
+   "ksp_fs": 4517,
+   "ksp_ah": 230,
+   "ksp_page": 58,
+   "drawing": "data/ksp/HN22.png"
+  },
+  "truss-HN23": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN23",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 4.617,
+   "members": 22,
+   "steel_len_m": 15.36,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN23",
+   "ksp_fs": 4615,
+   "ksp_ah": 230,
+   "ksp_page": 59,
+   "drawing": "data/ksp/HN23.png"
+  },
+  "truss-HN24": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN24",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 4.707,
+   "members": 22,
+   "steel_len_m": 15.59,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN24",
+   "ksp_fs": 4705,
+   "ksp_ah": 230,
+   "ksp_page": 60,
+   "drawing": "data/ksp/HN24.png"
+  },
+  "truss-HN25": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN25",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 4.723,
+   "members": 14,
+   "steel_len_m": 13.12,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN25",
+   "ksp_fs": 4720,
+   "ksp_ah": 230,
+   "ksp_page": 61,
+   "drawing": "data/ksp/HN25.png"
+  },
+  "truss-HN26": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN26",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 4.737,
+   "members": 17,
+   "steel_len_m": 14.1,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN26",
+   "ksp_fs": 4734,
+   "ksp_ah": 230,
+   "ksp_page": 62,
+   "drawing": "data/ksp/HN26.png"
+  },
+  "truss-HN27": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN27",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 4.819,
+   "members": 21,
+   "steel_len_m": 15.39,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN27",
+   "ksp_fs": 4816,
+   "ksp_ah": 230,
+   "ksp_page": 63,
+   "drawing": "data/ksp/HN27.png"
+  },
+  "truss-HN28": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN28",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 4.901,
+   "members": 21,
+   "steel_len_m": 15.63,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN28",
+   "ksp_fs": 4898,
+   "ksp_ah": 230,
+   "ksp_page": 64,
+   "drawing": "data/ksp/HN28.png"
+  },
+  "truss-HN29": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN29",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 4.916,
+   "members": 21,
+   "steel_len_m": 15.67,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN29",
+   "ksp_fs": 4913,
+   "ksp_ah": 230,
+   "ksp_page": 65,
+   "drawing": "data/ksp/HN29.png"
+  },
+  "truss-HN30": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN30",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 4.996,
+   "members": 22,
+   "steel_len_m": 16.0,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN30",
+   "ksp_fs": 4993,
+   "ksp_ah": 230,
+   "ksp_page": 67,
+   "drawing": "data/ksp/HN30.png"
+  },
+  "truss-HN31": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN31",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 5.077,
+   "members": 22,
+   "steel_len_m": 16.21,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN31",
+   "ksp_fs": 5074,
+   "ksp_ah": 230,
+   "ksp_page": 68,
+   "drawing": "data/ksp/HN31.png"
+  },
+  "truss-HN32": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN32",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 5.158,
+   "members": 22,
+   "steel_len_m": 16.43,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN32",
+   "ksp_fs": 5155,
+   "ksp_ah": 230,
+   "ksp_page": 69,
+   "drawing": "data/ksp/HN32.png"
+  },
+  "truss-HN33": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN33",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 5.239,
+   "members": 22,
+   "steel_len_m": 16.66,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN33",
+   "ksp_fs": 5236,
+   "ksp_ah": 230,
+   "ksp_page": 70,
+   "drawing": "data/ksp/HN33.png"
+  },
+  "truss-HN34": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN34",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 5.253,
+   "members": 22,
+   "steel_len_m": 16.71,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN34",
+   "ksp_fs": 5250,
+   "ksp_ah": 230,
+   "ksp_page": 71,
+   "drawing": "data/ksp/HN34.png"
+  },
+  "truss-HN35": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN35",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 5.334,
+   "members": 23,
+   "steel_len_m": 17.03,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN35",
+   "ksp_fs": 5331,
+   "ksp_ah": 230,
+   "ksp_page": 72,
+   "drawing": "data/ksp/HN35.png"
+  },
+  "truss-HN36": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN36",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 5.415,
+   "members": 23,
+   "steel_len_m": 17.26,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN36",
+   "ksp_fs": 5412,
+   "ksp_ah": 230,
+   "ksp_page": 73,
+   "drawing": "data/ksp/HN36.png"
+  },
+  "truss-HN37": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN37",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 5.495,
+   "members": 24,
+   "steel_len_m": 17.58,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN37",
+   "ksp_fs": 5492,
+   "ksp_ah": 230,
+   "ksp_page": 74,
+   "drawing": "data/ksp/HN37.png"
+  },
+  "truss-HN38": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN38",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 5.576,
+   "members": 24,
+   "steel_len_m": 17.8,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN38",
+   "ksp_fs": 5573,
+   "ksp_ah": 230,
+   "ksp_page": 75,
+   "drawing": "data/ksp/HN38.png"
+  },
+  "truss-HN39": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN39",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 5.591,
+   "members": 24,
+   "steel_len_m": 17.83,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN39",
+   "ksp_fs": 5588,
+   "ksp_ah": 230,
+   "ksp_page": 76,
+   "drawing": "data/ksp/HN39.png"
+  },
+  "truss-HN40": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN40",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 5.672,
+   "members": 24,
+   "steel_len_m": 18.05,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN40",
+   "ksp_fs": 5669,
+   "ksp_ah": 230,
+   "ksp_page": 78,
+   "drawing": "data/ksp/HN40.png"
+  },
+  "truss-HN41": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN41",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 5.754,
+   "members": 24,
+   "steel_len_m": 18.26,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN41",
+   "ksp_fs": 5751,
+   "ksp_ah": 230,
+   "ksp_page": 79,
+   "drawing": "data/ksp/HN41.png"
+  },
+  "truss-HN42": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN42",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 5.769,
+   "members": 24,
+   "steel_len_m": 18.31,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN42",
+   "ksp_fs": 5766,
+   "ksp_ah": 230,
+   "ksp_page": 80,
+   "drawing": "data/ksp/HN42.png"
+  },
+  "truss-HN43": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN43",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 5.782,
+   "members": 26,
+   "steel_len_m": 19.21,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN43",
+   "ksp_fs": 5780,
+   "ksp_ah": 230,
+   "ksp_page": 81,
+   "drawing": "data/ksp/HN43.png"
+  },
+  "truss-HN44": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN44",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 5.875,
+   "members": 26,
+   "steel_len_m": 19.47,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN44",
+   "ksp_fs": 5873,
+   "ksp_ah": 230,
+   "ksp_page": 82,
+   "drawing": "data/ksp/HN44.png"
+  },
+  "truss-HN45": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN45",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 5.973,
+   "members": 27,
+   "steel_len_m": 19.88,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN45",
+   "ksp_fs": 5971,
+   "ksp_ah": 230,
+   "ksp_page": 83,
+   "drawing": "data/ksp/HN45.png"
+  },
+  "truss-HN46": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN46",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 6.071,
+   "members": 28,
+   "steel_len_m": 20.34,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN46",
+   "ksp_fs": 6069,
+   "ksp_ah": 230,
+   "ksp_page": 84,
+   "drawing": "data/ksp/HN46.png"
+  },
+  "truss-HN47": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN47",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 6.169,
+   "members": 28,
+   "steel_len_m": 20.59,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN47",
+   "ksp_fs": 6167,
+   "ksp_ah": 230,
+   "ksp_page": 85,
+   "drawing": "data/ksp/HN47.png"
+  },
+  "truss-HN48": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN48",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 6.266,
+   "members": 28,
+   "steel_len_m": 20.87,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN48",
+   "ksp_fs": 6264,
+   "ksp_ah": 230,
+   "ksp_page": 86,
+   "drawing": "data/ksp/HN48.png"
+  },
+  "truss-HN49": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN49",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 6.364,
+   "members": 28,
+   "steel_len_m": 21.09,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN49",
+   "ksp_fs": 6362,
+   "ksp_ah": 230,
+   "ksp_page": 87,
+   "drawing": "data/ksp/HN49.png"
+  },
+  "truss-HN50": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN50",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 6.457,
+   "members": 29,
+   "steel_len_m": 21.53,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN50",
+   "ksp_fs": 6455,
+   "ksp_ah": 230,
+   "ksp_page": 89,
+   "drawing": "data/ksp/HN50.png"
+  },
+  "truss-HN51": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN51",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 6.472,
+   "members": 29,
+   "steel_len_m": 21.58,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN51",
+   "ksp_fs": 6470,
+   "ksp_ah": 230,
+   "ksp_page": 90,
+   "drawing": "data/ksp/HN51.png"
+  },
+  "truss-HN52": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN52",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 6.486,
+   "members": 30,
+   "steel_len_m": 22.63,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN52",
+   "ksp_fs": 6484,
+   "ksp_ah": 300,
+   "ksp_page": 91,
+   "drawing": "data/ksp/HN52.png"
+  },
+  "truss-HN53": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN53",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 6.577,
+   "members": 30,
+   "steel_len_m": 22.88,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN53",
+   "ksp_fs": 6575,
+   "ksp_ah": 300,
+   "ksp_page": 92,
+   "drawing": "data/ksp/HN53.png"
+  },
+  "truss-HN54": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN54",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 6.592,
+   "members": 30,
+   "steel_len_m": 22.91,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN54",
+   "ksp_fs": 6590,
+   "ksp_ah": 300,
+   "ksp_page": 93,
+   "drawing": "data/ksp/HN54.png"
+  },
+  "truss-HN55": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN55",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 2.766,
+   "members": 14,
+   "steel_len_m": 9.72,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN55",
+   "ksp_fs": 2764,
+   "ksp_ah": 300,
+   "ksp_page": 94,
+   "drawing": "data/ksp/HN55.png"
+  },
+  "truss-HN56": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN56",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 2.864,
+   "members": 15,
+   "steel_len_m": 10.15,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN56",
+   "ksp_fs": 2862,
+   "ksp_ah": 300,
+   "ksp_page": 95,
+   "drawing": "data/ksp/HN56.png"
+  },
+  "truss-HN57": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN57",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 2.962,
+   "members": 15,
+   "steel_len_m": 10.42,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN57",
+   "ksp_fs": 2960,
+   "ksp_ah": 300,
+   "ksp_page": 96,
+   "drawing": "data/ksp/HN57.png"
+  },
+  "truss-HN58": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN58",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 3.06,
+   "members": 15,
+   "steel_len_m": 10.69,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN58",
+   "ksp_fs": 3058,
+   "ksp_ah": 300,
+   "ksp_page": 97,
+   "drawing": "data/ksp/HN58.png"
+  },
+  "truss-HN59": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN59",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 3.157,
+   "members": 16,
+   "steel_len_m": 11.12,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN59",
+   "ksp_fs": 3155,
+   "ksp_ah": 300,
+   "ksp_page": 98,
+   "drawing": "data/ksp/HN59.png"
+  },
+  "truss-HN60": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN60",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 3.255,
+   "members": 16,
+   "steel_len_m": 11.39,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN60",
+   "ksp_fs": 3253,
+   "ksp_ah": 300,
+   "ksp_page": 100,
+   "drawing": "data/ksp/HN60.png"
+  },
+  "truss-HN61": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN61",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 3.353,
+   "members": 16,
+   "steel_len_m": 11.65,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN61",
+   "ksp_fs": 3351,
+   "ksp_ah": 300,
+   "ksp_page": 101,
+   "drawing": "data/ksp/HN61.png"
+  },
+  "truss-HN62": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN62",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 3.451,
+   "members": 17,
+   "steel_len_m": 12.08,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN62",
+   "ksp_fs": 3449,
+   "ksp_ah": 300,
+   "ksp_page": 102,
+   "drawing": "data/ksp/HN62.png"
+  },
+  "truss-HN63": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN63",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 3.543,
+   "members": 17,
+   "steel_len_m": 12.33,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN63",
+   "ksp_fs": 3541,
+   "ksp_ah": 300,
+   "ksp_page": 103,
+   "drawing": "data/ksp/HN63.png"
+  },
+  "truss-HN64": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN64",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 3.561,
+   "members": 17,
+   "steel_len_m": 12.37,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN64",
+   "ksp_fs": 3559,
+   "ksp_ah": 300,
+   "ksp_page": 104,
+   "drawing": "data/ksp/HN64.png"
+  },
+  "truss-HN65": {
+   "kind": "frame_truss",
+   "sys": "floor_truss",
+   "label": "Ферма пола HN65",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Пол",
+    "Фермы"
+   ],
+   "len_m": 3.576,
+   "members": 17,
+   "steel_len_m": 12.4,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "HN65",
+   "ksp_fs": 3574,
+   "ksp_ah": 300,
+   "ksp_page": 105,
+   "drawing": "data/ksp/HN65.png"
+  },
+  "wall-L1": {
+   "kind": "wall_panel",
+   "sys": "wall_panel",
+   "label": "Стеновая панель L1",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Стены",
+    "Панели"
+   ],
+   "len_m": 5.383,
+   "height_m": 2.779,
+   "members": 27,
+   "steel_len_m": 62.75,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L1",
+   "ksp_page": 8,
+   "drawing": "data/ksp/L1.png"
+  },
+  "wall-L2": {
+   "kind": "wall_panel",
+   "sys": "wall_panel",
+   "label": "Стеновая панель L2",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Стены",
+    "Панели"
+   ],
+   "len_m": 2.815,
+   "height_m": 3.137,
+   "members": 24,
+   "steel_len_m": 42.97,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L2",
+   "ksp_page": 9,
+   "drawing": "data/ksp/L2.png"
+  },
+  "wall-L3": {
+   "kind": "wall_panel",
+   "sys": "wall_panel",
+   "label": "Стеновая панель L3",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Стены",
+    "Панели"
+   ],
+   "len_m": 4.293,
+   "height_m": 3.131,
+   "members": 36,
+   "steel_len_m": 54.2,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L3",
+   "ksp_page": 10,
+   "drawing": "data/ksp/L3.png"
+  },
+  "wall-L4": {
+   "kind": "wall_panel",
+   "sys": "wall_panel",
+   "label": "Стеновая панель L4",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Стены",
+    "Панели"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "members": 16,
+   "steel_len_m": 37.9,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L4",
+   "ksp_page": 11,
+   "drawing": "data/ksp/L4.png"
+  },
+  "wall-L5": {
+   "kind": "wall_panel",
+   "sys": "wall_panel",
+   "label": "Стеновая панель L5",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Стены",
+    "Панели"
+   ],
+   "len_m": 4.553,
+   "height_m": 3.35,
+   "members": 38,
+   "steel_len_m": 76.26,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L5",
+   "ksp_page": 12,
+   "drawing": "data/ksp/L5.png"
+  },
+  "wall-L6": {
+   "kind": "wall_panel",
+   "sys": "wall_panel",
+   "label": "Стеновая панель L6",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Стены",
+    "Панели"
+   ],
+   "len_m": 1.415,
+   "height_m": 2.958,
+   "members": 11,
+   "steel_len_m": 20.19,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L6",
+   "ksp_page": 13,
+   "drawing": "data/ksp/L6.png"
+  },
+  "wall-L7": {
+   "kind": "wall_panel",
+   "sys": "wall_panel",
+   "label": "Стеновая панель L7",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Стены",
+    "Панели"
+   ],
+   "len_m": 3.12,
+   "height_m": 2.967,
+   "members": 29,
+   "steel_len_m": 40.99,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L7",
+   "ksp_page": 14,
+   "drawing": "data/ksp/L7.png"
+  },
+  "wall-L8": {
+   "kind": "wall_panel",
+   "sys": "wall_panel",
+   "label": "Стеновая панель L8",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Стены",
+    "Панели"
+   ],
+   "len_m": 3.209,
+   "height_m": 2.775,
+   "members": 16,
+   "steel_len_m": 37.9,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L8",
+   "ksp_page": 15,
+   "drawing": "data/ksp/L8.png"
+  },
+  "wall-L9": {
+   "kind": "wall_panel",
+   "sys": "wall_panel",
+   "label": "Стеновая панель L9",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Стены",
+    "Панели"
+   ],
+   "len_m": 5.071,
+   "height_m": 3.408,
+   "members": 28,
+   "steel_len_m": 69.19,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L9",
+   "ksp_page": 16,
+   "drawing": "data/ksp/L9.png"
+  },
+  "wall-L10": {
+   "kind": "wall_panel",
+   "sys": "wall_panel",
+   "label": "Стеновая панель L10",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Стены",
+    "Панели"
+   ],
+   "len_m": 6.511,
+   "height_m": 3.473,
+   "members": 64,
+   "steel_len_m": 96.38,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L10",
+   "ksp_page": 17,
+   "drawing": "data/ksp/L10.png"
+  },
+  "wall-L11": {
+   "kind": "wall_panel",
+   "sys": "wall_panel",
+   "label": "Стеновая панель L11",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Стены",
+    "Панели"
+   ],
+   "len_m": 3.12,
+   "height_m": 2.959,
+   "members": 29,
+   "steel_len_m": 40.97,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L11",
+   "ksp_page": 18,
+   "drawing": "data/ksp/L11.png"
+  },
+  "wall-L12": {
+   "kind": "wall_panel",
+   "sys": "wall_panel",
+   "label": "Стеновая панель L12",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Стены",
+    "Панели"
+   ],
+   "len_m": 1.415,
+   "height_m": 2.958,
+   "members": 11,
+   "steel_len_m": 20.19,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L12",
+   "ksp_page": 19,
+   "drawing": "data/ksp/L12.png"
+  },
+  "wall-L13": {
+   "kind": "wall_panel",
+   "sys": "wall_panel",
+   "label": "Стеновая панель L13",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Стены",
+    "Панели"
+   ],
+   "len_m": 5.063,
+   "height_m": 2.78,
+   "members": 23,
+   "steel_len_m": 55.58,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L13",
+   "ksp_page": 20,
+   "drawing": "data/ksp/L13.png"
+  },
+  "wall-L14": {
+   "kind": "wall_panel",
+   "sys": "wall_panel",
+   "label": "Стеновая панель L14",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Стены",
+    "Панели"
+   ],
+   "len_m": 5.594,
+   "height_m": 3.483,
+   "members": 48,
+   "steel_len_m": 98.23,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L14",
+   "ksp_page": 21,
+   "drawing": "data/ksp/L14.png"
+  },
+  "wall-L15": {
+   "kind": "wall_panel",
+   "sys": "wall_panel",
+   "label": "Стеновая панель L15",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Стены",
+    "Панели"
+   ],
+   "len_m": 4.319,
+   "height_m": 3.167,
+   "members": 45,
+   "steel_len_m": 60.29,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L15",
+   "ksp_page": 22,
+   "drawing": "data/ksp/L15.png"
+  },
+  "wall-L16": {
+   "kind": "wall_panel",
+   "sys": "wall_panel",
+   "label": "Стеновая панель L16",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Стены",
+    "Панели"
+   ],
+   "len_m": 3.114,
+   "height_m": 3.176,
+   "members": 27,
+   "steel_len_m": 49.39,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L16",
+   "ksp_page": 23,
+   "drawing": "data/ksp/L16.png"
+  },
+  "ceiling-L101": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Потолочная панель L101",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Потолки парной"
+   ],
+   "len_m": 2.849,
+   "height_m": 0.089,
+   "members": 15,
+   "steel_len_m": 29.08,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L101",
+   "ksp_page": 24,
+   "drawing": "data/ksp/L101.png"
+  },
+  "ceiling-L102": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Потолочная панель L102",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Потолки парной"
+   ],
+   "len_m": 2.849,
+   "height_m": 0.089,
+   "members": 10,
+   "steel_len_m": 23.5,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L102",
+   "ksp_page": 25,
+   "drawing": "data/ksp/L102.png"
+  },
+  "ceiling-L103": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Потолочная панель L103",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Потолки парной"
+   ],
+   "len_m": 3.149,
+   "height_m": 0.089,
+   "members": 10,
+   "steel_len_m": 25.15,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L103",
+   "ksp_page": 26,
+   "drawing": "data/ksp/L103.png"
+  },
+  "ceiling-L104": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Потолочная панель L104",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Потолки парной"
+   ],
+   "len_m": 3.149,
+   "height_m": 0.089,
+   "members": 14,
+   "steel_len_m": 28.21,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L104",
+   "ksp_page": 27,
+   "drawing": "data/ksp/L104.png"
+  },
+  "roof-L201": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Кровельная панель L201",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Панели"
+   ],
+   "len_m": 4.042,
+   "height_m": 0.584,
+   "members": 25,
+   "steel_len_m": 46.54,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L201",
+   "ksp_page": 28,
+   "drawing": "data/ksp/L201.png"
+  },
+  "roof-L202": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Кровельная панель L202",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Панели"
+   ],
+   "len_m": 4.042,
+   "height_m": 0.584,
+   "members": 25,
+   "steel_len_m": 46.54,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L202",
+   "ksp_page": 29,
+   "drawing": "data/ksp/L202.png"
+  },
+  "roof-L203": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Кровельная панель L203",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Панели"
+   ],
+   "len_m": 4.042,
+   "height_m": 0.584,
+   "members": 13,
+   "steel_len_m": 27.79,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L203",
+   "ksp_page": 30,
+   "drawing": "data/ksp/L203.png"
+  },
+  "roof-L204": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Кровельная панель L204",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Панели"
+   ],
+   "len_m": 4.042,
+   "height_m": 0.584,
+   "members": 13,
+   "steel_len_m": 27.79,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L204",
+   "ksp_page": 31,
+   "drawing": "data/ksp/L204.png"
+  },
+  "roof-L205": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Кровельная панель L205",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Панели"
+   ],
+   "len_m": 6.396,
+   "height_m": 0.873,
+   "members": 16,
+   "steel_len_m": 41.46,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L205",
+   "ksp_page": 32,
+   "drawing": "data/ksp/L205.png"
+  },
+  "roof-L206": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Кровельная панель L206",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Панели"
+   ],
+   "len_m": 6.396,
+   "height_m": 0.873,
+   "members": 16,
+   "steel_len_m": 41.46,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L206",
+   "ksp_page": 33,
+   "drawing": "data/ksp/L206.png"
+  },
+  "roof-L207": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Кровельная панель L207",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Панели"
+   ],
+   "len_m": 6.712,
+   "height_m": 0.912,
+   "members": 18,
+   "steel_len_m": 50.34,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L207",
+   "ksp_page": 34,
+   "drawing": "data/ksp/L207.png"
+  },
+  "roof-L208": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Кровельная панель L208",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Панели"
+   ],
+   "len_m": 6.712,
+   "height_m": 0.912,
+   "members": 18,
+   "steel_len_m": 50.34,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L208",
+   "ksp_page": 35,
+   "drawing": "data/ksp/L208.png"
+  },
+  "roof-L209": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Кровельная панель L209",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Панели"
+   ],
+   "len_m": 7.026,
+   "height_m": 0.951,
+   "members": 19,
+   "steel_len_m": 53.22,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L209",
+   "ksp_page": 36,
+   "drawing": "data/ksp/L209.png"
+  },
+  "roof-L210": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Кровельная панель L210",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Панели"
+   ],
+   "len_m": 7.026,
+   "height_m": 0.951,
+   "members": 19,
+   "steel_len_m": 53.22,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L210",
+   "ksp_page": 37,
+   "drawing": "data/ksp/L210.png"
+  },
+  "roof-L211": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Кровельная панель L211",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Панели"
+   ],
+   "len_m": 7.323,
+   "height_m": 0.987,
+   "members": 17,
+   "steel_len_m": 46.79,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L211",
+   "ksp_page": 38,
+   "drawing": "data/ksp/L211.png"
+  },
+  "roof-L212": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Кровельная панель L212",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Панели"
+   ],
+   "len_m": 7.323,
+   "height_m": 0.987,
+   "members": 17,
+   "steel_len_m": 46.79,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L212",
+   "ksp_page": 39,
+   "drawing": "data/ksp/L212.png"
+  },
+  "roof-L213": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Кровельная панель L213",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Панели"
+   ],
+   "len_m": 4.341,
+   "height_m": 0.62,
+   "members": 13,
+   "steel_len_m": 28.99,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L213",
+   "ksp_page": 40,
+   "drawing": "data/ksp/L213.png"
+  },
+  "roof-L214": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Кровельная панель L214",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Панели"
+   ],
+   "len_m": 4.341,
+   "height_m": 0.62,
+   "members": 13,
+   "steel_len_m": 28.99,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L214",
+   "ksp_page": 41,
+   "drawing": "data/ksp/L214.png"
+  },
+  "roof-L215": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Кровельная панель L215",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Панели"
+   ],
+   "len_m": 4.341,
+   "height_m": 0.62,
+   "members": 25,
+   "steel_len_m": 48.91,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L215",
+   "ksp_page": 42,
+   "drawing": "data/ksp/L215.png"
+  },
+  "roof-L216": {
+   "kind": "roof_panel",
+   "sys": "roof_panel",
+   "label": "Кровельная панель L216",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля",
+    "Панели"
+   ],
+   "len_m": 4.341,
+   "height_m": 0.62,
+   "members": 25,
+   "steel_len_m": 48.91,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs",
+   "mark": "L216",
+   "ksp_page": 43,
+   "drawing": "data/ksp/L216.png"
+  },
+  "roof-all": {
+   "kind": "roof_frame",
+   "sys": "roof_frame",
+   "label": "Кровля (все члены)",
+   "module": "frame_member",
+   "grp": [
+    "Каркас",
+    "Кровля"
+   ],
+   "len_m": 0.198,
+   "height_m": 0.041,
+   "members": 1,
+   "steel_len_m": 0.19,
+   "profile": "ЛСТК C89×41×1.5",
+   "material": "steel_lgs"
+  },
+  "window-OK1-L3": {
+   "kind": "window",
+   "sys": "window",
+   "module": "window",
+   "grp": [
+    "Окна"
+   ],
+   "len_m": 2.77,
+   "height_m": 1.367,
+   "mark": "OK1",
+   "panel": "L3",
+   "sections": 1,
+   "material": "ПВХ RAL-9005 муар, стекло Solar",
+   "label": "Окно OK1 (L3)",
+   "profile": "рама 15 мм чёрная + стекло Solar, один компаунд"
+  },
+  "window-OK1-L15": {
+   "kind": "window",
+   "sys": "window",
+   "module": "window",
+   "grp": [
+    "Окна"
+   ],
+   "len_m": 2.77,
+   "height_m": 1.369,
+   "mark": "OK1",
+   "panel": "L15",
+   "sections": 1,
+   "material": "ПВХ RAL-9005 муар, стекло Solar",
+   "label": "Окно OK1 (L15)",
+   "profile": "рама 15 мм чёрная + стекло Solar, один компаунд"
+  },
+  "window-OK2-L10-1": {
+   "kind": "window",
+   "sys": "window",
+   "module": "window",
+   "grp": [
+    "Окна"
+   ],
+   "len_m": 2.832,
+   "height_m": 1.568,
+   "mark": "OK2",
+   "panel": "L10",
+   "sections": 3,
+   "material": "ПВХ RAL-9005 муар, стекло Solar",
+   "label": "Окно OK2 (L10)",
+   "profile": "рама 15 мм чёрная + стекло Solar, один компаунд, импосты 2"
+  },
+  "window-OK2-L10-2": {
+   "kind": "window",
+   "sys": "window",
+   "module": "window",
+   "grp": [
+    "Окна"
+   ],
+   "len_m": 2.829,
+   "height_m": 1.568,
+   "mark": "OK2",
+   "panel": "L10",
+   "sections": 3,
+   "material": "ПВХ RAL-9005 муар, стекло Solar",
+   "label": "Окно OK2 (L10)",
+   "profile": "рама 15 мм чёрная + стекло Solar, один компаунд, импосты 2"
+  },
+  "deck-Терраса_1": {
+   "kind": "terrace_deck",
+   "sys": "terrace_deck",
+   "label": "Палуба — Терраса 1",
+   "module": "terrace_deck",
+   "grp": [
+    "Палуба террас"
+   ],
+   "len_m": 10.4,
+   "count": 111,
+   "area_m2": 34.35,
+   "profile": "доска 200×40×2000 мм, разбежка 1/2, шов 5 мм, кромка по линии реза ростверк+50 мм",
+   "material": "лиственница (процедурная)"
+  },
+  "deck-Терраса_2": {
+   "kind": "terrace_deck",
+   "sys": "terrace_deck",
+   "label": "Палуба — Терраса 2",
+   "module": "terrace_deck",
+   "grp": [
+    "Палуба террас"
+   ],
+   "len_m": 11.94,
+   "count": 92,
+   "area_m2": 28.84,
+   "profile": "доска 200×40×2000 мм, разбежка 1/2, шов 5 мм, кромка по линии реза ростверк+50 мм",
+   "material": "лиственница (процедурная)"
+  },
+  "sandwich-L1-gklv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "ГКЛВ 2×12.5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L1",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 5.382,
+   "height_m": 2.775,
+   "area_m2": 14.94,
+   "panel": "L1",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L1-wagonka": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Вагонка парной",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L1",
+    "Вагонка парной"
+   ],
+   "len_m": 5.382,
+   "height_m": 2.775,
+   "area_m2": 14.94,
+   "panel": "L1",
+   "layer": "wagonka",
+   "material": "липа/осина на бруске, вентзазор",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L1-vapor": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Пароизоляция СИЖ 75",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L1",
+    "Пароизоляция СИЖ 75"
+   ],
+   "len_m": 5.382,
+   "height_m": 2.775,
+   "area_m2": 14.94,
+   "panel": "L1",
+   "layer": "vapor",
+   "material": "плёнка с проклейкой стыков",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L1-foil": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Фольга парной",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L1",
+    "Фольга парной"
+   ],
+   "len_m": 5.382,
+   "height_m": 2.775,
+   "area_m2": 14.94,
+   "panel": "L1",
+   "layer": "foil",
+   "material": "на крафт-бумаге, напуск на стены",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L1-insulation": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Утеплитель Knauf TS037",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L1",
+    "Утеплитель Knauf TS037"
+   ],
+   "len_m": 5.382,
+   "height_m": 2.775,
+   "area_m2": 14.94,
+   "panel": "L1",
+   "layer": "insulation",
+   "material": "плиты 100×610×1300 в каркасе C89",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L1-membrane": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "СДМ ветрозащита",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L1",
+    "СДМ ветрозащита"
+   ],
+   "len_m": 5.382,
+   "height_m": 2.775,
+   "area_m2": 14.94,
+   "panel": "L1",
+   "layer": "membrane",
+   "material": "супердиффузионная мембрана",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L1-hatsteel": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Шляпный профиль 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L1",
+    "Шляпный профиль 20×60"
+   ],
+   "len_m": 5.382,
+   "height_m": 2.775,
+   "area_m2": 14.94,
+   "panel": "L1",
+   "layer": "hatsteel",
+   "material": "оцинкованный, вентзазор 20 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L1-batten": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Брусок 20×40",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L1",
+    "Брусок 20×40"
+   ],
+   "len_m": 5.382,
+   "height_m": 2.775,
+   "area_m2": 14.94,
+   "panel": "L1",
+   "layer": "batten",
+   "material": "вентзазор парной под вагонку",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L1-profilist": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Профлист С21 VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L1",
+    "Профлист С21 VikingMP E"
+   ],
+   "len_m": 5.382,
+   "height_m": 2.775,
+   "area_m2": 14.94,
+   "panel": "L1",
+   "layer": "profilist",
+   "material": "матовое полиэфирное 35 мкм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L1-otliv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Отлив цокольный VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L1",
+    "Отлив цокольный VikingMP E"
+   ],
+   "len_m": 5.382,
+   "height_m": 2.775,
+   "area_m2": 14.94,
+   "panel": "L1",
+   "layer": "otliv",
+   "material": "гнутый лист с полимерным покрытием, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L1-setka": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Сетка от грызунов ≤5×5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L1",
+    "Сетка от грызунов ≤5×5"
+   ],
+   "len_m": 5.382,
+   "height_m": 2.775,
+   "area_m2": 14.94,
+   "panel": "L1",
+   "layer": "setka",
+   "material": "просечно-вытяжная оцинкованная, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L4-gklv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "ГКЛВ 2×12.5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L4",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L4",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L4-tile": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Аквапанель+керамогранит",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L4",
+    "Аквапанель+керамогранит"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L4",
+   "layer": "tile",
+   "material": "ГВЛВ 2×12.5 + плитка C2",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L4-vapor": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Пароизоляция СИЖ 75",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L4",
+    "Пароизоляция СИЖ 75"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L4",
+   "layer": "vapor",
+   "material": "плёнка с проклейкой стыков",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L4-insulation": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Утеплитель Knauf TS037",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L4",
+    "Утеплитель Knauf TS037"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L4",
+   "layer": "insulation",
+   "material": "плиты 100×610×1300 в каркасе C89",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L4-membrane": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "СДМ ветрозащита",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L4",
+    "СДМ ветрозащита"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L4",
+   "layer": "membrane",
+   "material": "супердиффузионная мембрана",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L4-hatsteel": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Шляпный профиль 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L4",
+    "Шляпный профиль 20×60"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L4",
+   "layer": "hatsteel",
+   "material": "оцинкованный, вентзазор 20 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L4-profilist": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Профлист С21 VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L4",
+    "Профлист С21 VikingMP E"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L4",
+   "layer": "profilist",
+   "material": "матовое полиэфирное 35 мкм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L4-otliv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Отлив цокольный VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L4",
+    "Отлив цокольный VikingMP E"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L4",
+   "layer": "otliv",
+   "material": "гнутый лист с полимерным покрытием, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L4-setka": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Сетка от грызунов ≤5×5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L4",
+    "Сетка от грызунов ≤5×5"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L4",
+   "layer": "setka",
+   "material": "просечно-вытяжная оцинкованная, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L8-gklv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "ГКЛВ 2×12.5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L8",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L8",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L8-tile": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Аквапанель+керамогранит",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L8",
+    "Аквапанель+керамогранит"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L8",
+   "layer": "tile",
+   "material": "ГВЛВ 2×12.5 + плитка C2",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L8-vapor": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Пароизоляция СИЖ 75",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L8",
+    "Пароизоляция СИЖ 75"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L8",
+   "layer": "vapor",
+   "material": "плёнка с проклейкой стыков",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L8-insulation": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Утеплитель Knauf TS037",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L8",
+    "Утеплитель Knauf TS037"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L8",
+   "layer": "insulation",
+   "material": "плиты 100×610×1300 в каркасе C89",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L8-membrane": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "СДМ ветрозащита",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L8",
+    "СДМ ветрозащита"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L8",
+   "layer": "membrane",
+   "material": "супердиффузионная мембрана",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L8-hatsteel": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Шляпный профиль 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L8",
+    "Шляпный профиль 20×60"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L8",
+   "layer": "hatsteel",
+   "material": "оцинкованный, вентзазор 20 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L8-profilist": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Профлист С21 VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L8",
+    "Профлист С21 VikingMP E"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L8",
+   "layer": "profilist",
+   "material": "матовое полиэфирное 35 мкм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L8-otliv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Отлив цокольный VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L8",
+    "Отлив цокольный VikingMP E"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L8",
+   "layer": "otliv",
+   "material": "гнутый лист с полимерным покрытием, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L8-setka": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Сетка от грызунов ≤5×5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L8",
+    "Сетка от грызунов ≤5×5"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L8",
+   "layer": "setka",
+   "material": "просечно-вытяжная оцинкованная, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L13-gklv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "ГКЛВ 2×12.5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L13",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 5.059,
+   "height_m": 2.775,
+   "area_m2": 14.04,
+   "panel": "L13",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L13-wagonka": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Вагонка парной",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L13",
+    "Вагонка парной"
+   ],
+   "len_m": 5.059,
+   "height_m": 2.775,
+   "area_m2": 14.04,
+   "panel": "L13",
+   "layer": "wagonka",
+   "material": "липа/осина на бруске, вентзазор",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L13-vapor": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Пароизоляция СИЖ 75",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L13",
+    "Пароизоляция СИЖ 75"
+   ],
+   "len_m": 5.059,
+   "height_m": 2.775,
+   "area_m2": 14.04,
+   "panel": "L13",
+   "layer": "vapor",
+   "material": "плёнка с проклейкой стыков",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L13-foil": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Фольга парной",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L13",
+    "Фольга парной"
+   ],
+   "len_m": 5.059,
+   "height_m": 2.775,
+   "area_m2": 14.04,
+   "panel": "L13",
+   "layer": "foil",
+   "material": "на крафт-бумаге, напуск на стены",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L13-insulation": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Утеплитель Knauf TS037",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L13",
+    "Утеплитель Knauf TS037"
+   ],
+   "len_m": 5.059,
+   "height_m": 2.775,
+   "area_m2": 14.04,
+   "panel": "L13",
+   "layer": "insulation",
+   "material": "плиты 100×610×1300 в каркасе C89",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L13-membrane": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "СДМ ветрозащита",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L13",
+    "СДМ ветрозащита"
+   ],
+   "len_m": 5.059,
+   "height_m": 2.775,
+   "area_m2": 14.04,
+   "panel": "L13",
+   "layer": "membrane",
+   "material": "супердиффузионная мембрана",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L13-hatsteel": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Шляпный профиль 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L13",
+    "Шляпный профиль 20×60"
+   ],
+   "len_m": 5.059,
+   "height_m": 2.775,
+   "area_m2": 14.04,
+   "panel": "L13",
+   "layer": "hatsteel",
+   "material": "оцинкованный, вентзазор 20 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L13-batten": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Брусок 20×40",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L13",
+    "Брусок 20×40"
+   ],
+   "len_m": 5.059,
+   "height_m": 2.775,
+   "area_m2": 14.04,
+   "panel": "L13",
+   "layer": "batten",
+   "material": "вентзазор парной под вагонку",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L13-profilist": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Профлист С21 VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L13",
+    "Профлист С21 VikingMP E"
+   ],
+   "len_m": 5.059,
+   "height_m": 2.775,
+   "area_m2": 14.04,
+   "panel": "L13",
+   "layer": "profilist",
+   "material": "матовое полиэфирное 35 мкм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L13-otliv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Отлив цокольный VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L13",
+    "Отлив цокольный VikingMP E"
+   ],
+   "len_m": 5.059,
+   "height_m": 2.775,
+   "area_m2": 14.04,
+   "panel": "L13",
+   "layer": "otliv",
+   "material": "гнутый лист с полимерным покрытием, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L13-setka": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Сетка от грызунов ≤5×5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L13",
+    "Сетка от грызунов ≤5×5"
+   ],
+   "len_m": 5.059,
+   "height_m": 2.775,
+   "area_m2": 14.04,
+   "panel": "L13",
+   "layer": "setka",
+   "material": "просечно-вытяжная оцинкованная, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L10-gklv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "ГКЛВ 2×12.5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L10",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 6.578,
+   "height_m": 3.473,
+   "area_m2": 22.42,
+   "panel": "L10",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L10-vapor": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Пароизоляция СИЖ 75",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L10",
+    "Пароизоляция СИЖ 75"
+   ],
+   "len_m": 6.578,
+   "height_m": 3.473,
+   "area_m2": 22.42,
+   "panel": "L10",
+   "layer": "vapor",
+   "material": "плёнка с проклейкой стыков",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L10-insulation": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Утеплитель Knauf TS037",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L10",
+    "Утеплитель Knauf TS037"
+   ],
+   "len_m": 6.578,
+   "height_m": 3.473,
+   "area_m2": 22.42,
+   "panel": "L10",
+   "layer": "insulation",
+   "material": "плиты 100×610×1300 в каркасе C89",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L10-membrane": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "СДМ ветрозащита",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L10",
+    "СДМ ветрозащита"
+   ],
+   "len_m": 6.578,
+   "height_m": 3.473,
+   "area_m2": 22.42,
+   "panel": "L10",
+   "layer": "membrane",
+   "material": "супердиффузионная мембрана",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L10-hatsteel": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Шляпный профиль 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L10",
+    "Шляпный профиль 20×60"
+   ],
+   "len_m": 6.578,
+   "height_m": 3.473,
+   "area_m2": 22.42,
+   "panel": "L10",
+   "layer": "hatsteel",
+   "material": "оцинкованный, вентзазор 20 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L10-profilist": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Профлист С21 VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L10",
+    "Профлист С21 VikingMP E"
+   ],
+   "len_m": 6.578,
+   "height_m": 3.473,
+   "area_m2": 22.42,
+   "panel": "L10",
+   "layer": "profilist",
+   "material": "матовое полиэфирное 35 мкм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L10-falshstone": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Фальш-панель плитняк",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L10",
+    "Фальш-панель плитняк"
+   ],
+   "len_m": 6.578,
+   "height_m": 3.473,
+   "area_m2": 22.42,
+   "panel": "L10",
+   "layer": "falshstone",
+   "material": "каменная панель 40 мм ниже окон",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L10-plankwood": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Фальш-панель мостовая",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L10",
+    "Фальш-панель мостовая"
+   ],
+   "len_m": 6.578,
+   "height_m": 3.473,
+   "area_m2": 22.42,
+   "panel": "L10",
+   "layer": "plankwood",
+   "material": "пластик под дерево над окнами",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L10-otkos": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Откосы металлические",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L10",
+    "Откосы металлические"
+   ],
+   "len_m": 6.578,
+   "height_m": 3.473,
+   "area_m2": 22.42,
+   "panel": "L10",
+   "layer": "otkos",
+   "material": "гнутый лист с полимерным покрытием",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L10-otliv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Отлив цокольный VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L10",
+    "Отлив цокольный VikingMP E"
+   ],
+   "len_m": 6.578,
+   "height_m": 3.473,
+   "area_m2": 22.42,
+   "panel": "L10",
+   "layer": "otliv",
+   "material": "гнутый лист с полимерным покрытием, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L10-setka": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Сетка от грызунов ≤5×5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L10",
+    "Сетка от грызунов ≤5×5"
+   ],
+   "len_m": 6.578,
+   "height_m": 3.473,
+   "area_m2": 22.42,
+   "panel": "L10",
+   "layer": "setka",
+   "material": "просечно-вытяжная оцинкованная, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L5-gklv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "ГКЛВ 2×12.5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L5",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 4.545,
+   "height_m": 3.343,
+   "area_m2": 13.93,
+   "panel": "L5",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L5-vapor": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Пароизоляция СИЖ 75",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L5",
+    "Пароизоляция СИЖ 75"
+   ],
+   "len_m": 4.545,
+   "height_m": 3.343,
+   "area_m2": 13.93,
+   "panel": "L5",
+   "layer": "vapor",
+   "material": "плёнка с проклейкой стыков",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L5-insulation": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Утеплитель Knauf TS037",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L5",
+    "Утеплитель Knauf TS037"
+   ],
+   "len_m": 4.545,
+   "height_m": 3.343,
+   "area_m2": 13.93,
+   "panel": "L5",
+   "layer": "insulation",
+   "material": "плиты 100×610×1300 в каркасе C89",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L5-membrane": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "СДМ ветрозащита",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L5",
+    "СДМ ветрозащита"
+   ],
+   "len_m": 4.545,
+   "height_m": 3.343,
+   "area_m2": 13.93,
+   "panel": "L5",
+   "layer": "membrane",
+   "material": "супердиффузионная мембрана",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L5-hatsteel": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Шляпный профиль 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L5",
+    "Шляпный профиль 20×60"
+   ],
+   "len_m": 4.545,
+   "height_m": 3.343,
+   "area_m2": 13.93,
+   "panel": "L5",
+   "layer": "hatsteel",
+   "material": "оцинкованный, вентзазор 20 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L5-profilist": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Профлист С21 VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L5",
+    "Профлист С21 VikingMP E"
+   ],
+   "len_m": 4.545,
+   "height_m": 3.343,
+   "area_m2": 13.93,
+   "panel": "L5",
+   "layer": "profilist",
+   "material": "матовое полиэфирное 35 мкм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L5-falshstone": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Фальш-панель плитняк",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L5",
+    "Фальш-панель плитняк"
+   ],
+   "len_m": 4.545,
+   "height_m": 3.343,
+   "area_m2": 13.93,
+   "panel": "L5",
+   "layer": "falshstone",
+   "material": "каменная панель 40 мм ниже окон",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L5-otkos": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Откосы металлические",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L5",
+    "Откосы металлические"
+   ],
+   "len_m": 4.545,
+   "height_m": 3.343,
+   "area_m2": 13.93,
+   "panel": "L5",
+   "layer": "otkos",
+   "material": "гнутый лист с полимерным покрытием",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L5-otliv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Отлив цокольный VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L5",
+    "Отлив цокольный VikingMP E"
+   ],
+   "len_m": 4.545,
+   "height_m": 3.343,
+   "area_m2": 13.93,
+   "panel": "L5",
+   "layer": "otliv",
+   "material": "гнутый лист с полимерным покрытием, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L5-setka": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Сетка от грызунов ≤5×5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L5",
+    "Сетка от грызунов ≤5×5"
+   ],
+   "len_m": 4.545,
+   "height_m": 3.343,
+   "area_m2": 13.93,
+   "panel": "L5",
+   "layer": "setka",
+   "material": "просечно-вытяжная оцинкованная, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L14-gklv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "ГКЛВ 2×12.5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L14",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 5.589,
+   "height_m": 3.471,
+   "area_m2": 17.48,
+   "panel": "L14",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L14-vapor": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Пароизоляция СИЖ 75",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L14",
+    "Пароизоляция СИЖ 75"
+   ],
+   "len_m": 5.589,
+   "height_m": 3.471,
+   "area_m2": 17.48,
+   "panel": "L14",
+   "layer": "vapor",
+   "material": "плёнка с проклейкой стыков",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L14-insulation": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Утеплитель Knauf TS037",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L14",
+    "Утеплитель Knauf TS037"
+   ],
+   "len_m": 5.589,
+   "height_m": 3.471,
+   "area_m2": 17.48,
+   "panel": "L14",
+   "layer": "insulation",
+   "material": "плиты 100×610×1300 в каркасе C89",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L14-membrane": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "СДМ ветрозащита",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L14",
+    "СДМ ветрозащита"
+   ],
+   "len_m": 5.589,
+   "height_m": 3.471,
+   "area_m2": 17.48,
+   "panel": "L14",
+   "layer": "membrane",
+   "material": "супердиффузионная мембрана",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L14-hatsteel": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Шляпный профиль 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L14",
+    "Шляпный профиль 20×60"
+   ],
+   "len_m": 5.589,
+   "height_m": 3.471,
+   "area_m2": 17.48,
+   "panel": "L14",
+   "layer": "hatsteel",
+   "material": "оцинкованный, вентзазор 20 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L14-profilist": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Профлист С21 VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L14",
+    "Профлист С21 VikingMP E"
+   ],
+   "len_m": 5.589,
+   "height_m": 3.471,
+   "area_m2": 17.48,
+   "panel": "L14",
+   "layer": "profilist",
+   "material": "матовое полиэфирное 35 мкм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L14-falshstone": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Фальш-панель плитняк",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L14",
+    "Фальш-панель плитняк"
+   ],
+   "len_m": 5.589,
+   "height_m": 3.471,
+   "area_m2": 17.48,
+   "panel": "L14",
+   "layer": "falshstone",
+   "material": "каменная панель 40 мм ниже окон",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L14-otkos": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Откосы металлические",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L14",
+    "Откосы металлические"
+   ],
+   "len_m": 5.589,
+   "height_m": 3.471,
+   "area_m2": 17.48,
+   "panel": "L14",
+   "layer": "otkos",
+   "material": "гнутый лист с полимерным покрытием",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L14-otliv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Отлив цокольный VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L14",
+    "Отлив цокольный VikingMP E"
+   ],
+   "len_m": 5.589,
+   "height_m": 3.471,
+   "area_m2": 17.48,
+   "panel": "L14",
+   "layer": "otliv",
+   "material": "гнутый лист с полимерным покрытием, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L14-setka": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Сетка от грызунов ≤5×5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L14",
+    "Сетка от грызунов ≤5×5"
+   ],
+   "len_m": 5.589,
+   "height_m": 3.471,
+   "area_m2": 17.48,
+   "panel": "L14",
+   "layer": "setka",
+   "material": "просечно-вытяжная оцинкованная, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L3-gklv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "ГКЛВ 2×12.5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L3",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 4.293,
+   "height_m": 3.13,
+   "area_m2": 13.44,
+   "panel": "L3",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L3-wagonka": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Вагонка парной",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L3",
+    "Вагонка парной"
+   ],
+   "len_m": 4.293,
+   "height_m": 3.13,
+   "area_m2": 13.44,
+   "panel": "L3",
+   "layer": "wagonka",
+   "material": "липа/осина на бруске, вентзазор",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L3-vapor": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Пароизоляция СИЖ 75",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L3",
+    "Пароизоляция СИЖ 75"
+   ],
+   "len_m": 4.293,
+   "height_m": 3.13,
+   "area_m2": 13.44,
+   "panel": "L3",
+   "layer": "vapor",
+   "material": "плёнка с проклейкой стыков",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L3-foil": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Фольга парной",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L3",
+    "Фольга парной"
+   ],
+   "len_m": 4.293,
+   "height_m": 3.13,
+   "area_m2": 13.44,
+   "panel": "L3",
+   "layer": "foil",
+   "material": "на крафт-бумаге, напуск на стены",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L3-insulation": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Утеплитель Knauf TS037",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L3",
+    "Утеплитель Knauf TS037"
+   ],
+   "len_m": 4.293,
+   "height_m": 3.13,
+   "area_m2": 13.44,
+   "panel": "L3",
+   "layer": "insulation",
+   "material": "плиты 100×610×1300 в каркасе C89",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L3-membrane": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "СДМ ветрозащита",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L3",
+    "СДМ ветрозащита"
+   ],
+   "len_m": 4.293,
+   "height_m": 3.13,
+   "area_m2": 13.44,
+   "panel": "L3",
+   "layer": "membrane",
+   "material": "супердиффузионная мембрана",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L3-hatsteel": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Шляпный профиль 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L3",
+    "Шляпный профиль 20×60"
+   ],
+   "len_m": 4.293,
+   "height_m": 3.13,
+   "area_m2": 13.44,
+   "panel": "L3",
+   "layer": "hatsteel",
+   "material": "оцинкованный, вентзазор 20 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L3-batten": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Брусок 20×40",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L3",
+    "Брусок 20×40"
+   ],
+   "len_m": 4.293,
+   "height_m": 3.13,
+   "area_m2": 13.44,
+   "panel": "L3",
+   "layer": "batten",
+   "material": "вентзазор парной под вагонку",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L3-profilist": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Профлист С21 VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L3",
+    "Профлист С21 VikingMP E"
+   ],
+   "len_m": 4.293,
+   "height_m": 3.13,
+   "area_m2": 13.44,
+   "panel": "L3",
+   "layer": "profilist",
+   "material": "матовое полиэфирное 35 мкм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L3-falshstone": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Фальш-панель плитняк",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L3",
+    "Фальш-панель плитняк"
+   ],
+   "len_m": 4.293,
+   "height_m": 3.13,
+   "area_m2": 13.44,
+   "panel": "L3",
+   "layer": "falshstone",
+   "material": "каменная панель 40 мм ниже окон",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L3-otkos": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Откосы металлические",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L3",
+    "Откосы металлические"
+   ],
+   "len_m": 4.293,
+   "height_m": 3.13,
+   "area_m2": 13.44,
+   "panel": "L3",
+   "layer": "otkos",
+   "material": "гнутый лист с полимерным покрытием",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L3-otliv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Отлив цокольный VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L3",
+    "Отлив цокольный VikingMP E"
+   ],
+   "len_m": 4.293,
+   "height_m": 3.13,
+   "area_m2": 13.44,
+   "panel": "L3",
+   "layer": "otliv",
+   "material": "гнутый лист с полимерным покрытием, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L3-setka": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Сетка от грызунов ≤5×5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L3",
+    "Сетка от грызунов ≤5×5"
+   ],
+   "len_m": 4.293,
+   "height_m": 3.13,
+   "area_m2": 13.44,
+   "panel": "L3",
+   "layer": "setka",
+   "material": "просечно-вытяжная оцинкованная, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L15-gklv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "ГКЛВ 2×12.5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L15",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 4.318,
+   "height_m": 3.167,
+   "area_m2": 13.68,
+   "panel": "L15",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L15-wagonka": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Вагонка парной",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L15",
+    "Вагонка парной"
+   ],
+   "len_m": 4.318,
+   "height_m": 3.167,
+   "area_m2": 13.68,
+   "panel": "L15",
+   "layer": "wagonka",
+   "material": "липа/осина на бруске, вентзазор",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L15-vapor": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Пароизоляция СИЖ 75",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L15",
+    "Пароизоляция СИЖ 75"
+   ],
+   "len_m": 4.318,
+   "height_m": 3.167,
+   "area_m2": 13.68,
+   "panel": "L15",
+   "layer": "vapor",
+   "material": "плёнка с проклейкой стыков",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L15-foil": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Фольга парной",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L15",
+    "Фольга парной"
+   ],
+   "len_m": 4.318,
+   "height_m": 3.167,
+   "area_m2": 13.68,
+   "panel": "L15",
+   "layer": "foil",
+   "material": "на крафт-бумаге, напуск на стены",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L15-insulation": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Утеплитель Knauf TS037",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L15",
+    "Утеплитель Knauf TS037"
+   ],
+   "len_m": 4.318,
+   "height_m": 3.167,
+   "area_m2": 13.68,
+   "panel": "L15",
+   "layer": "insulation",
+   "material": "плиты 100×610×1300 в каркасе C89",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L15-membrane": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "СДМ ветрозащита",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L15",
+    "СДМ ветрозащита"
+   ],
+   "len_m": 4.318,
+   "height_m": 3.167,
+   "area_m2": 13.68,
+   "panel": "L15",
+   "layer": "membrane",
+   "material": "супердиффузионная мембрана",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L15-hatsteel": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Шляпный профиль 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L15",
+    "Шляпный профиль 20×60"
+   ],
+   "len_m": 4.318,
+   "height_m": 3.167,
+   "area_m2": 13.68,
+   "panel": "L15",
+   "layer": "hatsteel",
+   "material": "оцинкованный, вентзазор 20 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L15-batten": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Брусок 20×40",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L15",
+    "Брусок 20×40"
+   ],
+   "len_m": 4.318,
+   "height_m": 3.167,
+   "area_m2": 13.68,
+   "panel": "L15",
+   "layer": "batten",
+   "material": "вентзазор парной под вагонку",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L15-profilist": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Профлист С21 VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L15",
+    "Профлист С21 VikingMP E"
+   ],
+   "len_m": 4.318,
+   "height_m": 3.167,
+   "area_m2": 13.68,
+   "panel": "L15",
+   "layer": "profilist",
+   "material": "матовое полиэфирное 35 мкм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L15-falshstone": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Фальш-панель плитняк",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L15",
+    "Фальш-панель плитняк"
+   ],
+   "len_m": 4.318,
+   "height_m": 3.167,
+   "area_m2": 13.68,
+   "panel": "L15",
+   "layer": "falshstone",
+   "material": "каменная панель 40 мм ниже окон",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L15-otkos": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Откосы металлические",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L15",
+    "Откосы металлические"
+   ],
+   "len_m": 4.318,
+   "height_m": 3.167,
+   "area_m2": 13.68,
+   "panel": "L15",
+   "layer": "otkos",
+   "material": "гнутый лист с полимерным покрытием",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L15-otliv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Отлив цокольный VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L15",
+    "Отлив цокольный VikingMP E"
+   ],
+   "len_m": 4.318,
+   "height_m": 3.167,
+   "area_m2": 13.68,
+   "panel": "L15",
+   "layer": "otliv",
+   "material": "гнутый лист с полимерным покрытием, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L15-setka": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Сетка от грызунов ≤5×5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L15",
+    "Сетка от грызунов ≤5×5"
+   ],
+   "len_m": 4.318,
+   "height_m": 3.167,
+   "area_m2": 13.68,
+   "panel": "L15",
+   "layer": "setka",
+   "material": "просечно-вытяжная оцинкованная, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L2-gklv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "ГКЛВ 2×12.5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L2",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 2.81,
+   "height_m": 3.13,
+   "area_m2": 8.31,
+   "panel": "L2",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L2-wagonka": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Вагонка парной",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L2",
+    "Вагонка парной"
+   ],
+   "len_m": 2.81,
+   "height_m": 3.13,
+   "area_m2": 8.31,
+   "panel": "L2",
+   "layer": "wagonka",
+   "material": "липа/осина на бруске, вентзазор",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L2-vapor": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Пароизоляция СИЖ 75",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L2",
+    "Пароизоляция СИЖ 75"
+   ],
+   "len_m": 2.81,
+   "height_m": 3.13,
+   "area_m2": 8.31,
+   "panel": "L2",
+   "layer": "vapor",
+   "material": "плёнка с проклейкой стыков",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L2-foil": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Фольга парной",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L2",
+    "Фольга парной"
+   ],
+   "len_m": 2.81,
+   "height_m": 3.13,
+   "area_m2": 8.31,
+   "panel": "L2",
+   "layer": "foil",
+   "material": "на крафт-бумаге, напуск на стены",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L2-insulation": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Утеплитель Knauf TS037",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L2",
+    "Утеплитель Knauf TS037"
+   ],
+   "len_m": 2.81,
+   "height_m": 3.13,
+   "area_m2": 8.31,
+   "panel": "L2",
+   "layer": "insulation",
+   "material": "плиты 100×610×1300 в каркасе C89",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L2-membrane": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "СДМ ветрозащита",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L2",
+    "СДМ ветрозащита"
+   ],
+   "len_m": 2.81,
+   "height_m": 3.13,
+   "area_m2": 8.31,
+   "panel": "L2",
+   "layer": "membrane",
+   "material": "супердиффузионная мембрана",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L2-hatsteel": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Шляпный профиль 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L2",
+    "Шляпный профиль 20×60"
+   ],
+   "len_m": 2.81,
+   "height_m": 3.13,
+   "area_m2": 8.31,
+   "panel": "L2",
+   "layer": "hatsteel",
+   "material": "оцинкованный, вентзазор 20 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L2-batten": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Брусок 20×40",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L2",
+    "Брусок 20×40"
+   ],
+   "len_m": 2.81,
+   "height_m": 3.13,
+   "area_m2": 8.31,
+   "panel": "L2",
+   "layer": "batten",
+   "material": "вентзазор парной под вагонку",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L2-profilist": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Профлист С21 VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L2",
+    "Профлист С21 VikingMP E"
+   ],
+   "len_m": 2.81,
+   "height_m": 3.13,
+   "area_m2": 8.31,
+   "panel": "L2",
+   "layer": "profilist",
+   "material": "матовое полиэфирное 35 мкм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L2-otliv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Отлив цокольный VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L2",
+    "Отлив цокольный VikingMP E"
+   ],
+   "len_m": 2.81,
+   "height_m": 3.13,
+   "area_m2": 8.31,
+   "panel": "L2",
+   "layer": "otliv",
+   "material": "гнутый лист с полимерным покрытием, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L2-setka": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Сетка от грызунов ≤5×5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L2",
+    "Сетка от грызунов ≤5×5"
+   ],
+   "len_m": 2.81,
+   "height_m": 3.13,
+   "area_m2": 8.31,
+   "panel": "L2",
+   "layer": "setka",
+   "material": "просечно-вытяжная оцинкованная, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L16-gklv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "ГКЛВ 2×12.5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L16",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 3.109,
+   "height_m": 3.167,
+   "area_m2": 9.25,
+   "panel": "L16",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L16-wagonka": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Вагонка парной",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L16",
+    "Вагонка парной"
+   ],
+   "len_m": 3.109,
+   "height_m": 3.167,
+   "area_m2": 9.25,
+   "panel": "L16",
+   "layer": "wagonka",
+   "material": "липа/осина на бруске, вентзазор",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L16-vapor": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Пароизоляция СИЖ 75",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L16",
+    "Пароизоляция СИЖ 75"
+   ],
+   "len_m": 3.109,
+   "height_m": 3.167,
+   "area_m2": 9.25,
+   "panel": "L16",
+   "layer": "vapor",
+   "material": "плёнка с проклейкой стыков",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L16-foil": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Фольга парной",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L16",
+    "Фольга парной"
+   ],
+   "len_m": 3.109,
+   "height_m": 3.167,
+   "area_m2": 9.25,
+   "panel": "L16",
+   "layer": "foil",
+   "material": "на крафт-бумаге, напуск на стены",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L16-insulation": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Утеплитель Knauf TS037",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L16",
+    "Утеплитель Knauf TS037"
+   ],
+   "len_m": 3.109,
+   "height_m": 3.167,
+   "area_m2": 9.25,
+   "panel": "L16",
+   "layer": "insulation",
+   "material": "плиты 100×610×1300 в каркасе C89",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L16-membrane": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "СДМ ветрозащита",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L16",
+    "СДМ ветрозащита"
+   ],
+   "len_m": 3.109,
+   "height_m": 3.167,
+   "area_m2": 9.25,
+   "panel": "L16",
+   "layer": "membrane",
+   "material": "супердиффузионная мембрана",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L16-hatsteel": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Шляпный профиль 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L16",
+    "Шляпный профиль 20×60"
+   ],
+   "len_m": 3.109,
+   "height_m": 3.167,
+   "area_m2": 9.25,
+   "panel": "L16",
+   "layer": "hatsteel",
+   "material": "оцинкованный, вентзазор 20 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L16-batten": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Брусок 20×40",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L16",
+    "Брусок 20×40"
+   ],
+   "len_m": 3.109,
+   "height_m": 3.167,
+   "area_m2": 9.25,
+   "panel": "L16",
+   "layer": "batten",
+   "material": "вентзазор парной под вагонку",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L16-profilist": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Профлист С21 VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L16",
+    "Профлист С21 VikingMP E"
+   ],
+   "len_m": 3.109,
+   "height_m": 3.167,
+   "area_m2": 9.25,
+   "panel": "L16",
+   "layer": "profilist",
+   "material": "матовое полиэфирное 35 мкм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L16-otliv": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Отлив цокольный VikingMP E",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L16",
+    "Отлив цокольный VikingMP E"
+   ],
+   "len_m": 3.109,
+   "height_m": 3.167,
+   "area_m2": 9.25,
+   "panel": "L16",
+   "layer": "otliv",
+   "material": "гнутый лист с полимерным покрытием, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L16-setka": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Сетка от грызунов ≤5×5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L16",
+    "Сетка от грызунов ≤5×5"
+   ],
+   "len_m": 3.109,
+   "height_m": 3.167,
+   "area_m2": 9.25,
+   "panel": "L16",
+   "layer": "setka",
+   "material": "просечно-вытяжная оцинкованная, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "partition-L6-insulation": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Вата 50 звукоизоляция",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L6",
+    "Вата 50 звукоизоляция"
+   ],
+   "len_m": 1.41,
+   "panel": "L6",
+   "layer": "insulation",
+   "material": "в толще каркаса C89",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L6-gklv-plus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "ГКЛВ 2×12.5 сторона +n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L6",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 1.41,
+   "panel": "L6",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L6-tile-plus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Аквапанель+керамогранит сторона +n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L6",
+    "Аквапанель+керамогранит"
+   ],
+   "len_m": 1.41,
+   "panel": "L6",
+   "layer": "tile",
+   "material": "ГВЛВ 2×12.5 + плитка C2",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L6-gklv-minus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "ГКЛВ 2×12.5 сторона −n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L6",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 1.41,
+   "panel": "L6",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L6-tile-minus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Аквапанель+керамогранит сторона −n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L6",
+    "Аквапанель+керамогранит"
+   ],
+   "len_m": 1.41,
+   "panel": "L6",
+   "layer": "tile",
+   "material": "ГВЛВ 2×12.5 + плитка C2",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L7-insulation": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Вата 50 звукоизоляция",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L7",
+    "Вата 50 звукоизоляция"
+   ],
+   "len_m": 3.119,
+   "panel": "L7",
+   "layer": "insulation",
+   "material": "в толще каркаса C89",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L7-tile-plus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Аквапанель+керамогранит сторона +n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L7",
+    "Аквапанель+керамогранит"
+   ],
+   "len_m": 3.119,
+   "panel": "L7",
+   "layer": "tile",
+   "material": "ГВЛВ 2×12.5 + плитка C2",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L7-gklv-plus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "ГКЛВ 2×12.5 сторона +n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L7",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 3.119,
+   "panel": "L7",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L7-gklv-minus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "ГКЛВ 2×12.5 сторона −n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L7",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 3.119,
+   "panel": "L7",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L9-insulation": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Вата 50 звукоизоляция",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L9",
+    "Вата 50 звукоизоляция"
+   ],
+   "len_m": 5.066,
+   "panel": "L9",
+   "layer": "insulation",
+   "material": "в толще каркаса C89",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L9-tile-plus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Аквапанель+керамогранит сторона +n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L9",
+    "Аквапанель+керамогранит"
+   ],
+   "len_m": 5.066,
+   "panel": "L9",
+   "layer": "tile",
+   "material": "ГВЛВ 2×12.5 + плитка C2",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L9-gklv-plus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "ГКЛВ 2×12.5 сторона +n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L9",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 5.066,
+   "panel": "L9",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L9-gklv-minus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "ГКЛВ 2×12.5 сторона −n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L9",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 5.066,
+   "panel": "L9",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L9-tile-minus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Аквапанель+керамогранит сторона −n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L9",
+    "Аквапанель+керамогранит"
+   ],
+   "len_m": 5.066,
+   "panel": "L9",
+   "layer": "tile",
+   "material": "ГВЛВ 2×12.5 + плитка C2",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L11-insulation": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Вата 50 звукоизоляция",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L11",
+    "Вата 50 звукоизоляция"
+   ],
+   "len_m": 3.119,
+   "panel": "L11",
+   "layer": "insulation",
+   "material": "в толще каркаса C89",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L11-tile-plus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Аквапанель+керамогранит сторона +n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L11",
+    "Аквапанель+керамогранит"
+   ],
+   "len_m": 3.119,
+   "panel": "L11",
+   "layer": "tile",
+   "material": "ГВЛВ 2×12.5 + плитка C2",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L11-gklv-plus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "ГКЛВ 2×12.5 сторона +n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L11",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 3.119,
+   "panel": "L11",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L11-gklv-minus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "ГКЛВ 2×12.5 сторона −n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L11",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 3.119,
+   "panel": "L11",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L12-insulation": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Вата 50 звукоизоляция",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L12",
+    "Вата 50 звукоизоляция"
+   ],
+   "len_m": 1.41,
+   "panel": "L12",
+   "layer": "insulation",
+   "material": "в толще каркаса C89",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L12-gklv-plus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "ГКЛВ 2×12.5 сторона +n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L12",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 1.41,
+   "panel": "L12",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L12-tile-plus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Аквапанель+керамогранит сторона +n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L12",
+    "Аквапанель+керамогранит"
+   ],
+   "len_m": 1.41,
+   "panel": "L12",
+   "layer": "tile",
+   "material": "ГВЛВ 2×12.5 + плитка C2",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L12-gklv-minus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "ГКЛВ 2×12.5 сторона −n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L12",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 1.41,
+   "panel": "L12",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L12-tile-minus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Аквапанель+керамогранит сторона −n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L12",
+    "Аквапанель+керамогранит"
+   ],
+   "len_m": 1.41,
+   "panel": "L12",
+   "layer": "tile",
+   "material": "ГВЛВ 2×12.5 + плитка C2",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L5-insulation": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Вата 50 звукоизоляция",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L5",
+    "Вата 50 звукоизоляция"
+   ],
+   "len_m": 2.854,
+   "panel": "L5",
+   "layer": "insulation",
+   "material": "в толще каркаса C89",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L5-gklv-plus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "ГКЛВ 2×12.5 сторона +n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L5",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 2.854,
+   "panel": "L5",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L5-tile-plus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Аквапанель+керамогранит сторона +n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L5",
+    "Аквапанель+керамогранит"
+   ],
+   "len_m": 2.854,
+   "panel": "L5",
+   "layer": "tile",
+   "material": "ГВЛВ 2×12.5 + плитка C2",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L5-gklv-minus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "ГКЛВ 2×12.5 сторона −n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L5",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 2.854,
+   "panel": "L5",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L5-wagonka-minus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Вагонка парной сторона −n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L5",
+    "Вагонка парной"
+   ],
+   "len_m": 2.854,
+   "panel": "L5",
+   "layer": "wagonka",
+   "material": "липа/осина",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L5-foil-minus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Фольга парной сторона −n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L5",
+    "Фольга парной"
+   ],
+   "len_m": 2.854,
+   "panel": "L5",
+   "layer": "foil",
+   "material": "на крафт-бумаге",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L14-insulation": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Вата 50 звукоизоляция",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L14",
+    "Вата 50 звукоизоляция"
+   ],
+   "len_m": 3.153,
+   "panel": "L14",
+   "layer": "insulation",
+   "material": "в толще каркаса C89",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L14-gklv-plus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "ГКЛВ 2×12.5 сторона +n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L14",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 3.153,
+   "panel": "L14",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L14-wagonka-plus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Вагонка парной сторона +n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L14",
+    "Вагонка парной"
+   ],
+   "len_m": 3.153,
+   "panel": "L14",
+   "layer": "wagonka",
+   "material": "липа/осина",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L14-foil-plus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Фольга парной сторона +n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L14",
+    "Фольга парной"
+   ],
+   "len_m": 3.153,
+   "panel": "L14",
+   "layer": "foil",
+   "material": "на крафт-бумаге",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L14-gklv-minus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "ГКЛВ 2×12.5 сторона −n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L14",
+    "ГКЛВ 2×12.5"
+   ],
+   "len_m": 3.153,
+   "panel": "L14",
+   "layer": "gklv",
+   "material": "гипсокартон влагостойкий, 2 слоя",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "partition-L14-tile-minus": {
+   "kind": "partition",
+   "sys": "partition",
+   "label": "Аквапанель+керамогранит сторона −n",
+   "module": "partitions",
+   "grp": [
+    "Перегородки",
+    "L14",
+    "Аквапанель+керамогранит"
+   ],
+   "len_m": 3.153,
+   "panel": "L14",
+   "layer": "tile",
+   "material": "ГВЛВ 2×12.5 + плитка C2",
+   "profile": "перегородка каркасная C89 + вата 50, обшивка по программе комнат"
+  },
+  "floorpie-fmembrane": {
+   "kind": "floor_pie",
+   "sys": "floor_pie",
+   "label": "Гидроизоляция Изоспан А",
+   "module": "floor_pie",
+   "grp": [
+    "Пирог пола",
+    "Гидроизоляция Изоспан А"
+   ],
+   "layer": "fmembrane",
+   "material": "цокольное перекрытие, проклейка DELTA Multi Band",
+   "profile": "пирог цокольного перекрытия по смете docs/21"
+  },
+  "floorpie-fwool": {
+   "kind": "floor_pie",
+   "sys": "floor_pie",
+   "label": "Вата Knauf TS037",
+   "module": "floor_pie",
+   "grp": [
+    "Пирог пола",
+    "Вата Knauf TS037"
+   ],
+   "layer": "fwool",
+   "material": "утепление цокольного перекрытия в толще кассеты",
+   "profile": "пирог цокольного перекрытия по смете docs/21"
+  },
+  "floorpie-fosp": {
+   "kind": "floor_pie",
+   "sys": "floor_pie",
+   "label": "ОСП 12 черновой пол",
+   "module": "floor_pie",
+   "grp": [
+    "Пирог пола",
+    "ОСП 12 черновой пол"
+   ],
+   "layer": "fosp",
+   "material": "26 листов 63 м² по смете",
+   "profile": "пирог цокольного перекрытия по смете docs/21"
+  },
+  "floorpie-fcsp": {
+   "kind": "floor_pie",
+   "sys": "floor_pie",
+   "label": "ЦСП 12 поверх ОСП",
+   "module": "floor_pie",
+   "grp": [
+    "Пирог пола",
+    "ЦСП 12 поверх ОСП"
+   ],
+   "layer": "fcsp",
+   "material": "1 слой 63 м² по смете",
+   "profile": "пирог цокольного перекрытия по смете docs/21"
+  },
+  "floorpie-ftile": {
+   "kind": "floor_pie",
+   "sys": "floor_pie",
+   "label": "Кафель пола — мокрые зоны",
+   "module": "floor_pie",
+   "grp": [
+    "Пирог пола",
+    "Кафель пола — мокрые зоны"
+   ],
+   "layer": "ftile",
+   "material": "бассейновая 100×100, С/У и душевые",
+   "profile": "пирог цокольного перекрытия по смете docs/21"
+  },
+  "floorpie-fdeck": {
+   "kind": "floor_pie",
+   "sys": "floor_pie",
+   "label": "Деревянный пол — парные",
+   "module": "floor_pie",
+   "grp": [
+    "Пирог пола",
+    "Деревянный пол — парные"
+   ],
+   "layer": "fdeck",
+   "material": "вагонка штиль как на стенах",
+   "profile": "пирог цокольного перекрытия по смете docs/21"
+  },
+  "floorpie-fcarpet": {
+   "kind": "floor_pie",
+   "sys": "floor_pie",
+   "label": "Ковролин — комнаты отдыха",
+   "module": "floor_pie",
+   "grp": [
+    "Пирог пола",
+    "Ковролин — комнаты отдыха"
+   ],
+   "layer": "fcarpet",
+   "material": "серо-фисташковый",
+   "profile": "пирог цокольного перекрытия по смете docs/21"
+  },
+  "trim-L10-L5": {
+   "kind": "corner_trim",
+   "sys": "wall_sandwich",
+   "label": "Угловая планка L10×L5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "Угловые планки",
+    "L10×L5"
+   ],
+   "len_m": 0.16,
+   "height_m": 3.359,
+   "material": "гнутый лист с полимерным покрытием, полки 80 мм",
+   "profile": "угол 80.7°, добор по смете",
+   "angle_deg": 80.7
+  },
+  "cornerfill-L10-L5": {
+   "kind": "corner_fill",
+   "sys": "wall_sandwich",
+   "label": "Заполнение угла L10×L5",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "Угловые планки",
+    "L10×L5"
+   ],
+   "material": "минвата в угловом кармане",
+   "profile": "утепление угла вприкрыть"
+  },
+  "trim-L10-L14": {
+   "kind": "corner_trim",
+   "sys": "wall_sandwich",
+   "label": "Угловая планка L10×L14",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "Угловые планки",
+    "L10×L14"
+   ],
+   "len_m": 0.16,
+   "height_m": 3.491,
+   "material": "гнутый лист с полимерным покрытием, полки 80 мм",
+   "profile": "угол 80.7°, добор по смете",
+   "angle_deg": 80.7
+  },
+  "cornerfill-L10-L14": {
+   "kind": "corner_fill",
+   "sys": "wall_sandwich",
+   "label": "Заполнение угла L10×L14",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "Угловые планки",
+    "L10×L14"
+   ],
+   "material": "минвата в угловом кармане",
+   "profile": "утепление угла вприкрыть"
+  },
+  "trim-L5-L3": {
+   "kind": "corner_trim",
+   "sys": "wall_sandwich",
+   "label": "Угловая планка L5×L3",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "Угловые планки",
+    "L5×L3"
+   ],
+   "len_m": 0.16,
+   "height_m": 3.156,
+   "material": "гнутый лист с полимерным покрытием, полки 80 мм",
+   "profile": "угол 90.0°, добор по смете",
+   "angle_deg": 90.0
+  },
+  "cornerfill-L5-L3": {
+   "kind": "corner_fill",
+   "sys": "wall_sandwich",
+   "label": "Заполнение угла L5×L3",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "Угловые планки",
+    "L5×L3"
+   ],
+   "material": "минвата в угловом кармане",
+   "profile": "утепление угла вприкрыть"
+  },
+  "trim-L14-L15": {
+   "kind": "corner_trim",
+   "sys": "wall_sandwich",
+   "label": "Угловая планка L14×L15",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "Угловые планки",
+    "L14×L15"
+   ],
+   "len_m": 0.16,
+   "height_m": 3.193,
+   "material": "гнутый лист с полимерным покрытием, полки 80 мм",
+   "profile": "угол 90.0°, добор по смете",
+   "angle_deg": 90.0
+  },
+  "cornerfill-L14-L15": {
+   "kind": "corner_fill",
+   "sys": "wall_sandwich",
+   "label": "Заполнение угла L14×L15",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "Угловые планки",
+    "L14×L15"
+   ],
+   "material": "минвата в угловом кармане",
+   "profile": "утепление угла вприкрыть"
+  },
+  "trim-L3-L2": {
+   "kind": "corner_trim",
+   "sys": "wall_sandwich",
+   "label": "Угловая планка L3×L2",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "Угловые планки",
+    "L3×L2"
+   ],
+   "len_m": 0.16,
+   "height_m": 3.146,
+   "material": "гнутый лист с полимерным покрытием, полки 80 мм",
+   "profile": "угол 90.0°, добор по смете",
+   "angle_deg": 90.0
+  },
+  "cornerfill-L3-L2": {
+   "kind": "corner_fill",
+   "sys": "wall_sandwich",
+   "label": "Заполнение угла L3×L2",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "Угловые планки",
+    "L3×L2"
+   ],
+   "material": "минвата в угловом кармане",
+   "profile": "утепление угла вприкрыть"
+  },
+  "trim-L15-L16": {
+   "kind": "corner_trim",
+   "sys": "wall_sandwich",
+   "label": "Угловая планка L15×L16",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "Угловые планки",
+    "L15×L16"
+   ],
+   "len_m": 0.16,
+   "height_m": 3.183,
+   "material": "гнутый лист с полимерным покрытием, полки 80 мм",
+   "profile": "угол 90.0°, добор по смете",
+   "angle_deg": 90.0
+  },
+  "cornerfill-L15-L16": {
+   "kind": "corner_fill",
+   "sys": "wall_sandwich",
+   "label": "Заполнение угла L15×L16",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "Угловые планки",
+    "L15×L16"
+   ],
+   "material": "минвата в угловом кармане",
+   "profile": "утепление угла вприкрыть"
+  },
+  "roofpie-wool": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "Вата кровли Knauf TS037",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "минвата 240 мм между ферм",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "roofpie-rmembrane": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "СДМ кровли",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "супердиффузионная мембрана с выводом на капельник",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "roofpie-counter": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "Контробрешётка кровли",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "спаренный шляпный 20+20 вдоль ската, шаг 600",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "roofpie-obreshetka": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "Обрешётка кровли",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "шляпный 20×60 поперёк ската, шаг 350",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "roofpie-ceilhat": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "Подшивка потолка шляпная",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "шляпный 20×60 шаг 400",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "roofpie-rprofilist": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "Профлист кровли С21",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "С-21×1000 VikingMP E, саморезы в верхнюю волну",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "roofpie-sizh": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "СИЖ кровли",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "пароизоляция под нижними поясами ферм",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "roofpie-rgklv~Душевая 2": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "Потолок ГКЛВ — Душевая 2",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "влагостойкий ГКЛВ 12.5 мм",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "roofpie-rgklv~Комната отдыха 2": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "Потолок ГКЛВ — Комната отдыха 2",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "влагостойкий ГКЛВ 12.5 мм",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "roofpie-rgklv~С/У 2": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "Потолок ГКЛВ — С/У 2",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "влагостойкий ГКЛВ 12.5 мм",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "roofpie-rgklv~Душевая 1": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "Потолок ГКЛВ — Душевая 1",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "влагостойкий ГКЛВ 12.5 мм",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "roofpie-rgklv~Комната отдыха 1": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "Потолок ГКЛВ — Комната отдыха 1",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "влагостойкий ГКЛВ 12.5 мм",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "roofpie-rgklv~С/У 1": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "Потолок ГКЛВ — С/У 1",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "влагостойкий ГКЛВ 12.5 мм",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "roofpie-rssoffit": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "rssoffit",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "roofpie-smembrane": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "Ветрозащита потолка парной",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "паропроницаемая мембрана, R-SAUNA",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "roofpie-swool": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "Вата потолка парной",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "Knauf TS037 200 мм в 2 слоя, R-SAUNA",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "roofpie-sfoil": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "Фольга потолка парной",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "фольга на крафт-бумаге, напуск 150 на стены",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "roofpie-sbatten": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "Брусок потолка парной",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "сухой строганый 20×40 шаг 400",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "roofpie-swagonka": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "Вагонка потолка парной",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "липа/осина, R-SAUNA",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "roofpie-edging": {
+   "kind": "roof_pie",
+   "sys": "roof_pie",
+   "label": "Планки кромок кровли",
+   "module": "roof_pie",
+   "grp": [
+    "Пирог кровли"
+   ],
+   "material": "торцевые/карнизные гнутые VikingMP E, капельник — Узел 4 ТЗ",
+   "profile": "ТЗ 4.1/4.2, моноскат 7°"
+  },
+  "door-DN1": {
+   "kind": "door",
+   "sys": "door",
+   "label": "Дверь DN1 (L14)",
+   "module": "door",
+   "grp": [
+    "Двери"
+   ],
+   "len_m": 1.47,
+   "height_m": 2.16,
+   "mark": "DN1",
+   "panel": "L14",
+   "spec": "ДН1 ПВХ70 1500×2340, активная створка левая изнутри",
+   "profile": "двухстворчатая остеклённая ПВХ70, импосты, активная открыта 45°",
+   "material": "ПВХ RAL-9005 муар, стекло Solar"
+  },
+  "door-DN2": {
+   "kind": "door",
+   "sys": "door",
+   "label": "Дверь DN2 (L5)",
+   "module": "door",
+   "grp": [
+    "Двери"
+   ],
+   "len_m": 1.47,
+   "height_m": 2.16,
+   "mark": "DN2",
+   "panel": "L5",
+   "spec": "ДН2 ПВХ70 1500×2340, активная створка правая изнутри",
+   "profile": "двухстворчатая остеклённая ПВХ70, импосты, активная открыта 45°",
+   "material": "ПВХ RAL-9005 муар, стекло Solar"
+  },
+  "door-DV1-su": {
+   "kind": "door",
+   "sys": "door",
+   "label": "Дверь ДВ1 (L11, С/У 1)",
+   "module": "door",
+   "grp": [
+    "Двери"
+   ],
+   "len_m": 0.869,
+   "height_m": 2.179,
+   "mark": "ДВ1",
+   "panel": "L11",
+   "spec": "ДВ1 ПВХ70 900, от себя вправо, сэндвич-панель",
+   "profile": "двухстворчатая остеклённая ПВХ70, импосты, активная открыта 45°",
+   "material": "ПВХ RAL-9005 муар, стекло Solar"
+  },
+  "door-DV1-dush": {
+   "kind": "door",
+   "sys": "door",
+   "label": "Дверь ДВ1 (L11, Душевая 1)",
+   "module": "door",
+   "grp": [
+    "Двери"
+   ],
+   "len_m": 0.871,
+   "height_m": 2.179,
+   "mark": "ДВ1",
+   "panel": "L11",
+   "spec": "ДВ1 ПВХ70 900, от себя вправо, сэндвич-панель",
+   "profile": "двухстворчатая остеклённая ПВХ70, импосты, активная открыта 45°",
+   "material": "ПВХ RAL-9005 муар, стекло Solar"
+  },
+  "door-DV2-su": {
+   "kind": "door",
+   "sys": "door",
+   "label": "Дверь ДВ2 (L7, С/У 2)",
+   "module": "door",
+   "grp": [
+    "Двери"
+   ],
+   "len_m": 0.869,
+   "height_m": 2.179,
+   "mark": "ДВ2",
+   "panel": "L7",
+   "spec": "ДВ2 ПВХ70 900, от себя влево, сэндвич-панель",
+   "profile": "двухстворчатая остеклённая ПВХ70, импосты, активная открыта 45°",
+   "material": "ПВХ RAL-9005 муар, стекло Solar"
+  },
+  "door-DV2-dush": {
+   "kind": "door",
+   "sys": "door",
+   "label": "Дверь ДВ2 (L7, Душевая 2)",
+   "module": "door",
+   "grp": [
+    "Двери"
+   ],
+   "len_m": 0.871,
+   "height_m": 2.179,
+   "mark": "ДВ2",
+   "panel": "L7",
+   "spec": "ДВ2 ПВХ70 900, от себя влево, сэндвич-панель",
+   "profile": "двухстворчатая остеклённая ПВХ70, импосты, активная открыта 45°",
+   "material": "ПВХ RAL-9005 муар, стекло Solar"
+  }
+ }
+}
