@@ -3165,24 +3165,6 @@
    "material": "просечно-вытяжная оцинкованная, Узел 3 ТЗ",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
-  "sandwich-L4-gklv": {
-   "kind": "wall_sandwich",
-   "sys": "wall_sandwich",
-   "label": "ГКЛВ 2×12.5",
-   "module": "wall_sandwich",
-   "grp": [
-    "Сэндвич стен",
-    "L4",
-    "ГКЛВ 2×12.5"
-   ],
-   "len_m": 3.208,
-   "height_m": 2.775,
-   "area_m2": 8.9,
-   "panel": "L4",
-   "layer": "gklv",
-   "material": "гипсокартон влагостойкий, 2 слоя",
-   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
-  },
   "sandwich-L4-tile": {
    "kind": "wall_sandwich",
    "sys": "wall_sandwich",
@@ -3343,24 +3325,6 @@
    "panel": "L4",
    "layer": "setka",
    "material": "просечно-вытяжная оцинкованная, Узел 3 ТЗ",
-   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
-  },
-  "sandwich-L8-gklv": {
-   "kind": "wall_sandwich",
-   "sys": "wall_sandwich",
-   "label": "ГКЛВ 2×12.5",
-   "module": "wall_sandwich",
-   "grp": [
-    "Сэндвич стен",
-    "L8",
-    "ГКЛВ 2×12.5"
-   ],
-   "len_m": 3.208,
-   "height_m": 2.775,
-   "area_m2": 8.9,
-   "panel": "L8",
-   "layer": "gklv",
-   "material": "гипсокартон влагостойкий, 2 слоя",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
   "sandwich-L8-tile": {
@@ -4353,24 +4317,6 @@
    "material": "просечно-вытяжная оцинкованная, Узел 3 ТЗ",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
-  "sandwich-L3-gklv": {
-   "kind": "wall_sandwich",
-   "sys": "wall_sandwich",
-   "label": "ГКЛВ 2×12.5",
-   "module": "wall_sandwich",
-   "grp": [
-    "Сэндвич стен",
-    "L3",
-    "ГКЛВ 2×12.5"
-   ],
-   "len_m": 4.293,
-   "height_m": 3.13,
-   "area_m2": 13.44,
-   "panel": "L3",
-   "layer": "gklv",
-   "material": "гипсокартон влагостойкий, 2 слоя",
-   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
-  },
   "sandwich-L3-wagonka": {
    "kind": "wall_sandwich",
    "sys": "wall_sandwich",
@@ -4387,24 +4333,6 @@
    "panel": "L3",
    "layer": "wagonka",
    "material": "липа/осина на бруске, вентзазор",
-   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
-  },
-  "sandwich-L3-vapor": {
-   "kind": "wall_sandwich",
-   "sys": "wall_sandwich",
-   "label": "Пароизоляция СИЖ 75",
-   "module": "wall_sandwich",
-   "grp": [
-    "Сэндвич стен",
-    "L3",
-    "Пароизоляция СИЖ 75"
-   ],
-   "len_m": 4.293,
-   "height_m": 3.13,
-   "area_m2": 13.44,
-   "panel": "L3",
-   "layer": "vapor",
-   "material": "плёнка с проклейкой стыков",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
   "sandwich-L3-foil": {
@@ -4587,24 +4515,6 @@
    "material": "просечно-вытяжная оцинкованная, Узел 3 ТЗ",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
-  "sandwich-L15-gklv": {
-   "kind": "wall_sandwich",
-   "sys": "wall_sandwich",
-   "label": "ГКЛВ 2×12.5",
-   "module": "wall_sandwich",
-   "grp": [
-    "Сэндвич стен",
-    "L15",
-    "ГКЛВ 2×12.5"
-   ],
-   "len_m": 4.318,
-   "height_m": 3.167,
-   "area_m2": 13.68,
-   "panel": "L15",
-   "layer": "gklv",
-   "material": "гипсокартон влагостойкий, 2 слоя",
-   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
-  },
   "sandwich-L15-wagonka": {
    "kind": "wall_sandwich",
    "sys": "wall_sandwich",
@@ -4621,24 +4531,6 @@
    "panel": "L15",
    "layer": "wagonka",
    "material": "липа/осина на бруске, вентзазор",
-   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
-  },
-  "sandwich-L15-vapor": {
-   "kind": "wall_sandwich",
-   "sys": "wall_sandwich",
-   "label": "Пароизоляция СИЖ 75",
-   "module": "wall_sandwich",
-   "grp": [
-    "Сэндвич стен",
-    "L15",
-    "Пароизоляция СИЖ 75"
-   ],
-   "len_m": 4.318,
-   "height_m": 3.167,
-   "area_m2": 13.68,
-   "panel": "L15",
-   "layer": "vapor",
-   "material": "плёнка с проклейкой стыков",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
   "sandwich-L15-foil": {
@@ -4821,24 +4713,6 @@
    "material": "просечно-вытяжная оцинкованная, Узел 3 ТЗ",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
-  "sandwich-L2-gklv": {
-   "kind": "wall_sandwich",
-   "sys": "wall_sandwich",
-   "label": "ГКЛВ 2×12.5",
-   "module": "wall_sandwich",
-   "grp": [
-    "Сэндвич стен",
-    "L2",
-    "ГКЛВ 2×12.5"
-   ],
-   "len_m": 2.81,
-   "height_m": 3.13,
-   "area_m2": 8.31,
-   "panel": "L2",
-   "layer": "gklv",
-   "material": "гипсокартон влагостойкий, 2 слоя",
-   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
-  },
   "sandwich-L2-wagonka": {
    "kind": "wall_sandwich",
    "sys": "wall_sandwich",
@@ -4855,24 +4729,6 @@
    "panel": "L2",
    "layer": "wagonka",
    "material": "липа/осина на бруске, вентзазор",
-   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
-  },
-  "sandwich-L2-vapor": {
-   "kind": "wall_sandwich",
-   "sys": "wall_sandwich",
-   "label": "Пароизоляция СИЖ 75",
-   "module": "wall_sandwich",
-   "grp": [
-    "Сэндвич стен",
-    "L2",
-    "Пароизоляция СИЖ 75"
-   ],
-   "len_m": 2.81,
-   "height_m": 3.13,
-   "area_m2": 8.31,
-   "panel": "L2",
-   "layer": "vapor",
-   "material": "плёнка с проклейкой стыков",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
   "sandwich-L2-foil": {
@@ -4947,24 +4803,6 @@
    "material": "решётка 600×600 оцинкованная, вентзазор 40 мм",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
-  "sandwich-L2-hatsub": {
-   "kind": "wall_sandwich",
-   "sys": "wall_sandwich",
-   "label": "Подсистема внутр. 20×60",
-   "module": "wall_sandwich",
-   "grp": [
-    "Сэндвич стен",
-    "L2",
-    "Подсистема внутр. 20×60"
-   ],
-   "len_m": 2.81,
-   "height_m": 3.13,
-   "area_m2": 8.31,
-   "panel": "L2",
-   "layer": "hatsub",
-   "material": "шляпный профиль шаг 400, сервисный зазор",
-   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
-  },
   "sandwich-L2-batten": {
    "kind": "wall_sandwich",
    "sys": "wall_sandwich",
@@ -5037,24 +4875,6 @@
    "material": "просечно-вытяжная оцинкованная, Узел 3 ТЗ",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
-  "sandwich-L16-gklv": {
-   "kind": "wall_sandwich",
-   "sys": "wall_sandwich",
-   "label": "ГКЛВ 2×12.5",
-   "module": "wall_sandwich",
-   "grp": [
-    "Сэндвич стен",
-    "L16",
-    "ГКЛВ 2×12.5"
-   ],
-   "len_m": 3.109,
-   "height_m": 3.167,
-   "area_m2": 9.25,
-   "panel": "L16",
-   "layer": "gklv",
-   "material": "гипсокартон влагостойкий, 2 слоя",
-   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
-  },
   "sandwich-L16-wagonka": {
    "kind": "wall_sandwich",
    "sys": "wall_sandwich",
@@ -5071,24 +4891,6 @@
    "panel": "L16",
    "layer": "wagonka",
    "material": "липа/осина на бруске, вентзазор",
-   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
-  },
-  "sandwich-L16-vapor": {
-   "kind": "wall_sandwich",
-   "sys": "wall_sandwich",
-   "label": "Пароизоляция СИЖ 75",
-   "module": "wall_sandwich",
-   "grp": [
-    "Сэндвич стен",
-    "L16",
-    "Пароизоляция СИЖ 75"
-   ],
-   "len_m": 3.109,
-   "height_m": 3.167,
-   "area_m2": 9.25,
-   "panel": "L16",
-   "layer": "vapor",
-   "material": "плёнка с проклейкой стыков",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
   "sandwich-L16-foil": {
@@ -5161,24 +4963,6 @@
    "panel": "L16",
    "layer": "hatsteel",
    "material": "решётка 600×600 оцинкованная, вентзазор 40 мм",
-   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
-  },
-  "sandwich-L16-hatsub": {
-   "kind": "wall_sandwich",
-   "sys": "wall_sandwich",
-   "label": "Подсистема внутр. 20×60",
-   "module": "wall_sandwich",
-   "grp": [
-    "Сэндвич стен",
-    "L16",
-    "Подсистема внутр. 20×60"
-   ],
-   "len_m": 3.109,
-   "height_m": 3.167,
-   "area_m2": 9.25,
-   "panel": "L16",
-   "layer": "hatsub",
-   "material": "шляпный профиль шаг 400, сервисный зазор",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
   "sandwich-L16-batten": {
