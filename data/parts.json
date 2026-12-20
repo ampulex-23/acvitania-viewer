@@ -3903,6 +3903,24 @@
    "material": "гнутый лист с полимерным покрытием, Узел 3 ТЗ",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
+  "sandwich-L10-otlivwin": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Отливы подоконные",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L10",
+    "Отливы подоконные"
+   ],
+   "len_m": 6.578,
+   "height_m": 3.473,
+   "area_m2": 22.42,
+   "panel": "L10",
+   "layer": "otlivwin",
+   "material": "гнутый лист поверх кромки камня/профлиста, рога 30 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
   "sandwich-L10-setka": {
    "kind": "wall_sandwich",
    "sys": "wall_sandwich",
@@ -4497,6 +4515,24 @@
    "material": "гнутый лист с полимерным покрытием, Узел 3 ТЗ",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
+  "sandwich-L3-otlivwin": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Отливы подоконные",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L3",
+    "Отливы подоконные"
+   ],
+   "len_m": 4.293,
+   "height_m": 3.13,
+   "area_m2": 13.44,
+   "panel": "L3",
+   "layer": "otlivwin",
+   "material": "гнутый лист поверх кромки камня/профлиста, рога 30 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
   "sandwich-L3-setka": {
    "kind": "wall_sandwich",
    "sys": "wall_sandwich",
@@ -4693,6 +4729,24 @@
    "panel": "L15",
    "layer": "otliv",
    "material": "гнутый лист с полимерным покрытием, Узел 3 ТЗ",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L15-otlivwin": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Отливы подоконные",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L15",
+    "Отливы подоконные"
+   ],
+   "len_m": 4.318,
+   "height_m": 3.167,
+   "area_m2": 13.68,
+   "panel": "L15",
+   "layer": "otlivwin",
+   "material": "гнутый лист поверх кромки камня/профлиста, рога 30 мм",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
   "sandwich-L15-setka": {
