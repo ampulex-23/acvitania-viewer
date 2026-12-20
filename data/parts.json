@@ -3060,19 +3060,37 @@
   "sandwich-L1-hatsteel": {
    "kind": "wall_sandwich",
    "sys": "wall_sandwich",
-   "label": "Шляпный профиль 20×60",
+   "label": "Контробрешётка фасада 20×60",
    "module": "wall_sandwich",
    "grp": [
     "Сэндвич стен",
     "L1",
-    "Шляпный профиль 20×60"
+    "Контробрешётка фасада 20×60"
    ],
    "len_m": 5.382,
    "height_m": 2.775,
    "area_m2": 14.94,
    "panel": "L1",
    "layer": "hatsteel",
-   "material": "оцинкованный, вентзазор 20 мм",
+   "material": "решётка 600×600 оцинкованная, вентзазор 40 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L1-hatsub": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Подсистема внутр. 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L1",
+    "Подсистема внутр. 20×60"
+   ],
+   "len_m": 5.382,
+   "height_m": 2.775,
+   "area_m2": 14.94,
+   "panel": "L1",
+   "layer": "hatsub",
+   "material": "шляпный профиль шаг 400, сервисный зазор",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
   "sandwich-L1-batten": {
@@ -3240,19 +3258,37 @@
   "sandwich-L4-hatsteel": {
    "kind": "wall_sandwich",
    "sys": "wall_sandwich",
-   "label": "Шляпный профиль 20×60",
+   "label": "Контробрешётка фасада 20×60",
    "module": "wall_sandwich",
    "grp": [
     "Сэндвич стен",
     "L4",
-    "Шляпный профиль 20×60"
+    "Контробрешётка фасада 20×60"
    ],
    "len_m": 3.208,
    "height_m": 2.775,
    "area_m2": 8.9,
    "panel": "L4",
    "layer": "hatsteel",
-   "material": "оцинкованный, вентзазор 20 мм",
+   "material": "решётка 600×600 оцинкованная, вентзазор 40 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L4-hatsub": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Подсистема внутр. 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L4",
+    "Подсистема внутр. 20×60"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L4",
+   "layer": "hatsub",
+   "material": "шляпный профиль шаг 400, сервисный зазор",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
   "sandwich-L4-profilist": {
@@ -3402,19 +3438,37 @@
   "sandwich-L8-hatsteel": {
    "kind": "wall_sandwich",
    "sys": "wall_sandwich",
-   "label": "Шляпный профиль 20×60",
+   "label": "Контробрешётка фасада 20×60",
    "module": "wall_sandwich",
    "grp": [
     "Сэндвич стен",
     "L8",
-    "Шляпный профиль 20×60"
+    "Контробрешётка фасада 20×60"
    ],
    "len_m": 3.208,
    "height_m": 2.775,
    "area_m2": 8.9,
    "panel": "L8",
    "layer": "hatsteel",
-   "material": "оцинкованный, вентзазор 20 мм",
+   "material": "решётка 600×600 оцинкованная, вентзазор 40 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L8-hatsub": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Подсистема внутр. 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L8",
+    "Подсистема внутр. 20×60"
+   ],
+   "len_m": 3.208,
+   "height_m": 2.775,
+   "area_m2": 8.9,
+   "panel": "L8",
+   "layer": "hatsub",
+   "material": "шляпный профиль шаг 400, сервисный зазор",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
   "sandwich-L8-profilist": {
@@ -3582,19 +3636,37 @@
   "sandwich-L13-hatsteel": {
    "kind": "wall_sandwich",
    "sys": "wall_sandwich",
-   "label": "Шляпный профиль 20×60",
+   "label": "Контробрешётка фасада 20×60",
    "module": "wall_sandwich",
    "grp": [
     "Сэндвич стен",
     "L13",
-    "Шляпный профиль 20×60"
+    "Контробрешётка фасада 20×60"
    ],
    "len_m": 5.059,
    "height_m": 2.775,
    "area_m2": 14.04,
    "panel": "L13",
    "layer": "hatsteel",
-   "material": "оцинкованный, вентзазор 20 мм",
+   "material": "решётка 600×600 оцинкованная, вентзазор 40 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L13-hatsub": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Подсистема внутр. 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L13",
+    "Подсистема внутр. 20×60"
+   ],
+   "len_m": 5.059,
+   "height_m": 2.775,
+   "area_m2": 14.04,
+   "panel": "L13",
+   "layer": "hatsub",
+   "material": "шляпный профиль шаг 400, сервисный зазор",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
   "sandwich-L13-batten": {
@@ -3744,19 +3816,37 @@
   "sandwich-L10-hatsteel": {
    "kind": "wall_sandwich",
    "sys": "wall_sandwich",
-   "label": "Шляпный профиль 20×60",
+   "label": "Контробрешётка фасада 20×60",
    "module": "wall_sandwich",
    "grp": [
     "Сэндвич стен",
     "L10",
-    "Шляпный профиль 20×60"
+    "Контробрешётка фасада 20×60"
    ],
    "len_m": 6.578,
    "height_m": 3.473,
    "area_m2": 22.42,
    "panel": "L10",
    "layer": "hatsteel",
-   "material": "оцинкованный, вентзазор 20 мм",
+   "material": "решётка 600×600 оцинкованная, вентзазор 40 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L10-hatsub": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Подсистема внутр. 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L10",
+    "Подсистема внутр. 20×60"
+   ],
+   "len_m": 6.578,
+   "height_m": 3.473,
+   "area_m2": 22.42,
+   "panel": "L10",
+   "layer": "hatsub",
+   "material": "шляпный профиль шаг 400, сервисный зазор",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
   "sandwich-L10-profilist": {
@@ -3942,19 +4032,37 @@
   "sandwich-L5-hatsteel": {
    "kind": "wall_sandwich",
    "sys": "wall_sandwich",
-   "label": "Шляпный профиль 20×60",
+   "label": "Контробрешётка фасада 20×60",
    "module": "wall_sandwich",
    "grp": [
     "Сэндвич стен",
     "L5",
-    "Шляпный профиль 20×60"
+    "Контробрешётка фасада 20×60"
    ],
    "len_m": 4.545,
    "height_m": 3.343,
    "area_m2": 13.93,
    "panel": "L5",
    "layer": "hatsteel",
-   "material": "оцинкованный, вентзазор 20 мм",
+   "material": "решётка 600×600 оцинкованная, вентзазор 40 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L5-hatsub": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Подсистема внутр. 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L5",
+    "Подсистема внутр. 20×60"
+   ],
+   "len_m": 4.545,
+   "height_m": 3.343,
+   "area_m2": 13.93,
+   "panel": "L5",
+   "layer": "hatsub",
+   "material": "шляпный профиль шаг 400, сервисный зазор",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
   "sandwich-L5-profilist": {
@@ -4122,19 +4230,37 @@
   "sandwich-L14-hatsteel": {
    "kind": "wall_sandwich",
    "sys": "wall_sandwich",
-   "label": "Шляпный профиль 20×60",
+   "label": "Контробрешётка фасада 20×60",
    "module": "wall_sandwich",
    "grp": [
     "Сэндвич стен",
     "L14",
-    "Шляпный профиль 20×60"
+    "Контробрешётка фасада 20×60"
    ],
    "len_m": 5.589,
    "height_m": 3.471,
    "area_m2": 17.48,
    "panel": "L14",
    "layer": "hatsteel",
-   "material": "оцинкованный, вентзазор 20 мм",
+   "material": "решётка 600×600 оцинкованная, вентзазор 40 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L14-hatsub": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Подсистема внутр. 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L14",
+    "Подсистема внутр. 20×60"
+   ],
+   "len_m": 5.589,
+   "height_m": 3.471,
+   "area_m2": 17.48,
+   "panel": "L14",
+   "layer": "hatsub",
+   "material": "шляпный профиль шаг 400, сервисный зазор",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
   "sandwich-L14-profilist": {
@@ -4338,19 +4464,19 @@
   "sandwich-L3-hatsteel": {
    "kind": "wall_sandwich",
    "sys": "wall_sandwich",
-   "label": "Шляпный профиль 20×60",
+   "label": "Контробрешётка фасада 20×60",
    "module": "wall_sandwich",
    "grp": [
     "Сэндвич стен",
     "L3",
-    "Шляпный профиль 20×60"
+    "Контробрешётка фасада 20×60"
    ],
    "len_m": 4.293,
    "height_m": 3.13,
    "area_m2": 13.44,
    "panel": "L3",
    "layer": "hatsteel",
-   "material": "оцинкованный, вентзазор 20 мм",
+   "material": "решётка 600×600 оцинкованная, вентзазор 40 мм",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
   "sandwich-L3-batten": {
@@ -4572,19 +4698,19 @@
   "sandwich-L15-hatsteel": {
    "kind": "wall_sandwich",
    "sys": "wall_sandwich",
-   "label": "Шляпный профиль 20×60",
+   "label": "Контробрешётка фасада 20×60",
    "module": "wall_sandwich",
    "grp": [
     "Сэндвич стен",
     "L15",
-    "Шляпный профиль 20×60"
+    "Контробрешётка фасада 20×60"
    ],
    "len_m": 4.318,
    "height_m": 3.167,
    "area_m2": 13.68,
    "panel": "L15",
    "layer": "hatsteel",
-   "material": "оцинкованный, вентзазор 20 мм",
+   "material": "решётка 600×600 оцинкованная, вентзазор 40 мм",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
   "sandwich-L15-batten": {
@@ -4806,19 +4932,37 @@
   "sandwich-L2-hatsteel": {
    "kind": "wall_sandwich",
    "sys": "wall_sandwich",
-   "label": "Шляпный профиль 20×60",
+   "label": "Контробрешётка фасада 20×60",
    "module": "wall_sandwich",
    "grp": [
     "Сэндвич стен",
     "L2",
-    "Шляпный профиль 20×60"
+    "Контробрешётка фасада 20×60"
    ],
    "len_m": 2.81,
    "height_m": 3.13,
    "area_m2": 8.31,
    "panel": "L2",
    "layer": "hatsteel",
-   "material": "оцинкованный, вентзазор 20 мм",
+   "material": "решётка 600×600 оцинкованная, вентзазор 40 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L2-hatsub": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Подсистема внутр. 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L2",
+    "Подсистема внутр. 20×60"
+   ],
+   "len_m": 2.81,
+   "height_m": 3.13,
+   "area_m2": 8.31,
+   "panel": "L2",
+   "layer": "hatsub",
+   "material": "шляпный профиль шаг 400, сервисный зазор",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
   "sandwich-L2-batten": {
@@ -5004,19 +5148,37 @@
   "sandwich-L16-hatsteel": {
    "kind": "wall_sandwich",
    "sys": "wall_sandwich",
-   "label": "Шляпный профиль 20×60",
+   "label": "Контробрешётка фасада 20×60",
    "module": "wall_sandwich",
    "grp": [
     "Сэндвич стен",
     "L16",
-    "Шляпный профиль 20×60"
+    "Контробрешётка фасада 20×60"
    ],
    "len_m": 3.109,
    "height_m": 3.167,
    "area_m2": 9.25,
    "panel": "L16",
    "layer": "hatsteel",
-   "material": "оцинкованный, вентзазор 20 мм",
+   "material": "решётка 600×600 оцинкованная, вентзазор 40 мм",
+   "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
+  },
+  "sandwich-L16-hatsub": {
+   "kind": "wall_sandwich",
+   "sys": "wall_sandwich",
+   "label": "Подсистема внутр. 20×60",
+   "module": "wall_sandwich",
+   "grp": [
+    "Сэндвич стен",
+    "L16",
+    "Подсистема внутр. 20×60"
+   ],
+   "len_m": 3.109,
+   "height_m": 3.167,
+   "area_m2": 9.25,
+   "panel": "L16",
+   "layer": "hatsub",
+   "material": "шляпный профиль шаг 400, сервисный зазор",
    "profile": "пирог по ТЗ docs/22/23, зонирован по помещениям"
   },
   "sandwich-L16-batten": {
