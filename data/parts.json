@@ -5753,23 +5753,10 @@
     "L10×L5"
    ],
    "len_m": 0.16,
-   "height_m": 3.361,
+   "height_m": 3.358,
    "material": "гнутый лист с полимерным покрытием, полки 80 мм",
    "profile": "угол 80.7°, добор по смете",
    "angle_deg": 80.7
-  },
-  "cornerfill-L10-L5": {
-   "kind": "corner_fill",
-   "sys": "wall_sandwich",
-   "label": "Заполнение угла L10×L5",
-   "module": "wall_sandwich",
-   "grp": [
-    "Сэндвич стен",
-    "Угловые планки",
-    "L10×L5"
-   ],
-   "material": "минвата в угловом кармане",
-   "profile": "утепление угла вприкрыть"
   },
   "trim-L10-L14": {
    "kind": "corner_trim",
@@ -5782,81 +5769,42 @@
     "L10×L14"
    ],
    "len_m": 0.16,
-   "height_m": 3.493,
+   "height_m": 3.488,
    "material": "гнутый лист с полимерным покрытием, полки 80 мм",
    "profile": "угол 80.7°, добор по смете",
    "angle_deg": 80.7
   },
-  "cornerfill-L10-L14": {
-   "kind": "corner_fill",
-   "sys": "wall_sandwich",
-   "label": "Заполнение угла L10×L14",
-   "module": "wall_sandwich",
-   "grp": [
-    "Сэндвич стен",
-    "Угловые планки",
-    "L10×L14"
-   ],
-   "material": "минвата в угловом кармане",
-   "profile": "утепление угла вприкрыть"
-  },
-  "trim-L5-L3": {
+  "trim-L3-L5": {
    "kind": "corner_trim",
    "sys": "wall_sandwich",
-   "label": "Угловая планка L5×L3",
+   "label": "Угловая планка L3×L5",
    "module": "wall_sandwich",
    "grp": [
     "Сэндвич стен",
     "Угловые планки",
-    "L5×L3"
+    "L3×L5"
    ],
    "len_m": 0.16,
-   "height_m": 3.158,
+   "height_m": 3.159,
    "material": "гнутый лист с полимерным покрытием, полки 80 мм",
    "profile": "угол 90.0°, добор по смете",
    "angle_deg": 90.0
   },
-  "cornerfill-L5-L3": {
-   "kind": "corner_fill",
-   "sys": "wall_sandwich",
-   "label": "Заполнение угла L5×L3",
-   "module": "wall_sandwich",
-   "grp": [
-    "Сэндвич стен",
-    "Угловые планки",
-    "L5×L3"
-   ],
-   "material": "минвата в угловом кармане",
-   "profile": "утепление угла вприкрыть"
-  },
-  "trim-L14-L15": {
+  "trim-L15-L14": {
    "kind": "corner_trim",
    "sys": "wall_sandwich",
-   "label": "Угловая планка L14×L15",
+   "label": "Угловая планка L15×L14",
    "module": "wall_sandwich",
    "grp": [
     "Сэндвич стен",
     "Угловые планки",
-    "L14×L15"
+    "L15×L14"
    ],
    "len_m": 0.16,
    "height_m": 3.195,
    "material": "гнутый лист с полимерным покрытием, полки 80 мм",
    "profile": "угол 90.0°, добор по смете",
    "angle_deg": 90.0
-  },
-  "cornerfill-L14-L15": {
-   "kind": "corner_fill",
-   "sys": "wall_sandwich",
-   "label": "Заполнение угла L14×L15",
-   "module": "wall_sandwich",
-   "grp": [
-    "Сэндвич стен",
-    "Угловые планки",
-    "L14×L15"
-   ],
-   "material": "минвата в угловом кармане",
-   "profile": "утепление угла вприкрыть"
   },
   "trim-L3-L2": {
    "kind": "corner_trim",
@@ -5869,23 +5817,10 @@
     "L3×L2"
    ],
    "len_m": 0.16,
-   "height_m": 3.149,
+   "height_m": 3.146,
    "material": "гнутый лист с полимерным покрытием, полки 80 мм",
    "profile": "угол 90.0°, добор по смете",
    "angle_deg": 90.0
-  },
-  "cornerfill-L3-L2": {
-   "kind": "corner_fill",
-   "sys": "wall_sandwich",
-   "label": "Заполнение угла L3×L2",
-   "module": "wall_sandwich",
-   "grp": [
-    "Сэндвич стен",
-    "Угловые планки",
-    "L3×L2"
-   ],
-   "material": "минвата в угловом кармане",
-   "profile": "утепление угла вприкрыть"
   },
   "trim-L15-L16": {
    "kind": "corner_trim",
@@ -5898,23 +5833,10 @@
     "L15×L16"
    ],
    "len_m": 0.16,
-   "height_m": 3.186,
+   "height_m": 3.183,
    "material": "гнутый лист с полимерным покрытием, полки 80 мм",
    "profile": "угол 90.0°, добор по смете",
    "angle_deg": 90.0
-  },
-  "cornerfill-L15-L16": {
-   "kind": "corner_fill",
-   "sys": "wall_sandwich",
-   "label": "Заполнение угла L15×L16",
-   "module": "wall_sandwich",
-   "grp": [
-    "Сэндвич стен",
-    "Угловые планки",
-    "L15×L16"
-   ],
-   "material": "минвата в угловом кармане",
-   "profile": "утепление угла вприкрыть"
   },
   "roofpie-wool": {
    "kind": "roof_pie",
