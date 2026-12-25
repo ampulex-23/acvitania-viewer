@@ -28,7 +28,7 @@ function pickAt(ev, dom) {
     nrm = hits[0].face.normal.clone();
     nrm.transformDirection(hits[0].object.matrixWorld);
   }
-  return { id: o.name, point: hits[0].point.clone(), normal: nrm };
+  return { id: o.name, point: hits[0].point.clone(), normal: nrm, object: hits[0].object };
 }
 
 export function initPick(dom, _cam0) {
