@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { state, select, deselect, setCamHash } from './state.js';
 import { setHover, focusObject, camera, controls } from './scene.js';
 import { measureClick, measureActive } from './measure.js';
+import { markerClick, markerActive } from './marker.js';
 
 const ray = new THREE.Raycaster();
 const ptr = new THREE.Vector2();
@@ -20,7 +21,14 @@ function pickAt(ev, dom) {
   if (!hits.length) return null;
   let o = hits[0].object;
   while (o && !state.nodes.has(o.name)) o = o.parent;
-  return o ? { id: o.name, point: hits[0].point.clone() } : null;
+  if (!o) return null;
+  // нормаль грани в мировых координатах — какая поверхность кликнута
+  let nrm = null;
+  if (hits[0].face) {
+    nrm = hits[0].face.normal.clone();
+    nrm.transformDirection(hits[0].object.matrixWorld);
+  }
+  return { id: o.name, point: hits[0].point.clone(), normal: nrm };
 }
 
 export function initPick(dom, _cam0) {
@@ -38,7 +46,7 @@ export function initPick(dom, _cam0) {
       const hud = document.getElementById('hud');
       if (hud) hud.textContent = id || '';
     }
-    if (!measureActive()) dom.style.cursor = id ? 'pointer' : 'default';
+    if (!measureActive() && !markerActive()) dom.style.cursor = id ? 'pointer' : 'default';
   });
   dom.addEventListener('pointerdown', ev => { down = [ev.clientX, ev.clientY]; });
   dom.addEventListener('pointerup', ev => {
@@ -53,10 +61,15 @@ export function initPick(dom, _cam0) {
       if (hit) measureClick(hit.point);
       return;
     }
+    if (markerActive()) {
+      // режим маркера: клик копирует контекст-пакет в буфер, выбор не трогаем
+      if (hit) markerClick(hit);
+      return;
+    }
     if (hit) select(hit.id); else deselect();
   });
   dom.addEventListener('dblclick', ev => {
-    if (measureActive()) return;
+    if (measureActive() || markerActive()) return;
     ev.__cam = camera;
     const hit = pickAt(ev, dom);
     if (hit) {

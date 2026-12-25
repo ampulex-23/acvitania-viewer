@@ -4,6 +4,7 @@ import { initViewCube } from './viewcube.js';
 import { loadModel } from './loader.js';
 import { initPick } from './pick.js';
 import { initMeasure, frame as measureFrame, measureActive, setMeasureActive, toggleMeasure, resetMeasure } from './measure.js';
+import { initMarker, markerActive, setMarkerActive, toggleMarker } from './marker.js';
 import { initCompass, compassFrame } from './compass.js';
 import { initTree, renderTree, expandAll, collapseAll } from './tree.js';
 import { initInspector } from './inspector.js';
@@ -38,6 +39,7 @@ setProjIcon(false);
 bProj.onclick = () => setProjIcon(toggleProjection());
 initPick(renderer.domElement, camera);
 initMeasure();
+initMarker();
 initCompass(document.getElementById('compass'));
 initTree();
 initInspector();
@@ -87,10 +89,13 @@ addEventListener('keydown', ev => {
   const k = ev.key.toLowerCase();
   if (k === 'escape') {
     if (measureActive()) setMeasureActive(false);
+    else if (markerActive()) setMarkerActive(false);
     else if (state.isolated) toggleIsolateSelected();
     else deselect();
   } else if (k === 'm' || k === 'ь') {
     toggleMeasure();
+  } else if (k === 'p' || k === 'з') {
+    toggleMarker();
   } else if ((k === 'f' || k === 'а') && state.selected) {
     focusObject(state.nodes.get(state.selected));
   } else if (k === 'i' || k === 'ш') {

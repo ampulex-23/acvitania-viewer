@@ -53,9 +53,25 @@
     background: rgba(30,34,40,.92); color: #ffb26b; font: 600 12px/1.2 "Segoe UI", system-ui, sans-serif;
     font-variant-numeric: tabular-nums; padding: 4px 8px; border-radius: 5px; pointer-events: none;
     z-index: 6; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
-  #meashint { position: absolute; display: none; left: 50%; bottom: 14px; transform: translateX(-50%);
+  #meashint, #markerhint { position: absolute; display: none; left: 50%; bottom: 14px; transform: translateX(-50%);
     background: rgba(30,34,40,.85); color: #e8ecf1; font-size: 11px; padding: 5px 12px;
     border-radius: 5px; pointer-events: none; z-index: 6; }
+  #markertoast { position: absolute; display: none; left: 50%; top: 48px; transform: translateX(-50%);
+    background: rgba(40,24,54,.92); color: #e9d2fb; font-size: 12px; padding: 7px 14px;
+    border-radius: 6px; pointer-events: none; z-index: 7; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+  #markerpanel { position: absolute; display: none; right: 12px; bottom: 12px; width: 330px;
+    background: rgba(245,247,250,.97); border: 1px solid var(--line); border-radius: 8px;
+    z-index: 7; box-shadow: 0 2px 10px rgba(0,0,0,.18); font-size: 11px; }
+  #markerpanelhead { display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 10px; font-weight: 600; color: var(--dim); border-bottom: 1px solid var(--line); }
+  #markerpanelhead button { background: none; border: none; font-size: 15px; cursor: pointer; color: var(--dim); }
+  #markerpanel textarea { width: calc(100% - 16px); margin: 8px; height: 130px; resize: vertical;
+    font: 10.5px/1.4 monospace; border: 1px solid var(--line); border-radius: 5px; padding: 5px;
+    background: #fff; color: var(--txt); }
+  #markerpanelbtns { display: flex; gap: 6px; padding: 0 8px 8px; }
+  #markerpanelbtns button { flex: 1; background: var(--panel2); border: 1px solid var(--line);
+    border-radius: 5px; padding: 4px; cursor: pointer; font-size: 11px; color: var(--txt); }
+  #markerpanelbtns button:hover { background: #dde4ec; }
   h3 { margin: 0; padding: 10px 12px 6px; font-size: 12px; text-transform: uppercase;
     letter-spacing: .06em; color: var(--dim); }
   .seg { display: flex; gap: 4px; padding: 0 12px 10px; }
@@ -189,11 +205,23 @@
       <button id="projtoggle" title="проекция: перспектива / изометрия"></button>
       <button id="vmeasure" title="рулетка — два клика по поверхностям, расстояние в мм (M)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><g transform="rotate(-35 8 8)"><rect x="1" y="6" width="14" height="4.2" rx="0.8"/><line x1="3.8" y1="6" x2="3.8" y2="8.2"/><line x1="6.2" y1="6" x2="6.2" y2="9"/><line x1="8.6" y1="6" x2="8.6" y2="8.2"/><line x1="11" y1="6" x2="11" y2="9"/><line x1="13.2" y1="6" x2="13.2" y2="8.2"/></g></svg></button>
       <button id="vmeasreset" title="сбросить точки рулетки" style="display:none"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"/><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"/></svg></button>
+      <button id="vmarker" title="маркер — клик по детали копирует в буфер контекст-пакет для чата: паспорт + координаты + скриншот (P)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 1.8 C5.2 1.8 3 4 3 6.7 C3 10.4 8 14.4 8 14.4 C8 14.4 13 10.4 13 6.7 C13 4 10.8 1.8 8 1.8 Z"/><circle cx="8" cy="6.6" r="1.7"/></svg></button>
+      <button id="vmarkerreset" title="сбросить маркеры" style="display:none"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"/><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"/></svg></button>
       <span id="measreadout"></span>
       <span class="vsep"></span>
     </div>
     <div id="measlabel"></div>
     <div id="meashint">рулетка: клик — первая точка, второй клик — расстояние · Esc — выход</div>
+    <div id="markerhint">маркер: клик по детали — контекст-пакет в буфер (паспорт + координаты + скриншот) · Esc — выход</div>
+    <div id="markertoast"></div>
+    <div id="markerpanel">
+      <div id="markerpanelhead"><span>контекст маркера</span><button id="markerclose" title="закрыть">×</button></div>
+      <textarea readonly rows="10"></textarea>
+      <div id="markerpanelbtns">
+        <button id="markercopytext">копировать текст</button>
+        <button id="markercopyimg">копировать скриншот</button>
+      </div>
+    </div>
     <div id="vcube"></div>
     <div id="compass"></div>
   </div>

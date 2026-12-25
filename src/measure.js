@@ -5,6 +5,7 @@
 // Esc или повторная кнопка — выход из режима, сброс — крестик в тулбаре.
 import * as THREE from 'three';
 import { scene, camera, renderer } from './scene.js';
+import { setMarkerActive } from './marker.js';
 
 const COL = 0xff7a18;          // оранжевый размерный — не пересекается с outline
 const st = { active: false, pts: [] };
@@ -122,6 +123,7 @@ export function resetMeasure() {
 }
 
 export function setMeasureActive(v) {
+  if (v) setMarkerActive(false);   // режимы взаимоисключающие
   st.active = v;
   if (!v) resetMeasure();
   if (btnM) btnM.classList.toggle('on', v);
