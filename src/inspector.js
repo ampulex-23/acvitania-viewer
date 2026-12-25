@@ -38,6 +38,8 @@ function mdToHtml(md) {
     if (!b) return '';
     if (b.startsWith('# ')) return `<h1>${esc2(b.slice(2))}</h1>`;
     b = esc2(b).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    if (b.split('\n').every(l => l.trim().startsWith('- ')))
+      return '<ul>' + b.split('\n').map(l => `<li>${l.trim().slice(2)}</li>`).join('') + '</ul>';
     return `<p>${b.split('\n').join(' ')}</p>`;
   }).join('');
 }
@@ -86,6 +88,19 @@ function render() {
         ['сталь суммарно', p.steel_len_m ? p.steel_len_m + ' м.п.' : null],
         ['профиль', p.profile],
         ['материал', p.material],
+      ]);
+  } else if (p.kind === 'pool') {
+    // паспорт мокрого объекта: габариты, объём, подключения ВК
+    paramsEl.innerHTML =
+      `<h3>${esc(p.label || id)}</h3>` +
+      kv([
+        ['чаша', (p.diameter_m && p.depth_m) ? `Ø${p.diameter_m}×${p.depth_m} м` : null],
+        ['наполнение рабочее', p.volume_m3 ? p.volume_m3 + ' м³' : null],
+        ['подвод воды', p.supply],
+        ['водоотведение', p.drain],
+        ['нагрев', p.heating],
+        ['материал', p.material],
+        ['конструктив', p.profile],
       ]);
   } else {
     paramsEl.innerHTML =

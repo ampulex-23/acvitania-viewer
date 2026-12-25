@@ -24,7 +24,7 @@ export async function loadModel(mode) {
   g.scene.traverse(o => { if (o.isMesh) meshes.push(o); });
   const holders = new Map();
   for (const o of meshes) {
-    const id = o.name.split('.')[0];
+    const id = o.name.split(/[~.]/)[0];
     let h = holders.get(id);
     if (!h) { h = new THREE.Group(); h.name = id; holders.set(id, h); }
     h.add(o);
@@ -36,6 +36,15 @@ export async function loadModel(mode) {
   // Контекстные узлы — полупрозрачные. Материал в GLB один на все
   // меши (общий объект) — клонируем, иначе мутируем все детали.
   for (const [id, h] of state.nodes) {
+    // ВК-маркеры: точки подключения физически внутри чаш/под палубой —
+    // рисуем поверх всего (x-ray), иначе их никогда не видно
+    if (id.startsWith('vk-')) h.traverse(o => {
+      if (o.isMesh) {
+        o.material = o.material.clone();
+        o.material.depthTest = false;
+        o.renderOrder = 999;
+      }
+    });
     if (id.startsWith('ctx_')) h.traverse(o => {
       if (o.isMesh) {
         o.material = o.material.clone();
