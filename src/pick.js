@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { state, select, deselect, setCamHash } from './state.js';
 import { setHover, focusObject, camera, controls } from './scene.js';
-import { measureClick, measureActive } from './measure.js';
+import { measureClick, measureActive, measureGrabTest, measureStartDrag, measureDrag, measureEndDrag, measureDragging } from './measure.js';
 import { markerClick, markerActive } from './marker.js';
 
 const ray = new THREE.Raycaster();
@@ -38,6 +38,7 @@ export function initPick(dom, _cam0) {
   dom.addEventListener('pointermove', ev => {
     ev.__cam = camera;
     const hit = pickAt(ev, dom);
+    if (measureDragging()) { measureDrag(hit, ev, dom); return; }
     const id = hit ? hit.id : null;
     if (id !== state.hovered) {
       state.hovered = id;
@@ -48,17 +49,25 @@ export function initPick(dom, _cam0) {
     }
     if (!measureActive() && !markerActive()) dom.style.cursor = id ? 'pointer' : 'default';
   });
-  dom.addEventListener('pointerdown', ev => { down = [ev.clientX, ev.clientY]; });
+  dom.addEventListener('pointerdown', ev => {
+    down = [ev.clientX, ev.clientY];
+    if (measureActive()) {
+      ev.__cam = camera;
+      const gi = measureGrabTest(ev, dom);
+      if (gi >= 0) measureStartDrag(gi);
+    }
+  });
   dom.addEventListener('pointerup', ev => {
     if (!down) return;
     const moved = Math.hypot(ev.clientX - down[0], ev.clientY - down[1]);
     down = null;
+    if (measureEndDrag()) return;        // отпустили перетаскиваемый маркер
     if (moved > 5) return;               // это был drag, не клик
     ev.__cam = camera;
     const hit = pickAt(ev, dom);
     if (measureActive()) {
-      // режим рулетки: клик ставит точку, выбор не трогаем
-      if (hit) measureClick(hit.point);
+      // режим рулетки: клик ставит точку (со снэпом на вершины), выбор не трогаем
+      if (hit) measureClick(hit, ev, dom);
       return;
     }
     if (markerActive()) {

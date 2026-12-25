@@ -4,7 +4,7 @@ import { initViewCube } from './viewcube.js';
 import { loadModel } from './loader.js';
 import { initPick } from './pick.js';
 import { initMeasure, frame as measureFrame, measureActive, setMeasureActive, toggleMeasure, resetMeasure } from './measure.js';
-import { initMarker, markerActive, setMarkerActive, toggleMarker } from './marker.js';
+import { initMarker, markerActive, setMarkerActive, toggleMarker, frame as markerFrame } from './marker.js';
 import { initCompass, compassFrame } from './compass.js';
 import { initTree, renderTree, expandAll, collapseAll } from './tree.js';
 import { initInspector } from './inspector.js';
@@ -22,7 +22,7 @@ initScene(viewEl);
 const vcube = initViewCube(document.getElementById('vcube'), dir => {
   snapView(dir);   // hash запишется по событию end в конце анимации
 });
-animate(() => { vcube.update(camera); measureFrame(); compassFrame(); });
+animate(() => { vcube.update(camera); measureFrame(); markerFrame(); compassFrame(); });
 
 // переключение проекции перспектива/изометрия — иконочная кнопка:
 // иконка показывает режим, в который переключит клик

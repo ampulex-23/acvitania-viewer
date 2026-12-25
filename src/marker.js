@@ -8,6 +8,24 @@
 // раздельные кнопки копирования.
 import * as THREE from 'three';
 import { scene, camera, renderer } from './scene.js';
+
+// маркеры постоянного экранного размера — как у рулетки
+function worldPerPixelAt(pt) {
+  const h = renderer.domElement.getBoundingClientRect().height || 800;
+  if (camera.isOrthographicCamera) {
+    return ((camera.top - camera.bottom) / camera.zoom) / h;
+  }
+  const dist = camera.position.distanceTo(pt);
+  return 2 * dist * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) / h;
+}
+
+export function frame() {
+  if (!grp) return;
+  for (const m of grp.children) {
+    const s = (7 * worldPerPixelAt(m.position)) / 0.05;  // базовый радиус 0.05 м → ~7 px
+    m.scale.setScalar(Math.max(s, 1e-4));
+  }
+}
 import { state } from './state.js';
 import { setMeasureActive } from './measure.js';
 
