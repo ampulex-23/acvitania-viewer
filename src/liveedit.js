@@ -52,6 +52,22 @@ def _triangulate_polygon_js(polygon, force_vertices=False, engine=None, **kw):
     return np.array(verts, dtype=np.float64), faces
 
 trimesh.creation.triangulate_polygon = _triangulate_polygon_js
+
+# shim mapbox_earcut поверх того же JS earcut (C-расширения в Pyodide
+# нет): frame_mesh импортирует его для торцов C-профилей. Алгоритм
+# тот же, что у C-биндинга — триангуляция идентична десктопной
+import sys as _sys, types as _types
+_mec = _types.ModuleType('mapbox_earcut')
+def _triangulate_float64(ring, ends):
+    import js
+    import numpy as _np
+    flat = [float(v) for v in ring.flatten()]
+    ends_l = [int(e) for e in ends]
+    holes = ends_l[:-1] if len(ends_l) > 1 else []
+    idx = list(js.earcut_bridge(flat, holes))
+    return _np.array(idx, dtype=_np.uint32)
+_mec.triangulate_float64 = _triangulate_float64
+_sys.modules['mapbox_earcut'] = _mec
 `;
 
 // --- компиляция сэндвич-панели: фрагмент wall_sandwich.json ---
@@ -193,6 +209,22 @@ _nf = sum(len(g.faces) for g in sc.geometry.values())
 _nodes = sorted(nodes)
 `;
 
+// --- компиляция каркаса: frame.yaml → фермы/панели/кровля ---
+const PYBUILD_FRAME = `
+import yaml as _yaml
+import time as _time
+_t = _time.time()
+doc = _yaml.safe_load(FRAME_TEXT)
+nodes = build_frame_nodes(doc, float(ZCL))
+sc = trimesh.Scene()
+for node, m in nodes.items():
+    sc.add_geometry(m, geom_name=node)
+glb = sc.export(file_type='glb')
+_ms = round((_time.time() - _t) * 1000)
+_nf = sum(len(m.faces) for m in nodes.values())
+_nodes = sorted(nodes.keys())
+`;
+
 // ---------------------------------------------------------------- реестр
 // file — первичная навигация; unit — compile-unit (пересобирается целиком
 // при правке любого своего файла); nodeRe — какие ноды сцены подхватывают
@@ -205,6 +237,13 @@ const REGISTRY = [
     lang: 'yaml',
     fragments: 'panels',
     nodeRe: /^sandwich-([A-Z0-9]+)-/,
+  },
+  {
+    unit: 'frame',
+    file: 'frame.yaml',
+    title: 'Каркас ЛСТК · frame.yaml',
+    lang: 'yaml',
+    nodeRe: /^(truss-|wall-|roof-|ceiling-|frame_member-)/,
   },
   {
     unit: 'windows',
@@ -320,7 +359,7 @@ async function bootPyodide(statusFn) {
     await micropip.install(['trimesh', 'pyyaml']);
     p.runPython(PYBOOT);
     statusFn('модули компилятора: sandwich_mesh, k1_mesh…');
-    for (const mod of ['sandwich_mesh.py', 'k1_mesh.py', 'openings_mesh.py', 'wood_materials.py', 'pool_mesh.py', 'partitions_mesh.py']) {
+    for (const mod of ['sandwich_mesh.py', 'k1_mesh.py', 'openings_mesh.py', 'wood_materials.py', 'pool_mesh.py', 'partitions_mesh.py', 'frame_mesh.py']) {
       const src = await (await fetch('./data/' + mod, { cache: 'no-store' })).text();
       p.runPython(src);
     }
@@ -497,6 +536,10 @@ export async function initLiveEdit(viewEl, opts) {
         py.globals.set('YAML_TEXT', ta.getValue());
         py.globals.set('ZCL', zcl);
         py.runPython(PYBUILD_SANDWICH);
+      } else if (cur.entry.unit === 'frame') {
+        py.globals.set('FRAME_TEXT', ta.getValue());
+        py.globals.set('ZCL', zcl);
+        py.runPython(PYBUILD_FRAME);
       } else if (cur.entry.unit === 'partitions') {
         py.globals.set('IW_TEXT', ta.getValue());
         py.globals.set('ZCL', zcl);
