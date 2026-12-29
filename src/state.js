@@ -13,6 +13,8 @@ export const state = {
 const subs = new Set();
 export function on(fn) { subs.add(fn); }
 function emit(what) { for (const fn of subs) fn(what); }
+// внешний пинок подписчиков (liveedit: появились/исчезли ноды — дерево перерендерит)
+export function notify(what) { emit(what); }
 
 export function select(id) {
   if (state.selected === id) return;

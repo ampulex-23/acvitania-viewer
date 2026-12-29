@@ -20,7 +20,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import earcut from '../vendor/earcut.mjs';
-import { state, on } from './state.js';
+import { state, on, notify } from './state.js';
 
 // earcut-мост: питон зовёт через pyodide FFI
 window.earcut_bridge = (flat, holes) =>
@@ -113,6 +113,9 @@ glb = sc.export(file_type='glb')
 _ms = round((_time.time() - _t) * 1000)
 _nf = sum(len(m.faces) for ms_ in nodes.values() for m in ms_)
 _nodes = sorted(nodes.keys())
+_parts = _json.dumps({k: {'grp': v.get('grp'), 'label': v.get('label')}
+                      for src in (fx_p, w_p, n_p) for k, v in src.items()},
+                     ensure_ascii=False)
 `;
 
 // --- компиляция окон / дверей: json-размещения → компаундные меши ---
@@ -463,10 +466,11 @@ export async function initLiveEdit(viewEl, opts) {
       <span class="lvsep"></span>
       <button id="livereset" title="вернуть исходный текст файла из модели">сброс</button>
       <button id="livecopy" title="скопировать текст в буфер">копировать</button>
+      <button id="liveapply" title="записать правки в файлы репозитория (выбрать папку acvitania)">⇩ применить</button>
       <button id="liveclose" title="закрыть редактор">×</button>
     </div>
     <div id="liveeditor"></div>
-    <div id="livenote">предпросмотр: правки не пишутся в репозиторий · файлы одной сети пересобираются вместе · ошибки — в статусе выше</div>`;
+    <div id="livenote">«применить» пишет правки в data/ репозитория · входы каркаса после записи требуют generate_frame.py + export</div>`;
   viewEl.appendChild(dock);
   const edWrap = dock.querySelector('#liveeditor');
   const ta = await initEditor(edWrap);
@@ -626,6 +630,7 @@ export async function initLiveEdit(viewEl, opts) {
     busy = true;
     try {
       await ensureZcl();
+      py.runPython('_parts = "{}"');
       if (cur.entry.unit === 'sandwich') {
         py.globals.set('YAML_TEXT', ta.getValue());
         py.globals.set('ZCL', zcl);
@@ -671,13 +676,15 @@ export async function initLiveEdit(viewEl, opts) {
       const ms = py.runPython('_ms');
       const nf = py.runPython('_nf');
       const nodes = py.runPython('_nodes').toJs();
+      let partsPy = {};
+      try { partsPy = JSON.parse(py.runPython('_parts') || '{}'); } catch (e) {}
       const buf = py.runPython('glb').toJs({ copy: true });
       const ab = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
       loader.parse(ab, '', gltf => {
         if (cur.entry.unit === 'sandwich')
           swapSandwich(cur.panel, gltf.scene, nodes);
         else
-          swapNodes(cur.entry.unit, gltf.scene, nodes);
+          swapNodes(cur.entry.unit, gltf.scene, nodes, partsPy);
         const label = cur.entry.unit === 'sandwich'
           ? cur.panel : cur.entry.title;
         st.textContent = `${label} · OK ${ms} мс · граней ${nf}`;
@@ -743,6 +750,9 @@ export async function initLiveEdit(viewEl, opts) {
         const anySibling = existing.values().next().value;
         (anySibling ? anySibling.h.parent : scene).add(h);
         state.nodes.set(rec.id, h);
+        if (!state.parts[rec.id])
+          state.parts[rec.id] = { grp: ['Сэндвич стен', panel, layer],
+                                  label: rec.id };
       }
       fillHolder(rec.h, meshes);
       existing.delete(layer);
@@ -750,22 +760,64 @@ export async function initLiveEdit(viewEl, opts) {
     for (const rec of existing.values()) clearHolder(rec.h);
   }
 
+  // grp-пути новых нод: паспорт из компиляции в приоритете,
+  // иначе — по префиксу id (та же конвенция, что в export_building_glb)
+  const GRP_PREFIX = [
+    ['window-', ['Окна']],
+    ['door-', ['Двери']],
+    ['pool-', ['Наполнение террас']],
+    ['truss-', ['Каркас', 'Пол', 'Фермы']],
+    ['wall-', ['Каркас', 'Стены', 'Панели']],
+    ['ceiling-', ['Каркас', 'Кровля', 'Потолки парной']],
+    ['roof-', ['Каркас', 'Кровля', 'Панели']],
+    ['frame_member-', ['Каркас']],
+    ['partition-', ['Перегородки']],
+    ['k1-', ['Водоснабжение и канализация', 'Канализация']],
+    ['vk-', ['Водоснабжение и канализация']],
+    ['shower', ['Водоснабжение и канализация', 'Сантехприборы']],
+    ['wc', ['Водоснабжение и канализация', 'Сантехприборы']],
+  ];
+  function grpFallback(node) {
+    for (const [pref, grp] of GRP_PREFIX)
+      if (node.startsWith(pref)) return grp;
+    return ['Прочее'];
+  }
+
+  // holder ноды в сцене: существующий или новый (нода появилась правкой —
+  // добавили сток/окно/стойку в json). Новые регистрируются в state.nodes
+  // и state.parts, иначе их нет ни в дереве, ни в выборке
+  function ensureHolder(node, passport) {
+    let h = state.nodes.get(node);
+    if (h) return { h, created: false };
+    h = new THREE.Group();
+    h.name = node;
+    const anyH = state.nodes.values().next().value;
+    (anyH ? anyH.parent : scene).add(h);
+    state.nodes.set(node, h);
+    const pp = passport || {};
+    state.parts[node] = { grp: pp.grp || grpFallback(node),
+                          label: pp.label || node, ...pp };
+    return { h, created: true };
+  }
+
   // подмена node-юнитов (сеть К1, окна, двери): меши сгруппированы
   // по нодам — заменяем содержимое holder-нод целиком; ноды, исчезнувшие
   // из пересборки, опустошаются (иначе бы висели фантомами)
-  function swapNodes(unit, gscene, nodeIds) {
+  function swapNodes(unit, gscene, nodeIds, partsPy = {}) {
     const byNode = bakeByKey(gscene, n => n.split('~')[0]);
     const prev = lastNodes.get(unit) || new Set();
     const now = new Set(nodeIds);
+    let created = false;
     for (const [node, meshes] of byNode) {
-      const h = state.nodes.get(node);
-      if (!h) continue;  // нода не в статике — нечего подменять
-      fillHolder(h, meshes);
+      const r = ensureHolder(node, partsPy[node]);
+      created = created || r.created;
+      fillHolder(r.h, meshes);
     }
     for (const old of prev)
       if (!now.has(old) && state.nodes.get(old))
         clearHolder(state.nodes.get(old));
     lastNodes.set(unit, now);
+    if (created) notify('visible');  // дерево перерендерится — новые ноды видны
   }
 
   // --- события UI ---
@@ -792,6 +844,79 @@ export async function initLiveEdit(viewEl, opts) {
     await navigator.clipboard.writeText(ta.getValue());
     st.textContent = 'текст в буфере';
     st.className = 'ok';
+  };
+
+  // --- применение правок в репозиторий (File System Access API) ---
+  // файлы compile-unit'ов лежат в data/ репы acvitania; handle папки
+  // спрашиваем один раз за сессию. Целые файлы пишем как есть (json),
+  // сэндвич — мержим yaml-фрагменты панелей в json-документ в питоне.
+  let repoDir = null;
+  dock.querySelector('#liveapply').onclick = async () => {
+    if (!edited.size) { st.textContent = 'нет правок'; st.className = 'ok'; return; }
+    if (!window.showDirectoryPicker) {
+      st.textContent = 'запись недоступна: нужен Chromium';
+      st.className = 'err';
+      return;
+    }
+    try {
+      if (!repoDir)
+        repoDir = await window.showDirectoryPicker({ id: 'acvitania-repo', mode: 'readwrite' });
+      const dataDir = await repoDir.getDirectoryHandle('data');
+      const files = new Map();  // file -> [panel|null, ...]
+      for (const key of edited.keys()) {
+        const hash = key.indexOf('#');
+        const file = hash < 0 ? key : key.slice(0, hash);
+        if (!files.has(file)) files.set(file, []);
+        files.get(file).push(hash < 0 ? null : key.slice(hash + 1));
+      }
+      const written = [];
+      for (const [file, panels] of files) {
+        let content;
+        if (panels.includes(null)) {
+          content = edited.get(file);
+          JSON.parse(content);  // не писать битый json в репо
+        } else {
+          const frags = {};
+          for (const pn of panels) frags[pn] = edited.get(file + '#' + pn);
+          py.globals.set('ORIG_JSON', originals.get(file).text);
+          py.globals.set('FRAGS_JSON', JSON.stringify(frags));
+          py.runPython(`
+import json as _json, yaml as _yaml
+_doc = _json.loads(ORIG_JSON)
+for _pn, _yt in _json.loads(FRAGS_JSON).items():
+    _spec = _yaml.safe_load(_yt)
+    for _i, _pp in enumerate(_doc['panels']):
+        if _pp['panel'] == _pn:
+            _doc['panels'][_i] = _spec
+            break
+_out = _json.dumps(_doc, ensure_ascii=False, indent=1)
+`);
+          content = py.runPython('_out');
+        }
+        const fh = await dataDir.getFileHandle(file, { create: true });
+        const w = await fh.createWritable();
+        await w.write(content);
+        await w.close();
+        written.push(file);
+        // память правок схлопывается в новый оригинал
+        const ov = originals.get(file) || {};
+        ov.text = content;
+        originals.set(file, ov);
+        if (!panels.includes(null)) {
+          const doc = JSON.parse(content);
+          for (const pp of doc.panels) panelsBySpec[pp.panel] = pp;
+        }
+        for (const pn of panels) edited.delete(pn ? file + '#' + pn : file);
+      }
+      const kspHit = written.filter(f => f.startsWith('ksp_') || f === 'frame_floor_lattice.json');
+      st.textContent = 'записано в репо: ' + written.join(', ') +
+        (kspHit.length ? ' · входы каркаса — перегенерируйте: generate_frame.py + export' : '');
+      st.className = 'ok';
+    } catch (e) {
+      st.textContent = 'запись: ' + errText(e);
+      console.error('liveedit apply', e);
+      st.className = 'err';
+    }
   };
 
   // связка со сценой (secondary): клик по ноде подхватывает файл/фрагмент
