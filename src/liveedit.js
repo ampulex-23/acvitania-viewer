@@ -136,6 +136,63 @@ _nf = sum(len(g.faces) for g in sc.geometry.values())
 _nodes = sorted(nodes)
 `;
 
+// --- компиляция купелей: pools.json → чаши-бочки ---
+// z_bottom — верхний пояс фермы пола (0.0605 + clearance здания)
+const PYBUILD_POOLS = `
+import json as _json
+import time as _time
+import copy as _copy
+_t = _time.time()
+pdata = _json.loads(POOLS_TEXT)
+from trimesh.visual.material import PBRMaterial as _PBRp
+wood_dark = _copy.copy(_plank_material())
+wood_dark.baseColorFactor = [0.72, 0.60, 0.50, 1.0]
+mats = {
+    "wood": wood_dark,
+    "steel": _PBRp(baseColorFactor=[0.62, 0.64, 0.66, 1.0],
+                   metallicFactor=0.9, roughnessFactor=0.35),
+    "water_cold": _PBRp(baseColorFactor=[0.35, 0.65, 0.85, 0.72],
+                        metallicFactor=0.0, roughnessFactor=0.08),
+    "water_hot": _PBRp(baseColorFactor=[0.20, 0.50, 0.62, 0.78],
+                       metallicFactor=0.0, roughnessFactor=0.08),
+    "pp": _PBRp(baseColorFactor=[0.16, 0.55, 0.86, 1.0],
+                metallicFactor=0.0, roughnessFactor=0.35),
+    "abs": _PBRp(baseColorFactor=[0.92, 0.93, 0.94, 1.0],
+                 metallicFactor=0.0, roughnessFactor=0.4),
+}
+z_bottom = 0.0605 + float(ZCL)
+sc = trimesh.Scene()
+nodes = []
+for pool in pdata["pools"]:
+    gid = f"pool-{pool['id']}"
+    for suffix, mesh, matkey, prof in build_pool(pool, z_bottom):
+        mesh.visual.material = mats[matkey]
+        sc.add_geometry(mesh, geom_name=f"{gid}~{suffix}")
+    nodes.append(gid)
+glb = sc.export(file_type='glb')
+_ms = round((_time.time() - _t) * 1000)
+_nf = sum(len(g.faces) for g in sc.geometry.values())
+_nodes = sorted(nodes)
+`;
+
+// --- компиляция перегородок: interior_walls.json → слои пирога ---
+const PYBUILD_PARTITIONS = `
+import json as _json
+import time as _time
+_t = _time.time()
+doc = _json.loads(IW_TEXT)
+meshes = build_interior_partitions(doc, float(ZCL))
+sc = trimesh.Scene()
+nodes = []
+for node, (ipan, lkey, mesh) in meshes.items():
+    sc.add_geometry(mesh, geom_name=node)
+    nodes.append(node)
+glb = sc.export(file_type='glb')
+_ms = round((_time.time() - _t) * 1000)
+_nf = sum(len(g.faces) for g in sc.geometry.values())
+_nodes = sorted(nodes)
+`;
+
 // ---------------------------------------------------------------- реестр
 // file — первичная навигация; unit — compile-unit (пересобирается целиком
 // при правке любого своего файла); nodeRe — какие ноды сцены подхватывают
@@ -162,6 +219,20 @@ const REGISTRY = [
     title: 'Двери · размещения',
     lang: 'json',
     nodeRe: /^door-/,
+  },
+  {
+    unit: 'partitions',
+    file: 'interior_walls.json',
+    title: 'Перегородки · пирог',
+    lang: 'json',
+    nodeRe: /^partition-/,
+  },
+  {
+    unit: 'pools',
+    file: 'pools.json',
+    title: 'Купели террас',
+    lang: 'json',
+    nodeRe: /^pool-/,
   },
   {
     unit: 'k1',
@@ -249,7 +320,7 @@ async function bootPyodide(statusFn) {
     await micropip.install(['trimesh', 'pyyaml']);
     p.runPython(PYBOOT);
     statusFn('модули компилятора: sandwich_mesh, k1_mesh…');
-    for (const mod of ['sandwich_mesh.py', 'k1_mesh.py', 'openings_mesh.py']) {
+    for (const mod of ['sandwich_mesh.py', 'k1_mesh.py', 'openings_mesh.py', 'wood_materials.py', 'pool_mesh.py', 'partitions_mesh.py']) {
       const src = await (await fetch('./data/' + mod, { cache: 'no-store' })).text();
       p.runPython(src);
     }
@@ -426,6 +497,14 @@ export async function initLiveEdit(viewEl, opts) {
         py.globals.set('YAML_TEXT', ta.getValue());
         py.globals.set('ZCL', zcl);
         py.runPython(PYBUILD_SANDWICH);
+      } else if (cur.entry.unit === 'partitions') {
+        py.globals.set('IW_TEXT', ta.getValue());
+        py.globals.set('ZCL', zcl);
+        py.runPython(PYBUILD_PARTITIONS);
+      } else if (cur.entry.unit === 'pools') {
+        py.globals.set('POOLS_TEXT', ta.getValue());
+        py.globals.set('ZCL', zcl);
+        py.runPython(PYBUILD_POOLS);
       } else if (cur.entry.unit === 'windows' || cur.entry.unit === 'doors') {
         py.globals.set(cur.entry.unit === 'windows' ? 'WINDOWS_TEXT' : 'DOORS_TEXT',
                        ta.getValue());
@@ -529,7 +608,7 @@ export async function initLiveEdit(viewEl, opts) {
   // по нодам — заменяем содержимое holder-нод целиком; ноды, исчезнувшие
   // из пересборки, опустошаются (иначе бы висели фантомами)
   function swapNodes(unit, gscene, nodeIds) {
-    const byNode = bakeByKey(gscene, n => n.split('~m')[0]);
+    const byNode = bakeByKey(gscene, n => n.split('~')[0]);
     const prev = lastNodes.get(unit) || new Set();
     const now = new Set(nodeIds);
     for (const [node, meshes] of byNode) {
