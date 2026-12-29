@@ -117,7 +117,9 @@ def build_vk_fixtures(vkdoc):
             "kind": "vk_fixture",
             "sys": "vk",
             "module": "pool",
-            "grp": GRP_K1 if fx["system"] == "K1" else GRP_VK,
+            "grp": (GRP_K1 if fx["system"] == "K1"
+                    else [GRP_VK[0], {"B1": "ХВС", "T3": "ГВС"}.get(
+                        fx["system"], fx["system"])]),
             "label": fx["title"],
             "material": {"B1": "точка вывода ХВС", "T3": "точка вывода ГВС",
                          "K1": "выпуск канализации"}.get(fx["system"], ""),
