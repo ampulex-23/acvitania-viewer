@@ -209,12 +209,26 @@ _nf = sum(len(g.faces) for g in sc.geometry.values())
 _nodes = sorted(nodes)
 `;
 
-// --- компиляция каркаса: frame.yaml → фермы/панели/кровля ---
-const PYBUILD_FRAME = `
-import yaml as _yaml
+// --- компиляция каркаса КСП: транскрипции/регистрации/решётка → члены →
+// фермы/панели/кровля. Генерация — compiler/frame_gen.py, то же ядро,
+// что у десктопного конвейера tools/generate_frame.py ---
+const PYBUILD_KSPFRAME = `
+import json as _json
 import time as _time
 _t = _time.time()
-doc = _yaml.safe_load(FRAME_TEXT)
+inputs = {
+    'lattice': _json.loads(LATTICE_JSON)['members'],
+    'panels_v': _json.loads(PANELS_V_JSON),
+    'panel_dims': _json.loads(PANEL_DIMS_JSON),
+    'roof_v': _json.loads(ROOF_V_JSON),
+    'roof_dims': _json.loads(ROOF_DIMS_JSON),
+    'ceiling_dims': _json.loads(CEILING_DIMS_JSON),
+    'registrations': _json.loads(REGS_JSON),
+    'truss_dims': _json.loads(TRUSS_DIMS_JSON)['HN1'],
+    'truss_reg': _json.loads(TRUSS_REG_JSON)['HN1'],
+}
+members = generate_frame_members(inputs)
+doc = {'frame': {'meta': {}, 'members': members}}
 nodes = build_frame_nodes(doc, float(ZCL))
 sc = trimesh.Scene()
 for node, m in nodes.items():
@@ -224,6 +238,19 @@ _ms = round((_time.time() - _t) * 1000)
 _nf = sum(len(m.faces) for m in nodes.values())
 _nodes = sorted(nodes.keys())
 `;
+
+// файлы compile-unit'а каркаса: js-глобал → data-файл
+const KSPFRAME_INPUTS = [
+  ['LATTICE_JSON', 'frame_floor_lattice.json'],
+  ['PANELS_V_JSON', 'ksp_panels_vector.json'],
+  ['PANEL_DIMS_JSON', 'ksp_panel_dims.json'],
+  ['ROOF_V_JSON', 'ksp_roof_panels_vector.json'],
+  ['ROOF_DIMS_JSON', 'ksp_roof_dims.json'],
+  ['CEILING_DIMS_JSON', 'ksp_ceiling_dims.json'],
+  ['REGS_JSON', 'ksp_registrations.json'],
+  ['TRUSS_DIMS_JSON', 'ksp_truss_dims.json'],
+  ['TRUSS_REG_JSON', 'ksp_truss_registration.json'],
+];
 
 // ---------------------------------------------------------------- реестр
 // file — первичная навигация; unit — compile-unit (пересобирается целиком
@@ -239,11 +266,63 @@ const REGISTRY = [
     nodeRe: /^sandwich-([A-Z0-9]+)-/,
   },
   {
-    unit: 'frame',
-    file: 'frame.yaml',
-    title: 'Каркас ЛСТК · frame.yaml',
-    lang: 'yaml',
-    nodeRe: /^(truss-|wall-|roof-|ceiling-|frame_member-)/,
+    unit: 'kspframe',
+    file: 'ksp_panels_vector.json',
+    title: 'КСП стены · векторы панелей',
+    lang: 'json',
+    nodeRe: /^wall-/,
+  },
+  {
+    unit: 'kspframe',
+    file: 'ksp_panel_dims.json',
+    title: 'КСП стены · размеры и проёмы',
+    lang: 'json',
+  },
+  {
+    unit: 'kspframe',
+    file: 'ksp_roof_panels_vector.json',
+    title: 'КСП кровля · векторы панелей',
+    lang: 'json',
+    nodeRe: /^roof-/,
+  },
+  {
+    unit: 'kspframe',
+    file: 'ksp_roof_dims.json',
+    title: 'КСП кровля · размеры',
+    lang: 'json',
+  },
+  {
+    unit: 'kspframe',
+    file: 'ksp_ceiling_dims.json',
+    title: 'КСП потолки парной',
+    lang: 'json',
+    nodeRe: /^ceiling-/,
+  },
+  {
+    unit: 'kspframe',
+    file: 'ksp_registrations.json',
+    title: 'КСП регистрации панелей',
+    lang: 'json',
+  },
+  {
+    unit: 'kspframe',
+    file: 'ksp_truss_dims.json',
+    title: 'КСП фермы · транскрипции',
+    lang: 'json',
+    nodeRe: /^truss-HN1$/,
+  },
+  {
+    unit: 'kspframe',
+    file: 'ksp_truss_registration.json',
+    title: 'КСП фермы · регистрации',
+    lang: 'json',
+  },
+  {
+    unit: 'kspframe',
+    file: 'frame_floor_lattice.json',
+    title: 'решётка пола · снимок IFC',
+    lang: 'json',
+    nodeRe: /^(truss-|frame_member-)/,
   },
   {
     unit: 'windows',
@@ -359,7 +438,7 @@ async function bootPyodide(statusFn) {
     await micropip.install(['trimesh', 'pyyaml']);
     p.runPython(PYBOOT);
     statusFn('модули компилятора: sandwich_mesh, k1_mesh…');
-    for (const mod of ['sandwich_mesh.py', 'k1_mesh.py', 'openings_mesh.py', 'wood_materials.py', 'pool_mesh.py', 'partitions_mesh.py', 'frame_mesh.py']) {
+    for (const mod of ['sandwich_mesh.py', 'k1_mesh.py', 'openings_mesh.py', 'wood_materials.py', 'pool_mesh.py', 'partitions_mesh.py', 'frame_mesh.py', 'frame_gen.py']) {
       const src = await (await fetch('./data/' + mod, { cache: 'no-store' })).text();
       p.runPython(src);
     }
@@ -536,10 +615,19 @@ export async function initLiveEdit(viewEl, opts) {
         py.globals.set('YAML_TEXT', ta.getValue());
         py.globals.set('ZCL', zcl);
         py.runPython(PYBUILD_SANDWICH);
-      } else if (cur.entry.unit === 'frame') {
-        py.globals.set('FRAME_TEXT', ta.getValue());
+      } else if (cur.entry.unit === 'kspframe') {
+        // все входы юнита: правленый текст из памяти или оригинал
+        for (const [gvar, file] of KSPFRAME_INPUTS) {
+          const e2 = REGISTRY.find(r => r.file === file);
+          if (e2) await loadDoc(e2);
+          if (!originals.has(file)) {
+            const r = await fetch('./data/' + file, { cache: 'no-store' });
+            originals.set(file, { text: await r.text() });
+          }
+          py.globals.set(gvar, edited.get(file) || originals.get(file).text);
+        }
         py.globals.set('ZCL', zcl);
-        py.runPython(PYBUILD_FRAME);
+        py.runPython(PYBUILD_KSPFRAME);
       } else if (cur.entry.unit === 'partitions') {
         py.globals.set('IW_TEXT', ta.getValue());
         py.globals.set('ZCL', zcl);

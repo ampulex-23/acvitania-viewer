@@ -1,0 +1,128 @@
+{
+ "L1": {
+  "height": 2775,
+  "length": 5382
+ },
+ "L10": {
+  "height": 3473,
+  "height_end": 3473,
+  "height_start": 3343,
+  "length": 6578,
+  "orientation": "diag",
+  "openings": [
+   {
+    "kind": "window",
+    "x0": 226,
+    "x1": 3088,
+    "z0": 615,
+    "z1": 2234,
+    "note": "OK2 комната отдыха 1: sill z594-636, header z2234; стойки внутри только подоконные; над перемычкой стойки продолжаются до наклонного верха (Hd2 z2234)"
+   },
+   {
+    "kind": "window",
+    "x0": 3482,
+    "x1": 6341,
+    "z0": 615,
+    "z1": 2234,
+    "note": "OK2 комната отдыха 2; над перемычкой стойки продолжаются до наклонного верха (Hd2 z2234)"
+   }
+  ]
+ },
+ "L11": {
+  "height": 2958,
+  "length": 3119
+ },
+ "L12": {
+  "height": 2958,
+  "length": 1410,
+  "orientation": "y",
+  "height_start": 2785,
+  "height_end": 2958
+ },
+ "L13": {
+  "height": 2775,
+  "length": 5059
+ },
+ "L14": {
+  "height": 3471,
+  "height_end": 3471,
+  "height_start": 2785,
+  "length": 5589,
+  "orientation": "y"
+ },
+ "L15": {
+  "height": 3167,
+  "length": 4318,
+  "openings": [
+   {
+    "kind": "window",
+    "x0": 149,
+    "x1": 2949,
+    "z0": 814,
+    "z1": 2255,
+    "note": "1400x2800UW: подоконные z0→sill; над перемычкой Hd z2255 стойки до верха"
+   }
+  ]
+ },
+ "L16": {
+  "height": 3167,
+  "length": 3109,
+  "orientation": "y",
+  "height_start": 2785,
+  "height_end": 3167
+ },
+ "L2": {
+  "height": 3130,
+  "length": 2810,
+  "orientation": "y",
+  "height_start": 2785,
+  "height_end": 3130
+ },
+ "L3": {
+  "height": 3130,
+  "length": 4293,
+  "openings": [
+   {
+    "kind": "window",
+    "x0": 1343,
+    "x1": 4143,
+    "z0": 813,
+    "z1": 2254,
+    "note": "1400x2800U: подоконные z0→sill; над перемычкой Hd z2254 стойки до верха (зигзаг Wb поверх)"
+   }
+  ]
+ },
+ "L4": {
+  "height": 2775,
+  "length": 3208
+ },
+ "L5": {
+  "height": 3343,
+  "height_end": 3343,
+  "height_start": 2785,
+  "length": 4545,
+  "orientation": "y"
+ },
+ "L6": {
+  "height": 2958,
+  "length": 1410,
+  "orientation": "y",
+  "height_start": 2785,
+  "height_end": 2958
+ },
+ "L7": {
+  "height": 2958,
+  "length": 3119
+ },
+ "L8": {
+  "height": 2775,
+  "length": 3208
+ },
+ "L9": {
+  "height": 3407,
+  "length": 5066,
+  "orientation": "y",
+  "height_start": 2785,
+  "height_end": 3407
+ }
+}
