@@ -186,10 +186,11 @@
   #livehead button { background: var(--panel2); color: var(--txt); border: 1px solid var(--line);
     border-radius: 4px; font-size: 11px; padding: 3px 8px; cursor: pointer; }
   #livehead button:hover { background: #dde4ec; }
-  #liveyaml { flex: 1; background: #fff; color: var(--txt); border: 0; resize: none;
-    font: 12px/1.45 monospace; padding: 8px 10px; outline: none; tab-size: 2;
-    border-top: 1px solid #edf1f5; }
-  #liveyaml::selection { background: #cfe4f7; }
+  #liveeditor { flex: 1; min-height: 0; border-top: 1px solid #edf1f5; }
+  #liveeditor textarea#liveyaml { width: 100%; height: 100%; background: #fff;
+    color: var(--txt); border: 0; resize: none;
+    font: 12px/1.45 monospace; padding: 8px 10px; outline: none; tab-size: 2; }
+  #liveeditor textarea#liveyaml::selection { background: #cfe4f7; }
   #livenote { padding: 3px 10px 5px; color: var(--dim); font-size: 10.5px;
     background: var(--panel); }
   #hud { position: absolute; left: 10px; bottom: 8px; color: var(--dim); font-size: 11px;

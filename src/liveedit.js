@@ -135,7 +135,7 @@ async function bootPyodide(statusFn) {
   return booting;
 }
 
-export function initLiveEdit(viewEl, opts) {
+export async function initLiveEdit(viewEl, opts) {
   const { scene, camera, controls } = opts;
   // --- DOM ---
   const dock = document.createElement('div');
@@ -150,10 +150,69 @@ export function initLiveEdit(viewEl, opts) {
       <button id="livecopy" title="скопировать YAML в буфер">копировать</button>
       <button id="liveclose" title="закрыть редактор">×</button>
     </div>
-    <textarea id="liveyaml" spellcheck="false"></textarea>
+    <div id="liveeditor"></div>
     <div id="livenote">предпросмотр: правки не пишутся в репозиторий · пересборка при вводе · ошибки — в статусе выше</div>`;
   viewEl.appendChild(dock);
-  const ta = dock.querySelector('#liveyaml');
+  // Monaco Editor (VS Code) с CDN; fallback — простая textarea.
+  // единый интерфейс: getValue/setValue/onChange
+  const edWrap = dock.querySelector('#liveeditor');
+  const ta = await initEditor(edWrap);
+
+  async function initEditor(wrap) {
+    const fallback = document.createElement('textarea');
+    try {
+      await new Promise((res, rej) => {
+        const sc = document.createElement('script');
+        sc.src = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js';
+        sc.onload = res;
+        sc.onerror = rej;
+        document.head.appendChild(sc);
+      });
+      window.MonacoEnvironment = {
+        getWorkerUrl: () => URL.createObjectURL(new Blob([
+          'importScripts("https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js")'],
+          { type: 'text/javascript' })),
+      };
+      const monaco = await new Promise(res => {
+        window.require.config({ paths: { vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs' } });
+        window.require(['vs/editor/editor.main'], () => res(window.monaco));
+      });
+      const ed = monaco.editor.create(wrap, {
+        value: '',
+        language: 'yaml',
+        theme: 'vs',
+        fontSize: 12,
+        lineNumbers: 'on',
+        minimap: { enabled: false },
+        scrollBeyondLastLine: false,
+        automaticLayout: true,
+        tabSize: 2,
+        renderWhitespace: 'none',
+        folding: true,
+        wordWrap: 'off',
+      });
+      const listeners = [];
+      return {
+        monaco: true,
+        getValue: () => ed.getValue(),
+        setValue: v => ed.setValue(v),
+        onChange: fn => ed.onDidChangeModelContent(() => fn()),
+        focus: () => ed.focus(),
+      };
+    } catch (e) {
+      console.warn('monaco недоступен, fallback textarea', e);
+      fallback.id = 'liveyaml';
+      fallback.spellcheck = false;
+      wrap.appendChild(fallback);
+      return {
+        monaco: false,
+        getValue: () => fallback.value,
+        setValue: v => { fallback.value = v; },
+        onChange: fn => fallback.addEventListener('input', fn),
+        focus: () => fallback.focus(),
+      };
+    }
+  }
   const st = dock.querySelector('#livestatus');
   const sel = dock.querySelector('#livepanel');
 
@@ -185,7 +244,7 @@ export function initLiveEdit(viewEl, opts) {
     if (!specs || !specs[panel]) return;
     curPanel = panel;
     sel.value = panel;
-    ta.value = yamlOf(panel);
+    ta.setValue(yamlOf(panel));
     compileSoon(0);
   }
 
@@ -198,7 +257,7 @@ export function initLiveEdit(viewEl, opts) {
     if (busy) { queued = true; return; }
     busy = true;
     try {
-      py.globals.set('YAML_TEXT', ta.value);
+      py.globals.set('YAML_TEXT', ta.getValue());
       py.globals.set('ZCL', zcl);
       py.runPython(PYBUILD);
       const ms = py.runPython('_ms');
@@ -285,8 +344,8 @@ export function initLiveEdit(viewEl, opts) {
   }
 
   // --- события UI ---
-  ta.addEventListener('input', () => {
-    if (curPanel) edited.set(curPanel, ta.value);
+  ta.onChange(() => {
+    if (curPanel) edited.set(curPanel, ta.getValue());
     compileSoon();
   });
   sel.onchange = () => setPanel(sel.value);
@@ -294,11 +353,11 @@ export function initLiveEdit(viewEl, opts) {
   dock.querySelector('#livereset').onclick = () => {
     if (!curPanel) return;
     edited.delete(curPanel);
-    ta.value = yamlOf(curPanel);
+    ta.setValue(yamlOf(curPanel));
     compileSoon(0);
   };
   dock.querySelector('#livecopy').onclick = async () => {
-    await navigator.clipboard.writeText(ta.value);
+    await navigator.clipboard.writeText(ta.getValue());
     st.textContent = 'YAML в буфере';
     st.className = 'ok';
   };
