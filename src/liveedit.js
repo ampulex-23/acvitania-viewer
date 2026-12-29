@@ -220,7 +220,9 @@ import json as _json
 import time as _time
 _t = _time.time()
 inputs = {
-    'lattice': _json.loads(LATTICE_JSON)['members'],
+    'lattice': flatten_lattice(_json.loads(LATTICE_JSON)),
+    'cripples': _json.loads(CRIPPLES_JSON)['members'],
+    'roof_legacy': _json.loads(ROOF_LEGACY_JSON)['members'],
     'panels_v': _json.loads(PANELS_V_JSON),
     'panel_dims': _json.loads(PANEL_DIMS_JSON),
     'roof_v': _json.loads(ROOF_V_JSON),
@@ -245,6 +247,8 @@ _nodes = sorted(nodes.keys())
 // файлы compile-unit'а каркаса: js-глобал → data-файл
 const KSPFRAME_INPUTS = [
   ['LATTICE_JSON', 'frame_floor_lattice.json'],
+  ['CRIPPLES_JSON', 'frame_wall_cripples.json'],
+  ['ROOF_LEGACY_JSON', 'frame_roof_legacy.json'],
   ['PANELS_V_JSON', 'ksp_panels_vector.json'],
   ['PANEL_DIMS_JSON', 'ksp_panel_dims.json'],
   ['ROOF_V_JSON', 'ksp_roof_panels_vector.json'],
@@ -323,9 +327,21 @@ const REGISTRY = [
   {
     unit: 'kspframe',
     file: 'frame_floor_lattice.json',
-    title: 'решётка пола · снимок IFC',
+    title: 'фермы пола · снимок IFC (по фермам HN)',
     lang: 'json',
     nodeRe: /^(truss-|frame_member-)/,
+  },
+  {
+    unit: 'kspframe',
+    file: 'frame_wall_cripples.json',
+    title: 'стены · cripple-стойки проёмов (IFC)',
+    lang: 'json',
+  },
+  {
+    unit: 'kspframe',
+    file: 'frame_roof_legacy.json',
+    title: 'кровля · legacy-пояс (IFC)',
+    lang: 'json',
   },
   {
     unit: 'windows',
@@ -908,7 +924,7 @@ _out = _json.dumps(_doc, ensure_ascii=False, indent=1)
         }
         for (const pn of panels) edited.delete(pn ? file + '#' + pn : file);
       }
-      const kspHit = written.filter(f => f.startsWith('ksp_') || f === 'frame_floor_lattice.json');
+      const kspHit = written.filter(f => f.startsWith('ksp_') || f.startsWith('frame_'));
       st.textContent = 'записано в репо: ' + written.join(', ') +
         (kspHit.length ? ' · входы каркаса — перегенерируйте: generate_frame.py + export' : '');
       st.className = 'ok';

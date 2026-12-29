@@ -821,18 +821,31 @@ def dedup_legacy(legacy, generated):
     return [m for m in legacy if not is_dup(m)]
 
 
+def flatten_lattice(doc):
+    """Сгруппированный по фермам снимок решётки пола → плоский list членов
+    с ключом truss (форма членов конвейера). doc — содержимое
+    frame_floor_lattice.json: {"trusses": {"HN2": [members...]}}."""
+    out = []
+    for truss, members in doc["trusses"].items():
+        for m in members:
+            out.append({**m, "truss": truss})
+    return out
+
+
 def generate_frame_members(inputs):
     """Полный членный состав каркаса из data-входов.
 
-    inputs: dict с ключами lattice (members снимка), panels_v, panel_dims,
-    roof_v, roof_dims, ceiling_dims, registrations, truss_dims (HN1),
-    truss_reg (HN1). Возвращает list членов: решётка пола + HN1 +
-    cripple-legacy + стены/кровля/потолки. Порядок — канонический
-    конвейерный; равенство состояний проверяется мультимножеством.
+    inputs: dict с ключами lattice (floor-члены снимка, плоские с truss),
+    cripples (IFC-стойки проёмов, panel-keyed), roof_legacy (одиночные
+    пояса кровли), panels_v, panel_dims, roof_v, roof_dims, ceiling_dims,
+    registrations, truss_dims (HN1), truss_reg (HN1). Возвращает list
+    членов: решётка пола + HN1 + cripple-legacy + стены/кровля/потолки.
+    Порядок — канонический конвейерный; равенство состояний проверяется
+    мультимножеством.
     """
-    lattice = inputs["lattice"]
-    base = [dict(m) for m in lattice if not m.get("panel")]
-    legacy = [dict(m) for m in lattice if m.get("panel")]
+    base = [dict(m) for m in inputs["lattice"]]
+    base += [dict(m) for m in inputs["roof_legacy"]]
+    legacy = [dict(m) for m in inputs["cripples"]]
 
     hn1 = build_hn1(inputs["truss_dims"], inputs["truss_reg"])
     walls = generate_wall_members(
