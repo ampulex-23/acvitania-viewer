@@ -8,6 +8,7 @@ import { initMarker, markerActive, setMarkerActive, toggleMarker, frame as marke
 import { initCompass, compassFrame } from './compass.js';
 import { initTree, renderTree, expandAll, collapseAll } from './tree.js';
 import { initInspector } from './inspector.js';
+import { initLiveEdit } from './liveedit.js';
 
 const viewEl = document.getElementById('view');
 const hud = document.getElementById('hud');
@@ -43,6 +44,7 @@ initMarker();
 initCompass(document.getElementById('compass'));
 initTree();
 initInspector();
+initLiveEdit(viewEl, { scene, camera, controls });
 
 // parts.json — агрегат bom+meta+joints; без него работаем по именам нод
 try {
