@@ -1,8 +1,19 @@
-// Live-редактор сэндвич-панелей: YAML-спека → компиляция реальным
-// compiler/sandwich_mesh.py в Pyodide (CPython/wasm) → горячая подмена
-// мешей панели в основной сцене. Правки эфемерны — репозиторий не
-// изменяется; это предпросмотр «что если». Первая активация тянет
-// Pyodide+trimesh с CDN (~10 c), дальше пересборка ~300 мс.
+// Live-редактор исходников модели: спеки/данные → компиляция реальным
+// кодом репы в Pyodide (CPython/wasm) → горячая подмена мешей в основной
+// сцене. Правки эфемерны — репозиторий не изменяется; это предпросмотр
+// «что если». Первая активация тянет Pyodide+trimesh с CDN (~10 c),
+// дальше пересборка — сотни миллисекунд.
+//
+// АРХИТЕКТУРА — реестр документов (REGISTRY): редактор ориентируется
+// по ФАЙЛАМ-исходникам, а не по дереву сцены. Файл — первичная сущность
+// навигации: не всякий рецепт имеет объект в сцене (wall_sandwich.json),
+// и не всякий объект сцены выбирается из дерева. Связь со сценой —
+// secondary: клик по ноде лишь подхватывает нужный файл/фрагмент.
+//
+// Несколько файлов могут принадлежать одному compile-unit'у (три json
+// сети К1 компилируются вместе — ствол зависит и от колодца, и от
+// точки вывода): правка любого пересобирает юнит целиком, память
+// правок хранится per-file.
 //
 // Триангуляция полигонов с отверстиями — FFI-мост к JS earcut
 // (vendor/earcut.mjs): C-движков trimesh в Pyodide нет.
@@ -43,7 +54,8 @@ def _triangulate_polygon_js(polygon, force_vertices=False, engine=None, **kw):
 trimesh.creation.triangulate_polygon = _triangulate_polygon_js
 `;
 
-const PYBUILD = `
+// --- компиляция сэндвич-панели: фрагмент wall_sandwich.json ---
+const PYBUILD_SANDWICH = `
 import yaml as _yaml
 import time as _time
 _t = _time.time()
@@ -57,12 +69,74 @@ for key, m in meshes.items():
 glb = sc.export(file_type='glb')
 _ms = round((_time.time() - _t) * 1000)
 _nf = sum(len(m.faces) for m in meshes.values())
-_layers = sorted(meshes.keys())
+_nodes = sorted(meshes.keys())
 `;
+
+// --- компиляция сети К1 целиком: три json — один юнит ---
+const PYBUILD_K1 = `
+import json as _json
+import time as _time
+_t = _time.time()
+kb = _json.loads(K1_BRANCHES)
+kw = _json.loads(K1_WELLS)
+vk = _json.loads(VK_FIXTURES)
+fx_g, fx_p = build_vk_fixtures(vk)
+w_g, w_p = build_k1_wells(kw)
+wells_by_id = {w['id']: w for w in kw['wells']}
+fx_by_id = {f['id']: f for f in vk['fixtures']}
+n_g, n_p, n_app = build_k1_network(kb, wells_by_id, fx_by_id)
+nodes = {}
+for src in (fx_g, w_g, n_g):
+    for node, meshes in src.items():
+        nodes.setdefault(node, []).extend(meshes)
+sc = trimesh.Scene()
+for node, meshes in nodes.items():
+    for i, m in enumerate(meshes):
+        sc.add_geometry(m, geom_name=f'{node}~m{i}')
+glb = sc.export(file_type='glb')
+_ms = round((_time.time() - _t) * 1000)
+_nf = sum(len(m.faces) for ms_ in nodes.values() for m in ms_)
+_nodes = sorted(nodes.keys())
+`;
+
+// ---------------------------------------------------------------- реестр
+// file — первичная навигация; unit — compile-unit (пересобирается целиком
+// при правке любого своего файла); nodeRe — какие ноды сцены подхватывают
+// этот файл при клике в дереве/сцене.
+const REGISTRY = [
+  {
+    unit: 'sandwich',
+    file: 'wall_sandwich.json',
+    title: 'сендвич стен',
+    lang: 'yaml',
+    fragments: 'panels',
+    nodeRe: /^sandwich-([A-Z0-9]+)-/,
+  },
+  {
+    unit: 'k1',
+    file: 'k1_branches.json',
+    title: 'К1 · стволы и врезки',
+    lang: 'json',
+    nodeRe: /^k1-(main|cleanout)-/,
+  },
+  {
+    unit: 'k1',
+    file: 'k1_wells.json',
+    title: 'К1 · колодцы',
+    lang: 'json',
+    nodeRe: /^k1-well-/,
+  },
+  {
+    unit: 'k1',
+    file: 'vk_fixtures.json',
+    title: 'ВК/К1 · выводы',
+    lang: 'json',
+    nodeRe: /^vk-/,
+  },
+];
 
 // минимальный yaml-dump для простых данных (dict/list/scalars) —
 // спеки панелей плоские, этого достаточно; парсинг обратно делает питон.
-// ключи внутри элементов списка выравниваются по первому ключу (col dash+2)
 function fmtScalar(x) {
   if (x === null || x === undefined) return 'null';
   if (typeof x === 'boolean') return x ? 'true' : 'false';
@@ -74,7 +148,6 @@ const isScalar = v => v === null || typeof v !== 'object';
 function yamlDump(obj) { return dumpMapping(obj, 0); }
 
 function dumpInlineOrBlock(v, ind) {
-  // значение ключа: скаляр/компактный список — инлайн; иначе блок с новой строки
   if (isScalar(v)) return ' ' + fmtScalar(v);
   if (Array.isArray(v) && !v.length) return ' []';
   if (Array.isArray(v) && v.every(isScalar))
@@ -95,7 +168,6 @@ function dumpSeq(arr, ind) {
     if (isScalar(item)) return pad + '- ' + fmtScalar(item);
     const entries = Object.entries(item);
     if (!entries.length) return pad + '- {}';
-    // первый ключ на строке тире, остальные — с отступом dash+2
     const [k0, v0] = entries[0];
     const head = pad + '- ' + k0 + ':' + dumpInlineOrBlock(v0, ind + 1);
     const rest = entries.slice(1).map(([k, v]) =>
@@ -121,13 +193,15 @@ async function bootPyodide(statusFn) {
     }
     const p = await window.loadPyodide();
     statusFn('пакеты: numpy, shapely, Pillow, trimesh, pyyaml…');
-    await p.loadPackage(['numpy', 'shapely', 'Pillow', 'micropip']);
+    await p.loadPackage(['numpy', 'scipy', 'shapely', 'Pillow', 'micropip']);
     const micropip = p.pyimport('micropip');
     await micropip.install(['trimesh', 'pyyaml']);
     p.runPython(PYBOOT);
-    statusFn('загрузка compiler/sandwich_mesh.py…');
-    const src = await (await fetch('./data/sandwich_mesh.py', { cache: 'no-store' })).text();
-    p.runPython(src);
+    statusFn('модули компилятора: sandwich_mesh, k1_mesh…');
+    for (const mod of ['sandwich_mesh.py', 'k1_mesh.py']) {
+      const src = await (await fetch('./data/' + mod, { cache: 'no-store' })).text();
+      p.runPython(src);
+    }
     py = p;
     window._livepy = p;
     return p;
@@ -143,18 +217,17 @@ export async function initLiveEdit(viewEl, opts) {
   dock.innerHTML = `
     <div id="livehead">
       <span class="lvt">код</span>
-      <select id="livepanel" title="панель сэндвича"></select>
-      <span id="livestatus">выберите панель</span>
+      <select id="livefile" title="файл-исходник модели"></select>
+      <select id="livepanel" title="панель сэндвича" hidden></select>
+      <span id="livestatus">выберите документ</span>
       <span class="lvsep"></span>
-      <button id="livereset" title="вернуть исходную спеку панели из модели">сброс</button>
-      <button id="livecopy" title="скопировать YAML в буфер">копировать</button>
+      <button id="livereset" title="вернуть исходный текст файла из модели">сброс</button>
+      <button id="livecopy" title="скопировать текст в буфер">копировать</button>
       <button id="liveclose" title="закрыть редактор">×</button>
     </div>
     <div id="liveeditor"></div>
-    <div id="livenote">предпросмотр: правки не пишутся в репозиторий · пересборка при вводе · ошибки — в статусе выше</div>`;
+    <div id="livenote">предпросмотр: правки не пишутся в репозиторий · файлы одной сети пересобираются вместе · ошибки — в статусе выше</div>`;
   viewEl.appendChild(dock);
-  // Monaco Editor (VS Code) с CDN; fallback — простая textarea.
-  // единый интерфейс: getValue/setValue/onChange
   const edWrap = dock.querySelector('#liveeditor');
   const ta = await initEditor(edWrap);
 
@@ -170,7 +243,7 @@ export async function initLiveEdit(viewEl, opts) {
       });
       window.MonacoEnvironment = {
         getWorkerUrl: () => URL.createObjectURL(new Blob([
-          'importScripts("https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js")'],
+          'self.MonacoEnvironment={baseUrl:"https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/"};importScripts("https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js")'],
           { type: 'text/javascript' })),
       };
       const monaco = await new Promise(res => {
@@ -191,11 +264,18 @@ export async function initLiveEdit(viewEl, opts) {
         folding: true,
         wordWrap: 'off',
       });
-      const listeners = [];
+      const models = new Map();
       return {
         monaco: true,
+        // язык меняем через отдельные модели — иначе yaml/json подсветка залипает
+        setContent: (v, lang, key) => {
+          if (!models.has(key + ':' + lang))
+            models.set(key + ':' + lang, monaco.editor.createModel(v, lang));
+          const m = models.get(key + ':' + lang);
+          if (m.getValue() !== v && !m._dirty) m.setValue(v);
+          ed.setModel(m);
+        },
         getValue: () => ed.getValue(),
-        setValue: v => ed.setValue(v),
         onChange: fn => ed.onDidChangeModelContent(() => fn()),
         focus: () => ed.focus(),
       };
@@ -206,45 +286,69 @@ export async function initLiveEdit(viewEl, opts) {
       wrap.appendChild(fallback);
       return {
         monaco: false,
+        setContent: v => { fallback.value = v; },
         getValue: () => fallback.value,
-        setValue: v => { fallback.value = v; },
         onChange: fn => fallback.addEventListener('input', fn),
         focus: () => fallback.focus(),
       };
     }
   }
   const st = dock.querySelector('#livestatus');
-  const sel = dock.querySelector('#livepanel');
+  const selFile = dock.querySelector('#livefile');
+  const selPanel = dock.querySelector('#livepanel');
 
-  let specs = null;
-  let zcl = 0;        // исходные спеки из wall_sandwich.json
-  let edited = new Map();  // panel -> YAML текст правок (per-panel память)
-  let curPanel = null;
+  // --- состояние документов ---
+  // originals: file -> исходный текст/данные; edited: file|file+panel -> текст
+  const originals = new Map();
+  const edited = new Map();
+  const panelsBySpec = {};   // panel id -> spec object (sandwich)
+  let zcl = 0;
+  let cur = null;            // { entry, panel? }
+  const lastNodes = new Map();  // unit -> Set node ids из последней сборки
 
-  async function loadSpecs() {
-    if (specs) return specs;
-    const r = await fetch('./data/wall_sandwich.json', { cache: 'no-store' });
-    const doc = await r.json();
-    zcl = doc.clearance || 0;
-    specs = {};
-    for (const p of doc.panels) specs[p.panel] = p;
-    // заполняем выпадайку
-    sel.innerHTML = Object.keys(specs)
-      .map(k => `<option value="${k}">${k}</option>`).join('');
-    return specs;
+  async function loadDoc(entry) {
+    if (originals.has(entry.file)) return originals.get(entry.file);
+    const r = await fetch('./data/' + entry.file, { cache: 'no-store' });
+    const text = await r.text();
+    let val = { text };
+    if (entry.fragments === 'panels') {
+      const doc = JSON.parse(text);
+      zcl = doc.clearance || 0;
+      for (const p of doc.panels) panelsBySpec[p.panel] = p;
+      val.panels = doc.panels.map(p => p.panel);
+    }
+    originals.set(entry.file, val);
+    return val;
   }
 
-  function yamlOf(panel) {
-    if (edited.has(panel)) return edited.get(panel);
-    const spec = { ...specs[panel] };
-    return yamlDump(spec).replace(/^\n/, '') ;
+  function keyOf(entry, panel) {
+    return panel ? `${entry.file}#${panel}` : entry.file;
   }
 
-  function setPanel(panel) {
-    if (!specs || !specs[panel]) return;
-    curPanel = panel;
-    sel.value = panel;
-    ta.setValue(yamlOf(panel));
+  function textOf(entry, panel) {
+    const key = keyOf(entry, panel);
+    if (edited.has(key)) return edited.get(key);
+    if (panel) return yamlDump({ ...panelsBySpec[panel] }).replace(/^\n/, '');
+    return originals.get(entry.file).text;
+  }
+
+  async function setDoc(entry, panel) {
+    await loadDoc(entry);
+    cur = { entry, panel };
+    selFile.value = entry.file;
+    // фрагменты (панели) — только у сэндвича
+    if (entry.fragments === 'panels') {
+      selPanel.hidden = false;
+      if (!selPanel.options.length)
+        selPanel.innerHTML = originals.get(entry.file).panels
+          .map(k => `<option value="${k}">${k}</option>`).join('');
+      if (!panel) panel = cur.panel || 'L10';
+      cur.panel = panel;
+      selPanel.value = panel;
+    } else {
+      selPanel.hidden = true;
+    }
+    ta.setContent(textOf(entry, cur.panel), entry.lang, keyOf(entry, cur.panel));
     compileSoon(0);
   }
 
@@ -252,32 +356,56 @@ export async function initLiveEdit(viewEl, opts) {
   const loader = new GLTFLoader();
   let busy = false, queued = false;
 
+  function errText(e) {
+    const msg = (e.message || String(e));
+    const lines = msg.split('\n').filter(l => l.trim() && !/^[\s^~]+$/.test(l));
+    const errl = lines.filter(l => /error/i.test(l));
+    return (errl.length ? errl[errl.length - 1] : lines[lines.length - 1] || msg).trim().slice(0, 160);
+  }
+
   async function compile() {
-    if (!py || !curPanel) return;
+    if (!cur) return;
+    // pyodide ещё грузится (переключение файла во время boot) —
+    // не роняем пересборку, а перепланируем
+    if (!py) { compileSoon(1500); return; }
     if (busy) { queued = true; return; }
     busy = true;
     try {
-      py.globals.set('YAML_TEXT', ta.getValue());
-      py.globals.set('ZCL', zcl);
-      py.runPython(PYBUILD);
+      if (cur.entry.unit === 'sandwich') {
+        py.globals.set('YAML_TEXT', ta.getValue());
+        py.globals.set('ZCL', zcl);
+        py.runPython(PYBUILD_SANDWICH);
+      } else if (cur.entry.unit === 'k1') {
+        // три файла сети: правленый текст из памяти или оригинал
+        for (const [file, gvar] of [
+          ['k1_branches.json', 'K1_BRANCHES'],
+          ['k1_wells.json', 'K1_WELLS'],
+          ['vk_fixtures.json', 'VK_FIXTURES'],
+        ]) {
+          const e2 = REGISTRY.find(r => r.file === file);
+          await loadDoc(e2);
+          py.globals.set(gvar, edited.get(file) || originals.get(file).text);
+        }
+        py.runPython(PYBUILD_K1);
+      }
       const ms = py.runPython('_ms');
       const nf = py.runPython('_nf');
-      const layers = py.runPython('_layers').toJs();
+      const nodes = py.runPython('_nodes').toJs();
       const buf = py.runPython('glb').toJs({ copy: true });
       const ab = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
       loader.parse(ab, '', gltf => {
-        swapPanelMeshes(curPanel, gltf.scene, layers);
-        st.textContent = `${curPanel} · OK ${ms} мс · граней ${nf}`;
+        if (cur.entry.unit === 'sandwich')
+          swapSandwich(cur.panel, gltf.scene, nodes);
+        else
+          swapK1(gltf.scene, nodes);
+        const label = cur.entry.unit === 'sandwich'
+          ? cur.panel : cur.entry.title;
+        st.textContent = `${label} · OK ${ms} мс · граней ${nf}`;
         st.className = 'ok';
       }, err => { st.textContent = 'GLB: ' + err; st.className = 'err'; });
     } catch (e) {
-      const msg = (e.message || String(e));
-      // python-трейс: предпочитаем строки вида «XxxError: …», иначе
-      // последнюю содержательную (не каретку ^^^)
-      const lines = msg.split('\n').filter(l => l.trim() && !/^[\s^~]+$/.test(l));
-      const errl = lines.filter(l => /error/i.test(l));
-      st.textContent = 'ошибка: ' + (errl.length ? errl[errl.length - 1] : lines[lines.length - 1] || msg).trim().slice(0, 160);
-      console.error('liveedit compile', msg);
+      st.textContent = 'ошибка: ' + errText(e);
+      console.error('liveedit compile', e.message || e);
       st.className = 'err';
     }
     busy = false;
@@ -285,88 +413,121 @@ export async function initLiveEdit(viewEl, opts) {
   }
 
   let deb = null;
-  function compileSoon(ms = 400) {
+  function compileSoon(ms = 450) {
     clearTimeout(deb);
     deb = setTimeout(compile, ms);
   }
 
-  // подмена: меши слоёв из пересборки заменяют детей holder-нод
-  // sandwich-<panel>-<layer>; новые слои создают ноды, исчезнувшие —
-  // опустошают свои
-  function swapPanelMeshes(panel, gscene, layers) {
+  // бейкинг мировых матриц мешей пересборки, сгруппированных по ключу —
+  // перепривязка к holder разрывает цепочку родителей gltf-сцены
+  function bakeByKey(gscene, keyFn) {
     gscene.updateMatrixWorld(true);
-    const byLayer = new Map();
+    const byKey = new Map();
     gscene.traverse(o => {
       if (o.isMesh) {
-        const key = o.name.split(/[~.]/)[0];
-        if (!byLayer.has(key)) byLayer.set(key, []);
-        // бейкинг мировой матрицы: перепривязка к holder разрывает
-        // цепочку родителей — локальная матрица меша недостаточна
+        const key = keyFn(o.name);
+        if (!byKey.has(key)) byKey.set(key, []);
         o.matrix.copy(o.matrixWorld);
         o.matrixAutoUpdate = false;
-        byLayer.get(key).push(o);
+        byKey.get(key).push(o);
       }
     });
-    const prefix = `sandwich-${panel}-`;
-    // существующие ноды панели
-    const existing = new Map();
-    for (const [id, h] of state.nodes) {
-      if (id.startsWith(prefix)) existing.set(id.slice(prefix.length), { id, h });
+    return byKey;
+  }
+
+  function clearHolder(h) {
+    for (const old of [...h.children]) {
+      h.remove(old);
+      if (old.geometry) old.geometry.dispose();
     }
+  }
+
+  function fillHolder(h, meshes) {
+    clearHolder(h);
+    for (const m of meshes) h.add(m);
+  }
+
+  // подмена сэндвича: меши слоёв в holder-ноды sandwich-<panel>-<layer>
+  function swapSandwich(panel, gscene, layers) {
+    const byLayer = bakeByKey(gscene, n => n.split(/[~.]/)[0]);
+    const prefix = `sandwich-${panel}-`;
+    const existing = new Map();
+    for (const [id, h] of state.nodes)
+      if (id.startsWith(prefix)) existing.set(id.slice(prefix.length), { id, h });
     for (const [layer, meshes] of byLayer) {
       let rec = existing.get(layer);
       if (!rec) {
-        // новый слой (например stone добавили в спеку) — новая нода
         const h = new THREE.Group();
         h.name = prefix + layer;
         rec = { id: h.name, h };
-        // рядом с siblings — в корень модели, как остальные
         const anySibling = existing.values().next().value;
         (anySibling ? anySibling.h.parent : scene).add(h);
         state.nodes.set(rec.id, h);
       }
-      // выносим меши из gltf-сцены (перепривязка мутирует children —
-      // поэтому массивом) и честно удаляем старые
-      for (const old of [...rec.h.children]) {
-        rec.h.remove(old);
-        if (old.geometry) old.geometry.dispose();
-      }
-      for (const m of meshes) rec.h.add(m);
+      fillHolder(rec.h, meshes);
       existing.delete(layer);
     }
-    // слои, которых не стало в пересборке — опустошаем ноды
-    for (const rec of existing.values()) {
-      for (const old of [...rec.h.children]) {
-        rec.h.remove(old);
-        if (old.geometry) old.geometry.dispose();
-      }
+    for (const rec of existing.values()) clearHolder(rec.h);
+  }
+
+  // подмена сети К1: меши сгруппированы по нодам (vk-*, k1-*) — заменяем
+  // содержимое holder-нод целиком; ноды, исчезнувшие из пересборки,
+  // опустошаются (иначе бы висели фантомами)
+  function swapK1(gscene, nodeIds) {
+    const byNode = bakeByKey(gscene, n => n.split('~m')[0]);
+    const prev = lastNodes.get('k1') || new Set();
+    const now = new Set(nodeIds);
+    for (const [node, meshes] of byNode) {
+      const h = state.nodes.get(node);
+      if (!h) continue;  // нода не в статике — нечего подменять
+      fillHolder(h, meshes);
     }
+    for (const old of prev)
+      if (!now.has(old) && state.nodes.get(old))
+        clearHolder(state.nodes.get(old));
+    lastNodes.set('k1', now);
   }
 
   // --- события UI ---
   ta.onChange(() => {
-    if (curPanel) edited.set(curPanel, ta.getValue());
+    if (cur) edited.set(keyOf(cur.entry, cur.panel), ta.getValue());
     compileSoon();
   });
-  sel.onchange = () => setPanel(sel.value);
+  selFile.onchange = () => {
+    const entry = REGISTRY.find(r => r.file === selFile.value);
+    setDoc(entry);
+  };
+  selPanel.onchange = () => {
+    if (cur && cur.entry.fragments === 'panels')
+      setDoc(cur.entry, selPanel.value);
+  };
   dock.querySelector('#liveclose').onclick = () => setOpen(false);
   dock.querySelector('#livereset').onclick = () => {
-    if (!curPanel) return;
-    edited.delete(curPanel);
-    ta.setValue(yamlOf(curPanel));
+    if (!cur) return;
+    edited.delete(keyOf(cur.entry, cur.panel));
+    ta.setContent(textOf(cur.entry, cur.panel), cur.entry.lang, keyOf(cur.entry, cur.panel));
     compileSoon(0);
   };
   dock.querySelector('#livecopy').onclick = async () => {
     await navigator.clipboard.writeText(ta.getValue());
-    st.textContent = 'YAML в буфере';
+    st.textContent = 'текст в буфере';
     st.className = 'ok';
   };
 
-  // связка с выбором в дереве/сцене: клик по слою панели подхватывает её
+  // связка со сценой (secondary): клик по ноде подхватывает файл/фрагмент
   on(what => {
     if (what !== 'select' || !open || !state.selected) return;
-    const m = /^sandwich-([A-Z0-9]+)-/.exec(state.selected);
-    if (m && specs && specs[m[1]] && m[1] !== curPanel) setPanel(m[1]);
+    for (const entry of REGISTRY) {
+      const m = entry.nodeRe && entry.nodeRe.exec(state.selected);
+      if (!m) continue;
+      if (entry.fragments === 'panels') {
+        if (panelsBySpec[m[1]] && (cur?.entry !== entry || cur?.panel !== m[1]))
+          setDoc(entry, m[1]);
+      } else if (cur?.entry !== entry) {
+        setDoc(entry);
+      }
+      break;
+    }
   });
 
   // --- открытие/закрытие ---
@@ -379,11 +540,23 @@ export async function initLiveEdit(viewEl, opts) {
       st.textContent = 'загрузка…';
       st.className = '';
       try {
-        await loadSpecs();
+        selFile.innerHTML = REGISTRY.map(r =>
+          `<option value="${r.file}">${r.title} · ${r.file}</option>`).join('');
         await bootPyodide(msg => { st.textContent = msg; st.className = ''; });
-        // первая панель: из выбранной ноды или L10
-        const m = state.selected && /^sandwich-([A-Z0-9]+)-/.exec(state.selected);
-        setPanel(m && specs[m[1]] ? m[1] : 'L10');
+        // стартовый документ: по выбранной ноде или сэндвич L10
+        let entry = REGISTRY[0], panel = 'L10';
+        if (state.selected) {
+          for (const r of REGISTRY) {
+            const m = r.nodeRe && r.nodeRe.exec(state.selected);
+            if (m) {
+              entry = r;
+              if (r.fragments === 'panels' && panelsBySpec[m[1]]) panel = m[1];
+              break;
+            }
+          }
+        }
+        await loadDoc(entry);
+        setDoc(entry, entry.fragments === 'panels' ? panel : undefined);
       } catch (e) {
         st.textContent = 'boot: ' + (e.message || e);
         st.className = 'err';
@@ -394,7 +567,7 @@ export async function initLiveEdit(viewEl, opts) {
   // кнопка в vbar
   const btn = document.createElement('button');
   btn.id = 'vcode';
-  btn.title = 'live-редактор сэндвича — YAML спеки панели, пересборка в браузере (Pyodide)';
+  btn.title = 'live-редактор исходников — YAML/JSON рецепты модели, пересборка в браузере (Pyodide)';
   btn.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4 L2.5 8 L6 12"/><path d="M10 4 L13.5 8 L10 12"/></svg>';
   btn.onclick = () => setOpen(!open);
   const vbar = viewEl.querySelector('#vbar');

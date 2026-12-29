@@ -1,0 +1,136 @@
+{
+  "_comment": "Сеть К1 — древовидная схема. mains: магистральные коллекторы (стволы) с постоянным уклоном от start до сброса в колодец; приборы врезаются в ствол косыми тройниками 45° по потоку (смещение точки врезки на перпендикулярное расстояние вниз по стволу). Диаметр не уменьшается по потоку: центральная магистраль Ø100/0.02 (есть унитазы), террасовые Ø50/0.03. Ветви приборов компаундятся в ноды выводов, ствол — отдельная нода в группе Канализация.",
+  "truss_bottom_z": 0.258,
+  "entry_z": -0.25,
+  "drop_dist": 0.55,
+  "mains": [
+    {
+      "id": "k1-main-center",
+      "title": "Магистраль К1 центральная — санузлы/душевые → колодец №2",
+      "well": "k1-well-2",
+      "pipe_d": 0.1,
+      "slope": 0.02,
+      "start": [
+        12.95,
+        6.95
+      ],
+      "start_z": 0.21,
+      "taps": [
+        {
+          "fixture": "vk-wc2-pan-drain",
+          "pipe_d": 0.1
+        },
+        {
+          "fixture": "vk-wc2-sink-drain"
+        },
+        {
+          "fixture": "vk-shower2-s1-trap"
+        },
+        {
+          "fixture": "vk-shower2-s2-trap"
+        },
+        {
+          "fixture": "vk-shower1-s1-trap"
+        },
+        {
+          "fixture": "vk-shower1-s2-trap"
+        },
+        {
+          "fixture": "vk-wc1-sink-drain"
+        },
+        {
+          "fixture": "vk-wc1-pan-drain",
+          "pipe_d": 0.1
+        }
+      ],
+      "cleanouts": [
+        {
+          "t": "start",
+          "label": "верхний конец ствола, санузел №2"
+        },
+        {
+          "t": "bend",
+          "label": "перед сбросом в колодец №2, парная №1"
+        }
+      ]
+    },
+    {
+      "id": "k1-main-west",
+      "title": "Ветвь К1 западная — парная №2/терраса → колодец №3",
+      "well": "k1-well-3",
+      "pipe_d": 0.05,
+      "slope": 0.03,
+      "start": [
+        9.922,
+        5.985
+      ],
+      "start_z": 0.258,
+      "taps": [
+        {
+          "fixture": "vk-west-douse-trap"
+        },
+        {
+          "fixture": "vk-plunge-hot-west-drain"
+        },
+        {
+          "fixture": "vk-plunge-cold-west-drain"
+        }
+      ],
+      "start_fixture": "vk-steam2-trap",
+      "cleanouts": [
+        {
+          "t": "start",
+          "label": "верхний конец ветви, парная №2"
+        }
+      ]
+    },
+    {
+      "id": "k1-main-east-steam",
+      "title": "Ветвь К1 парной №1 и обливки → колодец №1",
+      "well": "k1-well-1",
+      "pipe_d": 0.05,
+      "slope": 0.03,
+      "start": [
+        20.647,
+        5.827
+      ],
+      "start_z": 0.258,
+      "taps": [
+        {
+          "fixture": "vk-east-douse-trap"
+        }
+      ],
+      "start_fixture": "vk-steam1-trap",
+      "cleanouts": [
+        {
+          "t": "start",
+          "label": "верхний конец ветви, парная №1"
+        }
+      ]
+    },
+    {
+      "id": "k1-main-east",
+      "title": "Ветвь К1 купелей восточной террасы → колодец №1",
+      "well": "k1-well-1",
+      "pipe_d": 0.05,
+      "slope": 0.03,
+      "start": [
+        25.253,
+        1.3475
+      ],
+      "start_z": 0.258,
+      "start_fixture": "vk-plunge-cold-drain",
+      "taps": [
+        {
+          "fixture": "vk-plunge-hot-drain"
+        }
+      ],
+      "cleanouts": [
+        {
+          "t": "start",
+          "label": "верхний конец ветви, купель холодная"
+        }
+      ]
+    }
+  ]
+}
