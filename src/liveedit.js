@@ -99,6 +99,43 @@ _nf = sum(len(m.faces) for ms_ in nodes.values() for m in ms_)
 _nodes = sorted(nodes.keys())
 `;
 
+// --- компиляция окон / дверей: json-размещения → компаундные меши ---
+const PYBUILD_WINDOWS = `
+import json as _json
+import time as _time
+_t = _time.time()
+wins = _json.loads(WINDOWS_TEXT)
+sc = trimesh.Scene()
+nodes = []
+for win in wins:
+    sc.add_geometry(build_window_mesh(win), geom_name=f"window-{win['id']}")
+    nodes.append(f"window-{win['id']}")
+glb = sc.export(file_type='glb')
+_ms = round((_time.time() - _t) * 1000)
+_nf = sum(len(g.faces) for g in sc.geometry.values())
+_nodes = sorted(nodes)
+`;
+
+const PYBUILD_DOORS = `
+import json as _json
+import time as _time
+_t = _time.time()
+doors = _json.loads(DOORS_TEXT)
+sc = trimesh.Scene()
+nodes = []
+for door in doors:
+    if door.get('type') == 'interior':
+        dm = build_interior_door_mesh(door)
+    else:
+        dm = build_door_mesh(door)
+    sc.add_geometry(dm, geom_name=f"door-{door['id']}")
+    nodes.append(f"door-{door['id']}")
+glb = sc.export(file_type='glb')
+_ms = round((_time.time() - _t) * 1000)
+_nf = sum(len(g.faces) for g in sc.geometry.values())
+_nodes = sorted(nodes)
+`;
+
 // ---------------------------------------------------------------- реестр
 // file — первичная навигация; unit — compile-unit (пересобирается целиком
 // при правке любого своего файла); nodeRe — какие ноды сцены подхватывают
@@ -111,6 +148,20 @@ const REGISTRY = [
     lang: 'yaml',
     fragments: 'panels',
     nodeRe: /^sandwich-([A-Z0-9]+)-/,
+  },
+  {
+    unit: 'windows',
+    file: 'windows_world.json',
+    title: 'Окна · размещения',
+    lang: 'json',
+    nodeRe: /^window-/,
+  },
+  {
+    unit: 'doors',
+    file: 'doors_world.json',
+    title: 'Двери · размещения',
+    lang: 'json',
+    nodeRe: /^door-/,
   },
   {
     unit: 'k1',
@@ -198,7 +249,7 @@ async function bootPyodide(statusFn) {
     await micropip.install(['trimesh', 'pyyaml']);
     p.runPython(PYBOOT);
     statusFn('модули компилятора: sandwich_mesh, k1_mesh…');
-    for (const mod of ['sandwich_mesh.py', 'k1_mesh.py']) {
+    for (const mod of ['sandwich_mesh.py', 'k1_mesh.py', 'openings_mesh.py']) {
       const src = await (await fetch('./data/' + mod, { cache: 'no-store' })).text();
       p.runPython(src);
     }
@@ -375,6 +426,10 @@ export async function initLiveEdit(viewEl, opts) {
         py.globals.set('YAML_TEXT', ta.getValue());
         py.globals.set('ZCL', zcl);
         py.runPython(PYBUILD_SANDWICH);
+      } else if (cur.entry.unit === 'windows' || cur.entry.unit === 'doors') {
+        py.globals.set(cur.entry.unit === 'windows' ? 'WINDOWS_TEXT' : 'DOORS_TEXT',
+                       ta.getValue());
+        py.runPython(cur.entry.unit === 'windows' ? PYBUILD_WINDOWS : PYBUILD_DOORS);
       } else if (cur.entry.unit === 'k1') {
         // три файла сети: правленый текст из памяти или оригинал
         for (const [file, gvar] of [
@@ -397,7 +452,7 @@ export async function initLiveEdit(viewEl, opts) {
         if (cur.entry.unit === 'sandwich')
           swapSandwich(cur.panel, gltf.scene, nodes);
         else
-          swapK1(gltf.scene, nodes);
+          swapNodes(cur.entry.unit, gltf.scene, nodes);
         const label = cur.entry.unit === 'sandwich'
           ? cur.panel : cur.entry.title;
         st.textContent = `${label} · OK ${ms} мс · граней ${nf}`;
@@ -470,12 +525,12 @@ export async function initLiveEdit(viewEl, opts) {
     for (const rec of existing.values()) clearHolder(rec.h);
   }
 
-  // подмена сети К1: меши сгруппированы по нодам (vk-*, k1-*) — заменяем
-  // содержимое holder-нод целиком; ноды, исчезнувшие из пересборки,
-  // опустошаются (иначе бы висели фантомами)
-  function swapK1(gscene, nodeIds) {
+  // подмена node-юнитов (сеть К1, окна, двери): меши сгруппированы
+  // по нодам — заменяем содержимое holder-нод целиком; ноды, исчезнувшие
+  // из пересборки, опустошаются (иначе бы висели фантомами)
+  function swapNodes(unit, gscene, nodeIds) {
     const byNode = bakeByKey(gscene, n => n.split('~m')[0]);
-    const prev = lastNodes.get('k1') || new Set();
+    const prev = lastNodes.get(unit) || new Set();
     const now = new Set(nodeIds);
     for (const [node, meshes] of byNode) {
       const h = state.nodes.get(node);
@@ -485,7 +540,7 @@ export async function initLiveEdit(viewEl, opts) {
     for (const old of prev)
       if (!now.has(old) && state.nodes.get(old))
         clearHolder(state.nodes.get(old));
-    lastNodes.set('k1', now);
+    lastNodes.set(unit, now);
   }
 
   // --- события UI ---
