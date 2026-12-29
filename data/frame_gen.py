@@ -832,6 +832,63 @@ def flatten_lattice(doc):
     return out
 
 
+def assemble_inputs(comps):
+    """Компонентные документы → inputs для generate_frame_members.
+
+    comps: {"floor/HN55": doc, "walls/L10": doc, ...} — содержимое yaml-файлов
+    data/components/. Компонентная модель: каждая ферма/панель — свой файл;
+    сборка в плоские входы генераторов — чистая функция, единая для десктопа
+    (tools/generate_frame.py) и браузера (liveedit). Порядок lattice —
+    по номерам ферм, стабильный для читаемых diff артефакта.
+    """
+    lattice, cripples, roof_legacy = [], [], []
+    panels_v, panel_dims, roof_v, roof_dims, ceiling_dims = {}, {}, {}, {}, {}
+    regs_walls, regs_roof = {}, {}
+    truss_dims = truss_reg = None
+
+    def floor_key(item):
+        return int(item[0].split("/")[1][2:])
+
+    for key, doc in sorted(comps.items(),
+                           key=lambda kv: (kv[0].split("/")[0] != "floor",
+                                           floor_key(kv) if kv[0].startswith("floor/HN") else 0,
+                                           kv[0])):
+        sub, mark = key.split("/")
+        if sub == "floor":
+            for m in doc.get("members") or []:
+                lattice.append({**m, "truss": mark})
+            if doc.get("registration") is not None:  # HN1 — регенерируемая
+                truss_dims = doc.get("catalog")
+                truss_reg = doc["registration"]
+        elif sub == "walls":
+            panels_v[mark] = doc.get("vector")
+            panel_dims[mark] = doc.get("dims")
+            regs_walls[mark] = doc.get("registration")
+            cripples += [dict(m) for m in doc.get("cripples") or []]
+        elif sub == "roof":
+            if mark == "legacy_chord":
+                roof_legacy += [dict(m) for m in doc.get("members") or []]
+            else:
+                roof_v[mark] = doc.get("vector")
+                roof_dims[mark] = doc.get("dims")
+                regs_roof[mark] = doc.get("registration")
+        elif sub == "ceilings":
+            ceiling_dims[mark] = doc.get("dims")
+    return {
+        "lattice": lattice,
+        "cripples": cripples,
+        "roof_legacy": roof_legacy,
+        "panels_v": panels_v,
+        "panel_dims": panel_dims,
+        "roof_v": roof_v,
+        "roof_dims": roof_dims,
+        "ceiling_dims": ceiling_dims,
+        "registrations": {"walls": regs_walls, "roof": regs_roof},
+        "truss_dims": truss_dims,
+        "truss_reg": truss_reg,
+    }
+
+
 def generate_frame_members(inputs):
     """Полный членный состав каркаса из data-входов.
 

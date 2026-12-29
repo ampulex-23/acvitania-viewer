@@ -217,21 +217,25 @@ _nodes = sorted(nodes)
 // что у десктопного конвейера tools/generate_frame.py ---
 const PYBUILD_KSPFRAME = `
 import json as _json
+import yaml as _yaml
 import time as _time
 _t = _time.time()
-inputs = {
-    'lattice': flatten_lattice(_json.loads(LATTICE_JSON)),
-    'cripples': _json.loads(CRIPPLES_JSON)['members'],
-    'roof_legacy': _json.loads(ROOF_LEGACY_JSON)['members'],
-    'panels_v': _json.loads(PANELS_V_JSON),
-    'panel_dims': _json.loads(PANEL_DIMS_JSON),
-    'roof_v': _json.loads(ROOF_V_JSON),
-    'roof_dims': _json.loads(ROOF_DIMS_JSON),
-    'ceiling_dims': _json.loads(CEILING_DIMS_JSON),
-    'registrations': _json.loads(REGS_JSON),
-    'truss_dims': _json.loads(TRUSS_DIMS_JSON)['HN1'],
-    'truss_reg': _json.loads(TRUSS_REG_JSON)['HN1'],
-}
+payload = _json.loads(COMPS_JSON)  # {compKey: yamlText}
+try:
+    _cache = COMPS_CACHE
+except NameError:
+    COMPS_CACHE = {}
+    _cache = COMPS_CACHE
+docs = {}
+for _k, _txt in payload.items():
+    _ent = _cache.get(_k)
+    if _ent and _ent[0] == _txt:
+        docs[_k] = _ent[1]
+    else:
+        _doc = _yaml.safe_load(_txt)
+        _cache[_k] = (_txt, _doc)
+        docs[_k] = _doc
+inputs = assemble_inputs(docs)
 members = generate_frame_members(inputs)
 doc = {'frame': {'meta': {}, 'members': members}}
 nodes = build_frame_nodes(doc, float(ZCL))
@@ -244,25 +248,42 @@ _nf = sum(len(m.faces) for m in nodes.values())
 _nodes = sorted(nodes.keys())
 `;
 
-// файлы compile-unit'а каркаса: js-глобал → data-файл
-const KSPFRAME_INPUTS = [
-  ['LATTICE_JSON', 'frame_floor_lattice.json'],
-  ['CRIPPLES_JSON', 'frame_wall_cripples.json'],
-  ['ROOF_LEGACY_JSON', 'frame_roof_legacy.json'],
-  ['PANELS_V_JSON', 'ksp_panels_vector.json'],
-  ['PANEL_DIMS_JSON', 'ksp_panel_dims.json'],
-  ['ROOF_V_JSON', 'ksp_roof_panels_vector.json'],
-  ['ROOF_DIMS_JSON', 'ksp_roof_dims.json'],
-  ['CEILING_DIMS_JSON', 'ksp_ceiling_dims.json'],
-  ['REGS_JSON', 'ksp_registrations.json'],
-  ['TRUSS_DIMS_JSON', 'ksp_truss_dims.json'],
-  ['TRUSS_REG_JSON', 'ksp_truss_registration.json'],
-];
-
 // ---------------------------------------------------------------- реестр
 // file — первичная навигация; unit — compile-unit (пересобирается целиком
 // при правке любого своего файла); nodeRe — какие ноды сцены подхватывают
 // этот файл при клике в дереве/сцене.
+// Компоненты каркаса — динамически из components/index.json: каждая
+// ферма/панель — свой yaml-файл, клик по ноде открывает её файл.
+let COMP_MANIFEST = null;
+
+async function loadManifest() {
+  if (COMP_MANIFEST) return COMP_MANIFEST;
+  const r = await fetch('./data/components/index.json', { cache: 'no-store' });
+  COMP_MANIFEST = await r.json();
+  const sub_title = { floor: 'пол', walls: 'стена', roof: 'кровля', ceilings: 'потолок' };
+  const sub_group = { floor: 'каркас · фермы пола', walls: 'каркас · стены',
+                      roof: 'каркас · кровля', ceilings: 'каркас · потолки парной' };
+  for (const sub of ['floor', 'walls', 'roof', 'ceilings']) {
+    for (const mark of COMP_MANIFEST[sub]) {
+      let nodeRe = null;
+      if (sub === 'floor') nodeRe = new RegExp(`^truss-${mark}$`);
+      else if (sub === 'walls') nodeRe = new RegExp(`^wall-${mark}$`);
+      else if (sub === 'ceilings') nodeRe = new RegExp(`^ceiling-${mark}$`);
+      else if (sub === 'roof') nodeRe = mark === 'legacy_chord'
+        ? /^frame_member-/ : new RegExp(`^roof-${mark}$`);
+      REGISTRY.push({
+        unit: 'kspframe',
+        file: `components/${sub}/${mark}.yaml`,
+        title: `${mark} · ${sub_title[sub]}`,
+        lang: 'yaml',
+        group: sub_group[sub],
+        nodeRe,
+      });
+    }
+  }
+  return COMP_MANIFEST;
+}
+
 const REGISTRY = [
   {
     unit: 'sandwich',
@@ -270,82 +291,13 @@ const REGISTRY = [
     title: 'сендвич стен',
     lang: 'yaml',
     fragments: 'panels',
+    group: 'сендвич стен',
     nodeRe: /^sandwich-([A-Z0-9]+)-/,
-  },
-  {
-    unit: 'kspframe',
-    file: 'ksp_panels_vector.json',
-    title: 'КСП стены · векторы панелей',
-    lang: 'json',
-    nodeRe: /^wall-/,
-  },
-  {
-    unit: 'kspframe',
-    file: 'ksp_panel_dims.json',
-    title: 'КСП стены · размеры и проёмы',
-    lang: 'json',
-  },
-  {
-    unit: 'kspframe',
-    file: 'ksp_roof_panels_vector.json',
-    title: 'КСП кровля · векторы панелей',
-    lang: 'json',
-    nodeRe: /^roof-/,
-  },
-  {
-    unit: 'kspframe',
-    file: 'ksp_roof_dims.json',
-    title: 'КСП кровля · размеры',
-    lang: 'json',
-  },
-  {
-    unit: 'kspframe',
-    file: 'ksp_ceiling_dims.json',
-    title: 'КСП потолки парной',
-    lang: 'json',
-    nodeRe: /^ceiling-/,
-  },
-  {
-    unit: 'kspframe',
-    file: 'ksp_registrations.json',
-    title: 'КСП регистрации панелей',
-    lang: 'json',
-  },
-  {
-    unit: 'kspframe',
-    file: 'ksp_truss_dims.json',
-    title: 'КСП фермы · транскрипции',
-    lang: 'json',
-    nodeRe: /^truss-HN1$/,
-  },
-  {
-    unit: 'kspframe',
-    file: 'ksp_truss_registration.json',
-    title: 'КСП фермы · регистрации',
-    lang: 'json',
-  },
-  {
-    unit: 'kspframe',
-    file: 'frame_floor_lattice.json',
-    title: 'фермы пола · снимок IFC (по фермам HN)',
-    lang: 'json',
-    nodeRe: /^(truss-|frame_member-)/,
-  },
-  {
-    unit: 'kspframe',
-    file: 'frame_wall_cripples.json',
-    title: 'стены · cripple-стойки проёмов (IFC)',
-    lang: 'json',
-  },
-  {
-    unit: 'kspframe',
-    file: 'frame_roof_legacy.json',
-    title: 'кровля · legacy-пояс (IFC)',
-    lang: 'json',
   },
   {
     unit: 'windows',
     file: 'windows_world.json',
+    group: 'проёмы',
     title: 'Окна · размещения',
     lang: 'json',
     nodeRe: /^window-/,
@@ -353,6 +305,7 @@ const REGISTRY = [
   {
     unit: 'doors',
     file: 'doors_world.json',
+    group: 'проёмы',
     title: 'Двери · размещения',
     lang: 'json',
     nodeRe: /^door-/,
@@ -360,6 +313,7 @@ const REGISTRY = [
   {
     unit: 'partitions',
     file: 'interior_walls.json',
+    group: 'интерьер',
     title: 'Перегородки · пирог',
     lang: 'json',
     nodeRe: /^partition-/,
@@ -367,6 +321,7 @@ const REGISTRY = [
   {
     unit: 'pools',
     file: 'pools.json',
+    group: 'интерьер',
     title: 'Купели террас',
     lang: 'json',
     nodeRe: /^pool-/,
@@ -374,6 +329,7 @@ const REGISTRY = [
   {
     unit: 'k1',
     file: 'k1_branches.json',
+    group: 'сети ВК/К1',
     title: 'К1 · стволы и врезки',
     lang: 'json',
     nodeRe: /^k1-(main|cleanout)-/,
@@ -381,6 +337,7 @@ const REGISTRY = [
   {
     unit: 'k1',
     file: 'k1_wells.json',
+    group: 'сети ВК/К1',
     title: 'К1 · колодцы',
     lang: 'json',
     nodeRe: /^k1-well-/,
@@ -388,6 +345,7 @@ const REGISTRY = [
   {
     unit: 'k1',
     file: 'vk_fixtures.json',
+    group: 'сети ВК/К1',
     title: 'ВК/К1 · выводы',
     lang: 'json',
     nodeRe: /^vk-/,
@@ -652,16 +610,24 @@ export async function initLiveEdit(viewEl, opts) {
         py.globals.set('ZCL', zcl);
         py.runPython(PYBUILD_SANDWICH);
       } else if (cur.entry.unit === 'kspframe') {
-        // все входы юнита: правленый текст из памяти или оригинал
-        for (const [gvar, file] of KSPFRAME_INPUTS) {
-          const e2 = REGISTRY.find(r => r.file === file);
-          if (e2) await loadDoc(e2);
-          if (!originals.has(file)) {
-            const r = await fetch('./data/' + file, { cache: 'no-store' });
-            originals.set(file, { text: await r.text() });
+        // все компоненты каркаса: правленый текст из памяти или оригинал
+        const manifest = await loadManifest();
+        const payload = {};
+        const fetches = [];
+        for (const sub of ['floor', 'walls', 'roof', 'ceilings'])
+          for (const mark of manifest[sub]) {
+            const file = `components/${sub}/${mark}.yaml`;
+            if (!originals.has(file))
+              fetches.push(fetch('./data/' + file, { cache: 'no-store' })
+                .then(r => r.text()).then(t => originals.set(file, { text: t })));
           }
-          py.globals.set(gvar, edited.get(file) || originals.get(file).text);
-        }
+        if (fetches.length) await Promise.all(fetches);
+        for (const sub of ['floor', 'walls', 'roof', 'ceilings'])
+          for (const mark of manifest[sub]) {
+            const file = `components/${sub}/${mark}.yaml`;
+            payload[`${sub}/${mark}`] = edited.get(file) || originals.get(file).text;
+          }
+        py.globals.set('COMPS_JSON', JSON.stringify(payload));
         py.globals.set('ZCL', zcl);
         py.runPython(PYBUILD_KSPFRAME);
       } else if (cur.entry.unit === 'partitions') {
@@ -890,7 +856,7 @@ export async function initLiveEdit(viewEl, opts) {
         let content;
         if (panels.includes(null)) {
           content = edited.get(file);
-          JSON.parse(content);  // не писать битый json в репо
+          if (file.endsWith('.json')) JSON.parse(content);  // не писать битый json в репо
         } else {
           const frags = {};
           for (const pn of panels) frags[pn] = edited.get(file + '#' + pn);
@@ -909,7 +875,17 @@ _out = _json.dumps(_doc, ensure_ascii=False, indent=1)
 `);
           content = py.runPython('_out');
         }
-        const fh = await dataDir.getFileHandle(file, { create: true });
+        // вложенные пути (components/floor/HN55.yaml): идём по подпапкам
+        let dir = dataDir;
+        const parts = file.split('/');
+        for (const seg of parts.slice(0, -1))
+          dir = await dir.getDirectoryHandle(seg);
+        if (file.endsWith('.yaml')) {
+          // не писать битый yaml в репо — проверка парсом в питоне
+          py.globals.set('YAML_VALIDATE', content);
+          py.runPython('import yaml as _yv\n_yv.safe_load(YAML_VALIDATE)');
+        }
+        const fh = await dir.getFileHandle(parts[parts.length - 1], { create: true });
         const w = await fh.createWritable();
         await w.write(content);
         await w.close();
@@ -924,7 +900,7 @@ _out = _json.dumps(_doc, ensure_ascii=False, indent=1)
         }
         for (const pn of panels) edited.delete(pn ? file + '#' + pn : file);
       }
-      const kspHit = written.filter(f => f.startsWith('ksp_') || f.startsWith('frame_'));
+      const kspHit = written.filter(f => f.startsWith('components/'));
       st.textContent = 'записано в репо: ' + written.join(', ') +
         (kspHit.length ? ' · входы каркаса — перегенерируйте: generate_frame.py + export' : '');
       st.className = 'ok';
@@ -961,8 +937,19 @@ _out = _json.dumps(_doc, ensure_ascii=False, indent=1)
       st.textContent = 'загрузка…';
       st.className = '';
       try {
-        selFile.innerHTML = REGISTRY.map(r =>
-          `<option value="${r.file}">${r.title} · ${r.file}</option>`).join('');
+        await loadManifest();
+        // optgroup по подсистемам: компонентов каркаса сотня, плоский
+        // список был бы неюзабелен
+        const groups = new Map();
+        for (const r of REGISTRY) {
+          const g = r.group || 'прочее';
+          if (!groups.has(g)) groups.set(g, []);
+          groups.get(g).push(r);
+        }
+        selFile.innerHTML = [...groups].map(([g, rs]) =>
+          `<optgroup label="${g}">` + rs.map(r =>
+            `<option value="${r.file}">${r.title}</option>`).join('') +
+          '</optgroup>').join('');
         await bootPyodide(msg => { st.textContent = msg; st.className = ''; });
         // стартовый документ: по выбранной ноде или сэндвич L10
         let entry = REGISTRY[0], panel = 'L10';
