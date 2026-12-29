@@ -1057,9 +1057,15 @@ def build_sandwich_layers(panel, layers, frame_depth, zcl, zones_spec=None,
 
     # фальш-панель «плитняк» ниже окон: профлист обрезан по нижней грани
     # окон, нижняя полоса стены — каменная панель (задаётся ключом stone
-    # в данных панели: вводная заказчика — южные стены под окнами)
-    stone_z1 = (panel.get("stone") or {}).get("z1")
-    zbase = max(z0, stone_z1) if stone_z1 else z0
+    # в данных панели: вводная заказчика — южные стены под окнами).
+    # stone.z1 — верх полосы; stone.z0 — необязательный низ: без него
+    # полоса идёт от юбки основания (−0.35, закрывает обвязку), с ним —
+    # парящая бандажная полоса, а профлист заполняет и под камнем
+    stone_spec = panel.get("stone") or {}
+    stone_z1 = stone_spec.get("z1")
+    Z_SKIRT = -0.35
+    stone_z0 = stone_spec.get("z0")
+    sz0_eff = stone_z0 if stone_z0 is not None else Z_SKIRT
     # разбиение u-оси кромками проёмов; диапазон — наружная зона (углы)
     ou0, ou1 = ulim("outer")
     edges = sorted({ou0, ou1}
@@ -1075,13 +1081,41 @@ def build_sandwich_layers(panel, layers, frame_depth, zcl, zones_spec=None,
         # ход волны шире панели на 1.2 мм по концам: стык соседних внапуск
         pa = ua - 0.0012 if ua == ou0 else ua
         pb = ub + 0.0012 if ub == ou1 else ub
-        if op is None:
-            corr_patch(pa, pb, zbase, ztop)
-        else:
-            if op["z0"] - zbase > 0.005:
-                corr_patch(pa, pb, zbase, lambda u, oz=op["z0"]: oz)
-            if not panel.get("plank"):
-                corr_patch(pa, pb, max(op["z1"], zbase), ztop)
+        # блокирующие интервалы по z в этой u-колонне: каменная полоса
+        # и проём; профлист покрывает комплемент — куски между ними и
+        # до наклонного верха. Пересекающиеся блоки сливаем (окно,
+        # зашедшее в камень, не даёт двойного покрытия)
+        blocks = []
+        if stone_z1 and stone_z1 - sz0_eff > 0.02:
+            blocks.append([sz0_eff, stone_z1])
+        if op is not None:
+            blocks.append([op["z0"], op["z1"]])
+        blocks.sort()
+        merged = []
+        for a0, b0 in blocks:
+            if merged and a0 <= merged[-1][1] + 1e-9:
+                merged[-1][1] = max(merged[-1][1], b0)
+            else:
+                merged.append([a0, b0])
+        cov = []
+        cur = z0
+        for a0, b0 in merged:
+            if a0 > cur:
+                cov.append((cur, a0))
+            cur = max(cur, b0)
+        cov.append((cur, None))  # верхний кусок — до ztop(u)
+        for zlo, zhi in cov:
+            if zhi is not None:
+                # промежуточный кусок: тоньше 5 мм не генерируем
+                if zhi - zlo > 0.005:
+                    corr_patch(pa, pb, zlo, lambda u, zz=zhi: zz)
+            else:
+                # верхний кусок: при plank надпроёмную зону закрывает
+                # мостовая панель — профлист там не нужен
+                if panel.get("plank") and op is not None \
+                        and zlo >= op["z1"] - 1e-9:
+                    continue
+                corr_patch(pa, pb, zlo, ztop)
 
     # ---------- фальш-панель «мостовая» над окнами --------------------
     # трапециевидная вставка от верха проёма до наклонного верха стены:
@@ -1109,15 +1143,15 @@ def build_sandwich_layers(panel, layers, frame_depth, zcl, zones_spec=None,
     # ---------- фальш-панель плитняка: полоса от низа стены до низа окон ----------
     # толщина 40 мм (фактурная 3–5 см по вводной), лицо чуть горячее
     # гребней гофры — читается как массивный каменный цокольный бэнда
-    if stone_z1 and stone_z1 - z0 > 0.02:
+    if stone_z1 and stone_z1 - sz0_eff > 0.02:
         from shapely.geometry import box as shp_box, Polygon as ShpPoly2
         # юбка опускается до низа основания: обвязка 100×100 заканчивается
         # на мировой z 0.16 (замер по grillage_beam) — камень закрывает край
         # пирога пола и фермы сплошной линией цоколя. Координаты панели
         # локальные: мир = локаль + clearance 0.5, поэтому низ юбки тут
-        # −0.35 → мировой 0.15, перекрытие 10 мм ниже обвязки
-        z_skirt = -0.35
-        band = ShpPoly2([(ou0, z_skirt), (ou1, z_skirt), (ou1, stone_z1), (ou0, stone_z1)])
+        # −0.35 → мировой 0.15, перекрытие 10 мм ниже обвязки. Явный
+        # stone.z0 поднимает низ полосы — парящий бандаж без юбки
+        band = ShpPoly2([(ou0, sz0_eff), (ou1, sz0_eff), (ou1, stone_z1), (ou0, stone_z1)])
         for op in openings:
             # проёмы вырезаются ровно по контуру: подоконный отлив теперь
             # без рогов, ровно по ширине проёма — зубья целые, торец полки
@@ -1225,8 +1259,12 @@ def build_sandwich_layers(panel, layers, frame_depth, zcl, zones_spec=None,
     # приток вентзазора и сетка — там же, иначе зазор за юбкой глухой
     z_ob = z0
     w_shelf = yb + rh + 0.045
-    if stone_z1:
-        z_ob = z_skirt       # низ юбки (локаль; мир = +0.5)
+    if stone_z1 and stone_z0 is None:
+        # камень в режиме юбки — закрывает низ стены до основания:
+        # цокольный отлив идёт по низу юбки, полка за лицо камня.
+        # Парящая полоса (явный stone.z0) низа стены не касается —
+        # цоколь остаётся штатным, у низа профлиста
+        z_ob = sz0_eff       # низ юбки (локаль; мир = +0.5)
         w_shelf = yb + 0.0395 + 0.045   # лицо камня + полка 45 мм
     prof = [
         (yb - 0.004, z_ob + 0.08),       # верх вертикальной ноги (за листом)
