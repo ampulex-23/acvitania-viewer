@@ -543,6 +543,20 @@ export async function initLiveEdit(viewEl, opts) {
   const edited = new Map();
   const panelsBySpec = {};   // panel id -> spec object (sandwich)
   let zcl = 0;
+  // clearance — константа здания; race порядка загрузки файлов не имеет
+  // права опускать каркас/купели/перегородки на полметра: резолвим
+  // eagerly и ждём перед каждой компиляцией, использующей ZCL
+  let zclReady = null;
+  function ensureZcl() {
+    if (zcl) return Promise.resolve(zcl);
+    if (!zclReady) zclReady = (async () => {
+      const r = await fetch('./data/wall_sandwich.json', { cache: 'no-store' });
+      const doc = await r.json();
+      zcl = doc.clearance || 0;
+      return zcl;
+    })();
+    return zclReady;
+  }
   let cur = null;            // { entry, panel? }
   const lastNodes = new Map();  // unit -> Set node ids из последней сборки
 
@@ -611,6 +625,7 @@ export async function initLiveEdit(viewEl, opts) {
     if (busy) { queued = true; return; }
     busy = true;
     try {
+      await ensureZcl();
       if (cur.entry.unit === 'sandwich') {
         py.globals.set('YAML_TEXT', ta.getValue());
         py.globals.set('ZCL', zcl);
