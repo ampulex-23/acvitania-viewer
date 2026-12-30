@@ -370,6 +370,55 @@ const REGISTRY = [
     lang: 'json',
     nodeRe: /^vk-/,
   },
+  {
+    unit: 'pools',
+    file: 'pool_mesh.py',
+    group: 'рецепты · python',
+    title: 'рецепт · купели',
+    lang: 'python',
+  },
+  {
+    unit: 'sandwich',
+    file: 'sandwich_mesh.py',
+    group: 'рецепты · python',
+    title: 'рецепт · сэндвич стен',
+    lang: 'python',
+  },
+  {
+    unit: 'windows',
+    file: 'openings_mesh.py',
+    group: 'рецепты · python',
+    title: 'рецепт · окна и двери',
+    lang: 'python',
+  },
+  {
+    unit: 'partitions',
+    file: 'partitions_mesh.py',
+    group: 'рецепты · python',
+    title: 'рецепт · перегородки',
+    lang: 'python',
+  },
+  {
+    unit: 'k1',
+    file: 'k1_mesh.py',
+    group: 'рецепты · python',
+    title: 'рецепт · сети ВК/К1',
+    lang: 'python',
+  },
+  {
+    unit: 'kspframe',
+    file: 'frame_mesh.py',
+    group: 'рецепты · python',
+    title: 'рецепт · каркас (mesh-ядро)',
+    lang: 'python',
+  },
+  {
+    unit: 'kspframe',
+    file: 'frame_gen.py',
+    group: 'рецепты · python',
+    title: 'рецепт · каркас (генерация)',
+    lang: 'python',
+  },
 ];
 
 // минимальный yaml-dump для простых данных (dict/list/scalars) —
@@ -413,6 +462,12 @@ function dumpSeq(arr, ind) {
   }).join('\n');
 }
 
+// python-модули компилятора — тоже документы редактора: pyLoaded —
+// что сейчас исполнено в неймспейсе pyodide; правка модуля (или сброс
+// правки) переисполняет его исходник перед компиляцией — билдеры зовут
+// функции из общего неймспейса, подмена определений прозрачна
+const PYMODULES = ['detail_dsl.py', 'sandwich_mesh.py', 'k1_mesh.py', 'openings_mesh.py', 'wood_materials.py', 'pool_mesh.py', 'partitions_mesh.py', 'frame_mesh.py', 'frame_gen.py'];
+const pyLoaded = new Map();
 let py = null;
 let booting = null;
 async function bootPyodide(statusFn) {
@@ -435,9 +490,10 @@ async function bootPyodide(statusFn) {
     await micropip.install(['trimesh', 'pyyaml']);
     p.runPython(PYBOOT);
     statusFn('модули компилятора: sandwich_mesh, k1_mesh…');
-    for (const mod of ['sandwich_mesh.py', 'k1_mesh.py', 'openings_mesh.py', 'wood_materials.py', 'pool_mesh.py', 'partitions_mesh.py', 'frame_mesh.py', 'frame_gen.py']) {
+    for (const mod of PYMODULES) {
       const src = await (await fetch('./data/' + mod, { cache: 'no-store' })).text();
       p.runPython(src);
+      pyLoaded.set(mod, src);
     }
     py = p;
     window._livepy = p;
@@ -594,8 +650,9 @@ export async function initLiveEdit(viewEl, opts) {
       if (!selPanel.options.length)
         selPanel.innerHTML = originals.get(entry.file).panels
           .map(k => `<option value="${k}">${k}</option>`).join('');
-      if (!panel) panel = cur.panel || 'L10';
+      if (!panel) panel = cur.panel || swPanel || 'L10';
       cur.panel = panel;
+      swPanel = panel;
       selPanel.value = panel;
     } else {
       selPanel.hidden = true;
@@ -607,6 +664,32 @@ export async function initLiveEdit(viewEl, opts) {
   // --- компиляция и подмена мешей ---
   const loader = new GLTFLoader();
   let busy = false, queued = false;
+  let swPanel = 'L10';  // последняя панель сэндвича — рецепт не знает панели
+
+  // переисполнение python-модулей, чей текст изменился правкой/сбросом
+  function syncPyModules() {
+    for (const mod of PYMODULES) {
+      const ov = originals.get(mod);
+      const desired = edited.get(mod) || (ov && ov.text);
+      if (desired && desired !== pyLoaded.get(mod)) {
+        try {
+          py.runPython(desired);
+        } catch (e) {
+          throw new Error(mod + ': ' + (e.message || e));
+        }
+        pyLoaded.set(mod, desired);
+      }
+    }
+  }
+
+  // данные compile-unit'а из памяти правок (текущий файл в редакторе
+  // может быть python-рецептом, а не json данных — компилируем то,
+  // что в памяти юнита, а не содержимое буфера)
+  async function unitDataText(file) {
+    const e2 = REGISTRY.find(r => r.file === file);
+    await loadDoc(e2);
+    return edited.get(file) || originals.get(file).text;
+  }
 
   function errText(e) {
     const msg = (e.message || String(e));
@@ -624,15 +707,19 @@ export async function initLiveEdit(viewEl, opts) {
     busy = true;
     try {
       await ensureZcl();
+      syncPyModules();
       py.runPython('_parts = "{}"');
       if (cur.entry.unit === 'sandwich') {
-        py.globals.set('YAML_TEXT', ta.getValue());
+        const swE = REGISTRY.find(r => r.fragments === 'panels');
+        await loadDoc(swE);
+        swPanel = cur.panel || swPanel;
+        py.globals.set('YAML_TEXT', textOf(swE, swPanel));
         py.globals.set('ZCL', zcl);
         py.runPython(PYBUILD_SANDWICH);
       } else if (cur.entry.unit === 'kspframe' && cur.entry.compKey) {
         // точечная компиляция изменённого компонента
         py.globals.set('COMP_KEY', cur.entry.compKey);
-        py.globals.set('COMP_YAML', ta.getValue());
+        py.globals.set('COMP_YAML', edited.get(cur.entry.file) || originals.get(cur.entry.file).text);
         py.globals.set('ZCL', zcl);
         py.runPython(PYBUILD_KSPCOMP);
       } else if (cur.entry.unit === 'kspframe') {
@@ -657,16 +744,17 @@ export async function initLiveEdit(viewEl, opts) {
         py.globals.set('ZCL', zcl);
         py.runPython(PYBUILD_KSPFRAME);
       } else if (cur.entry.unit === 'partitions') {
-        py.globals.set('IW_TEXT', ta.getValue());
+        py.globals.set('IW_TEXT', await unitDataText('interior_walls.json'));
         py.globals.set('ZCL', zcl);
         py.runPython(PYBUILD_PARTITIONS);
       } else if (cur.entry.unit === 'pools') {
-        py.globals.set('POOLS_TEXT', ta.getValue());
+        py.globals.set('POOLS_TEXT', await unitDataText('pools.json'));
         py.globals.set('ZCL', zcl);
         py.runPython(PYBUILD_POOLS);
       } else if (cur.entry.unit === 'windows' || cur.entry.unit === 'doors') {
+        const df = cur.entry.unit === 'windows' ? 'windows_world.json' : 'doors_world.json';
         py.globals.set(cur.entry.unit === 'windows' ? 'WINDOWS_TEXT' : 'DOORS_TEXT',
-                       ta.getValue());
+                       await unitDataText(df));
         py.runPython(cur.entry.unit === 'windows' ? PYBUILD_WINDOWS : PYBUILD_DOORS);
       } else if (cur.entry.unit === 'k1') {
         // три файла сети: правленый текст из памяти или оригинал
@@ -690,11 +778,11 @@ export async function initLiveEdit(viewEl, opts) {
       const ab = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
       loader.parse(ab, '', gltf => {
         if (cur.entry.unit === 'sandwich')
-          swapSandwich(cur.panel, gltf.scene, nodes);
+          swapSandwich(swPanel, gltf.scene, nodes);
         else
           swapNodes(cur.entry.compKey || cur.entry.unit, gltf.scene, nodes, partsPy);
         const label = cur.entry.unit === 'sandwich'
-          ? cur.panel : cur.entry.title;
+          ? swPanel : cur.entry.title;
         st.textContent = `${label} · OK ${ms} мс · граней ${nf}`;
         st.className = 'ok';
       }, err => { st.textContent = 'GLB: ' + err; st.className = 'err'; });
@@ -869,7 +957,12 @@ export async function initLiveEdit(viewEl, opts) {
     try {
       if (!repoDir)
         repoDir = await window.showDirectoryPicker({ id: 'acvitania-repo', mode: 'readwrite' });
-      const dataDir = await repoDir.getDirectoryHandle('data');
+      // python-рецепты лежат не в data/: pool_mesh — в tools/, остальные
+      // модули компилятора — в compiler/
+      const PYTOOLS = new Set(['pool_mesh.py', 'bench_mesh.py']);
+      const rootFor = async file =>
+        repoDir.getDirectoryHandle(
+          file.endsWith('.py') ? (PYTOOLS.has(file) ? 'tools' : 'compiler') : 'data');
       const files = new Map();  // file -> [panel|null, ...]
       for (const key of edited.keys()) {
         const hash = key.indexOf('#');
@@ -902,7 +995,7 @@ _out = _json.dumps(_doc, ensure_ascii=False, indent=1)
           content = py.runPython('_out');
         }
         // вложенные пути (components/floor/HN55.yaml): идём по подпапкам
-        let dir = dataDir;
+        let dir = await rootFor(file);
         const parts = file.split('/');
         for (const seg of parts.slice(0, -1))
           dir = await dir.getDirectoryHandle(seg);
@@ -910,6 +1003,11 @@ _out = _json.dumps(_doc, ensure_ascii=False, indent=1)
           // не писать битый yaml в репо — проверка парсом в питоне
           py.globals.set('YAML_VALIDATE', content);
           py.runPython('import yaml as _yv\n_yv.safe_load(YAML_VALIDATE)');
+        }
+        if (file.endsWith('.py')) {
+          // не писать синтаксически битый python в репо
+          py.globals.set('PY_VALIDATE', content);
+          py.runPython('compile(PY_VALIDATE, "liveedit", "exec")');
         }
         const fh = await dir.getFileHandle(parts[parts.length - 1], { create: true });
         const w = await fh.createWritable();
@@ -927,8 +1025,10 @@ _out = _json.dumps(_doc, ensure_ascii=False, indent=1)
         for (const pn of panels) edited.delete(pn ? file + '#' + pn : file);
       }
       const kspHit = written.filter(f => f.startsWith('components/'));
+      const pyHit = written.filter(f => f.endsWith('.py'));
       st.textContent = 'записано в репо: ' + written.join(', ') +
-        (kspHit.length ? ' · входы каркаса — перегенерируйте: generate_frame.py + export' : '');
+        (kspHit.length ? ' · входы каркаса — перегенерируйте: generate_frame.py + export' : '') +
+        (pyHit.length ? ' · рецепты вступят в артефакт после export_building_glb' : '');
       st.className = 'ok';
     } catch (e) {
       st.textContent = 'запись: ' + errText(e);
