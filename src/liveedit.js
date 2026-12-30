@@ -20,7 +20,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import earcut from '../vendor/earcut.mjs';
-import { state, on, notify } from './state.js';
+import { state, on, notify, select } from './state.js';
 
 // earcut-мост: питон зовёт через pyodide FFI
 window.earcut_bridge = (flat, holes) =>
@@ -373,49 +373,49 @@ const REGISTRY = [
   {
     unit: 'pools',
     file: 'pool_mesh.py',
-    group: 'рецепты · python',
+    group: 'рецепты',
     title: 'рецепт · купели',
     lang: 'python',
   },
   {
     unit: 'sandwich',
     file: 'sandwich_mesh.py',
-    group: 'рецепты · python',
+    group: 'рецепты',
     title: 'рецепт · сэндвич стен',
     lang: 'python',
   },
   {
     unit: 'windows',
     file: 'openings_mesh.py',
-    group: 'рецепты · python',
+    group: 'рецепты',
     title: 'рецепт · окна и двери',
     lang: 'python',
   },
   {
     unit: 'partitions',
     file: 'partitions_mesh.py',
-    group: 'рецепты · python',
+    group: 'рецепты',
     title: 'рецепт · перегородки',
     lang: 'python',
   },
   {
     unit: 'k1',
     file: 'k1_mesh.py',
-    group: 'рецепты · python',
+    group: 'рецепты',
     title: 'рецепт · сети ВК/К1',
     lang: 'python',
   },
   {
     unit: 'kspframe',
     file: 'frame_mesh.py',
-    group: 'рецепты · python',
+    group: 'рецепты',
     title: 'рецепт · каркас (mesh-ядро)',
     lang: 'python',
   },
   {
     unit: 'kspframe',
     file: 'frame_gen.py',
-    group: 'рецепты · python',
+    group: 'рецепты',
     title: 'рецепт · каркас (генерация)',
     lang: 'python',
   },
@@ -510,8 +510,6 @@ export async function initLiveEdit(viewEl, opts) {
   dock.innerHTML = `
     <div id="livehead">
       <span class="lvt">код</span>
-      <select id="livefile" title="файл-исходник модели"></select>
-      <select id="livepanel" title="панель сэндвича" hidden></select>
       <span id="livestatus">выберите документ</span>
       <span class="lvsep"></span>
       <button id="livereset" title="вернуть исходный текст файла из модели">сброс</button>
@@ -519,7 +517,7 @@ export async function initLiveEdit(viewEl, opts) {
       <button id="liveapply" title="записать правки в файлы репозитория (выбрать папку acvitania)">⇩ применить</button>
       <button id="liveclose" title="закрыть редактор">×</button>
     </div>
-    <div id="liveeditor"></div>
+    <div id="livebody"><div id="livefiles"></div><div id="liveeditor"></div></div>
     <div id="livenote">«применить» пишет правки в data/ репозитория · входы каркаса после записи требуют generate_frame.py + export</div>`;
   viewEl.appendChild(dock);
   const edWrap = dock.querySelector('#liveeditor');
@@ -588,8 +586,6 @@ export async function initLiveEdit(viewEl, opts) {
     }
   }
   const st = dock.querySelector('#livestatus');
-  const selFile = dock.querySelector('#livefile');
-  const selPanel = dock.querySelector('#livepanel');
 
   // --- состояние документов ---
   // originals: file -> исходный текст/данные; edited: file|file+panel -> текст
@@ -633,32 +629,125 @@ export async function initLiveEdit(viewEl, opts) {
     return panel ? `${entry.file}#${panel}` : entry.file;
   }
 
+  function origTextOf(entry, panel) {
+    if (panel) return yamlDump({ ...panelsBySpec[panel] }).replace(/^\n/, '');
+    const ov = originals.get(entry.file);
+    return ov ? ov.text : '';
+  }
+
   function textOf(entry, panel) {
     const key = keyOf(entry, panel);
     if (edited.has(key)) return edited.get(key);
-    if (panel) return yamlDump({ ...panelsBySpec[panel] }).replace(/^\n/, '');
-    return originals.get(entry.file).text;
+    return origTextOf(entry, panel);
   }
 
   async function setDoc(entry, panel) {
     await loadDoc(entry);
     cur = { entry, panel };
-    selFile.value = entry.file;
-    // фрагменты (панели) — только у сэндвича
     if (entry.fragments === 'panels') {
-      selPanel.hidden = false;
-      if (!selPanel.options.length)
-        selPanel.innerHTML = originals.get(entry.file).panels
-          .map(k => `<option value="${k}">${k}</option>`).join('');
       if (!panel) panel = cur.panel || swPanel || 'L10';
       cur.panel = panel;
       swPanel = panel;
-      selPanel.value = panel;
-    } else {
-      selPanel.hidden = true;
     }
     ta.setContent(textOf(entry, cur.panel), entry.lang, keyOf(entry, cur.panel));
+    renderFileTree();
     compileSoon(0);
+  }
+
+  // --- дерево файлов (explorer внутри дока) ---
+  // группы REGISTRY — вложенные папки по разделителю ' · '; фрагменты
+  // сэндвича — дети wall_sandwich.json. Маркер ● — неapplied-правки.
+  const treeOpen = new Set(['сендвич стен', 'проёмы', 'интерьер',
+                            'сети ВК/К1', 'рецепты', 'каркас']);
+  let treeBound = false;
+
+  function esc(t) {
+    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  }
+
+  function isDirty(file) {
+    if (edited.has(file)) return true;
+    for (const k of edited.keys())
+      if (k.startsWith(file + '#')) return true;
+    return false;
+  }
+
+  function renderFileTree() {
+    const host = dock.querySelector('#livefiles');
+    if (!host) return;
+    // предки текущего файла всегда раскрыты — навигация видна
+    if (cur && cur.entry.group) {
+      const parts = cur.entry.group.split(' · ');
+      for (let i = 1; i <= parts.length; i++)
+        treeOpen.add(parts.slice(0, i).join(' · '));
+    }
+    // вложенность по группам
+    const root = { dirs: new Map(), entries: [] };
+    for (const r of REGISTRY) {
+      const parts = (r.group || 'прочее').split(' · ');
+      let node = root;
+      for (const part of parts) {
+        if (!node.dirs.has(part)) node.dirs.set(part, { dirs: new Map(), entries: [] });
+        node = node.dirs.get(part);
+      }
+      node.entries.push(r);
+    }
+    const curKey = cur ? keyOf(cur.entry, cur.panel) : null;
+    const rows = [];
+    const walk = (node, path, depth) => {
+      for (const [name, sub] of node.dirs) {
+        const full = path ? path + ' · ' + name : name;
+        const openD = treeOpen.has(full);
+        rows.push(`<div class="lf-dir" data-dir="${esc(full)}" ` +
+          `style="padding-left:${5 + depth * 11}px">${openD ? '▾' : '▸'} ${esc(name)}</div>`);
+        if (openD) walk(sub, full, depth + 1);
+      }
+      for (const r of node.entries) {
+        const base = r.file.split('/').pop();
+        const cls = ['lf-item'];
+        if (keyOf(r) === curKey) cls.push('cur');
+        if (isDirty(r.file)) cls.push('dirty');
+        rows.push(`<div class="${cls.join(' ')}" data-file="${esc(r.file)}" ` +
+          `title="${esc(r.title)}" style="padding-left:${15 + depth * 11}px">${esc(base)}</div>`);
+        // фрагменты — дети файла (панели сэндвича)
+        if (r.fragments === 'panels' && originals.get(r.file) && originals.get(r.file).panels)
+          for (const pn of originals.get(r.file).panels) {
+            const fcls = ['lf-item', 'frag'];
+            if (keyOf(r, pn) === curKey) fcls.push('cur');
+            if (edited.has(r.file + '#' + pn)) fcls.push('dirty');
+            rows.push(`<div class="${fcls.join(' ')}" data-file="${esc(r.file)}" ` +
+              `data-panel="${esc(pn)}" title="панель ${esc(pn)}" ` +
+              `style="padding-left:${25 + depth * 11}px">${esc(pn)}</div>`);
+          }
+      }
+    };
+    walk(root, '', 0);
+    host.innerHTML = rows.join('');
+    if (!treeBound) {
+      treeBound = true;
+      host.onclick = e => {
+        const dirEl = e.target.closest('.lf-dir');
+        if (dirEl) {
+          const d = dirEl.dataset.dir;
+          if (treeOpen.has(d)) treeOpen.delete(d); else treeOpen.add(d);
+          renderFileTree();
+          return;
+        }
+        const it = e.target.closest('.lf-item');
+        if (!it) return;
+        const entry = REGISTRY.find(r => r.file === it.dataset.file);
+        if (!entry) return;
+        setDoc(entry, it.dataset.panel || undefined);
+        // клик по файлу компонента выделяет его объект в сцене —
+        // только если нода ровно одна (иначе выбор был бы случайным)
+        if (!it.dataset.panel && entry.nodeRe) {
+          let hit = null, cnt = 0;
+          for (const id of state.nodes.keys())
+            if (entry.nodeRe.test(id)) { cnt++; hit = id; if (cnt > 1) break; }
+          if (cnt === 1) select(hit);
+        }
+      };
+    }
   }
 
   // --- компиляция и подмена мешей ---
@@ -918,22 +1007,22 @@ export async function initLiveEdit(viewEl, opts) {
 
   // --- события UI ---
   ta.onChange(() => {
-    if (cur) edited.set(keyOf(cur.entry, cur.panel), ta.getValue());
+    if (!cur) return;
+    const key = keyOf(cur.entry, cur.panel);
+    const v = ta.getValue();
+    // правка, совпадающая с оригиналом, — не правка: иначе программный
+    // setValue при сбросе сам пересоздавал бы запись в edited
+    if (v === origTextOf(cur.entry, cur.panel)) edited.delete(key);
+    else edited.set(key, v);
+    renderFileTree();  // маркеры неapplied-правок
     compileSoon();
   });
-  selFile.onchange = () => {
-    const entry = REGISTRY.find(r => r.file === selFile.value);
-    setDoc(entry);
-  };
-  selPanel.onchange = () => {
-    if (cur && cur.entry.fragments === 'panels')
-      setDoc(cur.entry, selPanel.value);
-  };
   dock.querySelector('#liveclose').onclick = () => setOpen(false);
   dock.querySelector('#livereset').onclick = () => {
     if (!cur) return;
     edited.delete(keyOf(cur.entry, cur.panel));
     ta.setContent(textOf(cur.entry, cur.panel), cur.entry.lang, keyOf(cur.entry, cur.panel));
+    renderFileTree();
     compileSoon(0);
   };
   dock.querySelector('#livecopy').onclick = async () => {
@@ -1030,6 +1119,7 @@ _out = _json.dumps(_doc, ensure_ascii=False, indent=1)
         (kspHit.length ? ' · входы каркаса — перегенерируйте: generate_frame.py + export' : '') +
         (pyHit.length ? ' · рецепты вступят в артефакт после export_building_glb' : '');
       st.className = 'ok';
+      renderFileTree();
     } catch (e) {
       st.textContent = 'запись: ' + errText(e);
       console.error('liveedit apply', e);
@@ -1064,18 +1154,10 @@ _out = _json.dumps(_doc, ensure_ascii=False, indent=1)
       st.className = '';
       try {
         await loadManifest();
-        // optgroup по подсистемам: компонентов каркаса сотня, плоский
-        // список был бы неюзабелен
-        const groups = new Map();
-        for (const r of REGISTRY) {
-          const g = r.group || 'прочее';
-          if (!groups.has(g)) groups.set(g, []);
-          groups.get(g).push(r);
-        }
-        selFile.innerHTML = [...groups].map(([g, rs]) =>
-          `<optgroup label="${g}">` + rs.map(r =>
-            `<option value="${r.file}">${r.title}</option>`).join('') +
-          '</optgroup>').join('');
+        // панели сэндвича — дети файла в дереве: грузим заранее
+        const swE0 = REGISTRY.find(r => r.fragments === 'panels');
+        if (swE0) await loadDoc(swE0);
+        renderFileTree();
         await bootPyodide(msg => { st.textContent = msg; st.className = ''; });
         // стартовый документ: по выбранной ноде или сэндвич L10
         let entry = REGISTRY[0], panel = 'L10';
