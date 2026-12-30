@@ -248,6 +248,25 @@ _nf = sum(len(m.faces) for m in nodes.values())
 _nodes = sorted(nodes.keys())
 `;
 
+// точечная компиляция одного компонента каркаса: правка HN55.yaml
+// пересобирает только truss-HN55 (миллисекунды), не весь каркас
+const PYBUILD_KSPCOMP = `
+import yaml as _yaml
+import time as _time
+_t = _time.time()
+docc = _yaml.safe_load(COMP_YAML)
+members = generate_component_members(COMP_KEY, docc)
+doc = {'frame': {'meta': {}, 'members': members}}
+nodes = build_frame_nodes(doc, float(ZCL))
+sc = trimesh.Scene()
+for node, m in nodes.items():
+    sc.add_geometry(m, geom_name=node)
+glb = sc.export(file_type='glb')
+_ms = round((_time.time() - _t) * 1000)
+_nf = sum(len(m.faces) for m in nodes.values())
+_nodes = sorted(nodes.keys())
+`;
+
 // ---------------------------------------------------------------- реестр
 // file — первичная навигация; unit — compile-unit (пересобирается целиком
 // при правке любого своего файла); nodeRe — какие ноды сцены подхватывают
@@ -273,6 +292,7 @@ async function loadManifest() {
         ? /^frame_member-/ : new RegExp(`^roof-${mark}$`);
       REGISTRY.push({
         unit: 'kspframe',
+        compKey: `${sub}/${mark}`,
         file: `components/${sub}/${mark}.yaml`,
         title: `${mark} · ${sub_title[sub]}`,
         lang: 'yaml',
@@ -609,6 +629,12 @@ export async function initLiveEdit(viewEl, opts) {
         py.globals.set('YAML_TEXT', ta.getValue());
         py.globals.set('ZCL', zcl);
         py.runPython(PYBUILD_SANDWICH);
+      } else if (cur.entry.unit === 'kspframe' && cur.entry.compKey) {
+        // точечная компиляция изменённого компонента
+        py.globals.set('COMP_KEY', cur.entry.compKey);
+        py.globals.set('COMP_YAML', ta.getValue());
+        py.globals.set('ZCL', zcl);
+        py.runPython(PYBUILD_KSPCOMP);
       } else if (cur.entry.unit === 'kspframe') {
         // все компоненты каркаса: правленый текст из памяти или оригинал
         const manifest = await loadManifest();
@@ -666,7 +692,7 @@ export async function initLiveEdit(viewEl, opts) {
         if (cur.entry.unit === 'sandwich')
           swapSandwich(cur.panel, gltf.scene, nodes);
         else
-          swapNodes(cur.entry.unit, gltf.scene, nodes, partsPy);
+          swapNodes(cur.entry.compKey || cur.entry.unit, gltf.scene, nodes, partsPy);
         const label = cur.entry.unit === 'sandwich'
           ? cur.panel : cur.entry.title;
         st.textContent = `${label} · OK ${ms} мс · граней ${nf}`;

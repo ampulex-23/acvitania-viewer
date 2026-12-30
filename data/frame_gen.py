@@ -889,6 +889,37 @@ def assemble_inputs(comps):
     }
 
 
+def generate_component_members(comp_key, doc):
+    """Члены ОДНОГО компонента — точечная компиляция в браузере: правка
+    floor/HN55.yaml пересобирает только truss-HN55 за миллисекунды,
+    а не весь каркас. Компоненты независимы: cripple-дедуп стеновой
+    панели замкнут на её собственные cripples, коррекции кровли — на
+    её регистрацию. Та же семантика, что у полной сборки
+    generate_frame_members, — расширенная единица той же логики.
+    """
+    sub, mark = comp_key.split("/")
+    if sub == "floor":
+        if doc.get("registration") is not None:  # HN1 — регенерируемая
+            return build_hn1(doc["catalog"], doc["registration"])
+        return [{**m, "truss": mark} for m in doc.get("members") or []]
+    if sub == "walls":
+        legacy = [dict(m) for m in doc.get("cripples") or []]
+        gen = generate_wall_members(
+            legacy, {mark: doc.get("vector")}, {mark: doc.get("dims")},
+            {mark: doc.get("registration")}, [mark])
+        preserved = dedup_legacy(legacy, gen)
+        return preserved + gen
+    if sub == "roof":
+        if mark == "legacy_chord":
+            return [dict(m) for m in doc.get("members") or []]
+        return generate_roof_members(
+            {mark: doc.get("vector")}, {mark: doc.get("dims")},
+            {mark: doc.get("registration")}, [mark])
+    if sub == "ceilings":
+        return generate_ceiling_members({mark: doc.get("dims")})
+    raise ValueError(f"unknown component {comp_key}")
+
+
 def generate_frame_members(inputs):
     """Полный членный состав каркаса из data-входов.
 
