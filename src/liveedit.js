@@ -512,18 +512,20 @@ export async function initLiveEdit(viewEl, opts) {
       <span class="lvt">код</span>
       <span id="livestatus">выберите документ</span>
       <span class="lvsep"></span>
+      <button id="livediffbtn" title="сравнение правок с оригиналом — что уйдёт в репо">Δ diff</button>
       <button id="livereset" title="вернуть исходный текст файла из модели">сброс</button>
       <button id="livecopy" title="скопировать текст в буфер">копировать</button>
       <button id="liveapply" title="записать правки в файлы репозитория (выбрать папку acvitania)">⇩ применить</button>
       <button id="liveclose" title="закрыть редактор">×</button>
     </div>
-    <div id="livebody"><div id="livefiles"></div><div id="liveeditor"></div></div>
+    <div id="livebody"><div id="livefiles"></div><div id="liveeditor"></div><div id="livediff"></div></div>
     <div id="livenote">«применить» пишет правки в data/ репозитория · входы каркаса после записи требуют generate_frame.py + export</div>`;
   viewEl.appendChild(dock);
   const edWrap = dock.querySelector('#liveeditor');
-  const ta = await initEditor(edWrap);
+  const diffWrap = dock.querySelector('#livediff');
+  const ta = await initEditor(edWrap, diffWrap);
 
-  async function initEditor(wrap) {
+  async function initEditor(wrap, diffWrap) {
     const fallback = document.createElement('textarea');
     try {
       await new Promise((res, rej) => {
@@ -557,8 +559,41 @@ export async function initLiveEdit(viewEl, opts) {
         wordWrap: 'off',
       });
       const models = new Map();
+      // diff-ревью перед apply: оригинал слева, правки справа;
+      // modified read-only — это ревью, правка в основном режиме
+      const diffEd = monaco.editor.createDiffEditor(diffWrap, {
+        readOnly: true,
+        originalEditable: false,
+        renderSideBySide: true,
+        fontSize: 12,
+        minimap: { enabled: false },
+        scrollBeyondLastLine: false,
+        automaticLayout: true,
+      });
+      let diffModels = null;
       return {
         monaco: true,
+        // показ diff'а для ключа: пересоздаём модели при смене языка
+        setDiff: (orig, mod, lang) => {
+          if (diffModels) {
+            if (diffModels.lang !== lang) {
+              diffModels.original.dispose();
+              diffModels.modified.dispose();
+              diffModels = null;
+            }
+          }
+          if (!diffModels) {
+            diffModels = {
+              lang,
+              original: monaco.editor.createModel('', lang),
+              modified: monaco.editor.createModel('', lang),
+            };
+            diffEd.setModel({ original: diffModels.original, modified: diffModels.modified });
+          }
+          diffModels.original.setValue(orig);
+          diffModels.modified.setValue(mod);
+        },
+        hasDiff: true,
         // язык меняем через отдельные модели — иначе yaml/json подсветка залипает
         setContent: (v, lang, key) => {
           if (!models.has(key + ':' + lang))
@@ -582,6 +617,8 @@ export async function initLiveEdit(viewEl, opts) {
         getValue: () => fallback.value,
         onChange: fn => fallback.addEventListener('input', fn),
         focus: () => fallback.focus(),
+        setDiff: null,
+        hasDiff: false,
       };
     }
   }
@@ -723,6 +760,8 @@ export async function initLiveEdit(viewEl, opts) {
     };
     walk(root, '', 0);
     host.innerHTML = rows.join('');
+    if (diffBtn) diffBtn.textContent = edited.size ? `Δ diff (${edited.size})` : 'Δ diff';
+    updateDiffView();
     if (!treeBound) {
       treeBound = true;
       host.onclick = e => {
@@ -1004,6 +1043,46 @@ export async function initLiveEdit(viewEl, opts) {
     lastNodes.set(unit, now);
     if (created) notify('visible');  // дерево перерендерится — новые ноды видны
   }
+
+  // --- diff-ревью перед apply: оригинал vs правки текущего файла ---
+  let diffMode = false;
+  const diffBtn = dock.querySelector('#livediffbtn');
+
+  function updateDiffView() {
+    if (!diffMode || !cur || !ta.setDiff) return;
+    const key = keyOf(cur.entry, cur.panel);
+    const orig = origTextOf(cur.entry, cur.panel);
+    ta.setDiff(orig, edited.get(key) || orig, cur.entry.lang);
+  }
+
+  function setDiffMode(v) {
+    if (v && !ta.setDiff) {
+      st.textContent = 'diff недоступен: monaco не загрузился';
+      st.className = 'err';
+      return;
+    }
+    diffMode = v;
+    edWrap.style.display = diffMode ? 'none' : '';
+    diffWrap.style.display = diffMode ? 'block' : 'none';
+    diffBtn.classList.toggle('on', diffMode);
+    if (diffMode && cur) {
+      // ревизия того, что уйдёт в репо: если текущий файл чист —
+      // прыгаем на первую правку
+      if (!edited.has(keyOf(cur.entry, cur.panel)) && edited.size) {
+        const first = [...edited.keys()][0];
+        const hash = first.indexOf('#');
+        const file = hash < 0 ? first : first.slice(0, hash);
+        const entry = REGISTRY.find(r => r.file === file);
+        if (entry) {
+          setDoc(entry, hash < 0 ? undefined : first.slice(hash + 1));
+          return;  // setDoc → renderFileTree → updateDiffView
+        }
+      }
+      updateDiffView();
+    }
+  }
+
+  diffBtn.onclick = () => setDiffMode(!diffMode);
 
   // --- события UI ---
   ta.onChange(() => {

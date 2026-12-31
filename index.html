@@ -186,6 +186,7 @@
   #livehead button { background: var(--panel2); color: var(--txt); border: 1px solid var(--line);
     border-radius: 4px; font-size: 11px; padding: 3px 8px; cursor: pointer; }
   #livehead button:hover { background: #dde4ec; }
+  #livehead button.on { background: #d3e4f5; border-color: #7aa7d9; color: #144a7a; }
   #livebody { flex: 1; display: flex; min-height: 0; border-top: 1px solid #edf1f5; }
   #livefiles { width: 216px; flex: none; overflow: auto; background: #eef2f6;
     border-right: 1px solid var(--line); padding: 4px 0; font-size: 11.5px;
@@ -202,6 +203,7 @@
   #livefiles .lf-item.frag { color: var(--dim); }
   #livefiles .lf-item.frag.cur { color: var(--txt); }
   #liveeditor { flex: 1; min-height: 0; }
+  #livediff { flex: 1; min-height: 0; display: none; }
   #liveeditor textarea#liveyaml { width: 100%; height: 100%; background: #fff;
     color: var(--txt); border: 0; resize: none;
     font: 12px/1.45 monospace; padding: 8px 10px; outline: none; tab-size: 2; }
